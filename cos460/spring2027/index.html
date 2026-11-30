@@ -148,6 +148,7 @@ description: COS 460, Spring 2027, Princeton University. Course schedule, weekly
     <li>Danaher (2016), <a href="https://philpapers.org/archive/DANTTO-13.pdf">The Threat of Algocracy: Reality, Resistance and Accommodation</a>.</li>
   </ul>
   <p>Further reading on rights, consciousness, and responsibility</p><ul>
+    <li>Tagliabue, Dung, and Berg (2026), <a href="https://arxiv.org/abs/2609.16247">The Pain Axis: LLMs Represent Self-Directed Harm and Act to Relieve It</a>. When steering an internal activation makes a model choose relief at a cost, what does that establish about avoidance, and what further evidence would support an inference of felt pain?</li>
     <li>Bryson (2010), <a href="https://benjamins.com/catalog/nlp.8.11bry">Robots Should Be Slaves</a>.</li>
     <li>Chalmers (2023), <a href="https://arxiv.org/abs/2303.07103">Could a Large Language Model Be Conscious?</a></li>
     <li>Butlin et al. (2023), <em>Consciousness in Artificial Intelligence: Insights from the Science of Consciousness</em>.</li>
@@ -186,12 +187,18 @@ description: COS 460, Spring 2027, Princeton University. Course schedule, weekly
   <p><strong>AI use.</strong> You may use AI tools to prepare the project. Verify claims and citations against the original sources, and <a href="https://scholarlyintegrity.princeton.edu/students/disclosing-generative-ai-use">disclose which tools you used and how</a>.</p>
   <h3 id="project-topics">Suggested project topics</h3>
   <ul>
-    <li><strong>Red teaming.</strong> How reliably do human and automated red-team evaluations uncover failures that also occur in deployment?</li>
-    <li><strong>Detecting loss of control.</strong> What observations would distinguish a system evading oversight from one that is simply making mistakes?</li>
-    <li><strong>Mitigating a catastrophe.</strong> Once an AI system has begun causing widespread harm, under what assumptions could pausing deployment, restricting access, or reverting to a fallback system limit the damage?</li>
-    <li><strong>Mechanistic interpretability.</strong> What evidence would show that an identified circuit causally explains a model’s behavior across tasks?</li>
-    <li><strong>Weak-to-strong generalization.</strong> Under what conditions can a strong model trained on a weaker supervisor’s labels outperform that supervisor, and when does it inherit the same errors?</li>
-    <li><strong>Unlearning and model editing.</strong> How can we test whether a model has forgotten information it was trained on when it may simply have learned to withhold an answer?</li>
+    <li><strong>Red teaming.</strong> How reliably do human and automated red-team evaluations uncover failures that also occur in deployment?
+      <details><summary>Optional starting papers</summary><ul><li><a href="https://arxiv.org/abs/2202.03286">Red Teaming Language Models with Language Models</a></li><li><a href="https://arxiv.org/abs/2209.07858">Red Teaming Language Models to Reduce Harms</a></li></ul><p>Compare the failures found by model-generated prompts and human testers, and ask what deployment data would let you estimate how often either kind occurs.</p></details></li>
+    <li><strong>Detecting loss of control.</strong> What observations would distinguish a system evading oversight from one that is simply making mistakes?
+      <details><summary>Optional starting papers</summary><ul><li><a href="https://arxiv.org/abs/2412.04984">Frontier Models are Capable of In-context Scheming</a></li><li><a href="https://arxiv.org/abs/2412.14093">Alignment Faking in Large Language Models</a></li></ul><p>Compare behavior under an explicitly assigned goal with behavior when a model is told its answers may be used for training. Which controls help distinguish strategic behavior from ordinary instruction following?</p></details></li>
+    <li><strong>Mitigating a catastrophe.</strong> Once an AI system has begun causing widespread harm, under what assumptions could pausing deployment, restricting access, or reverting to a fallback system limit the damage?
+      <details><summary>Optional starting papers</summary><ul><li><a href="https://arxiv.org/abs/2310.00328">Deployment Corrections</a></li><li><a href="https://arxiv.org/abs/1611.08219">The Off-Switch Game</a></li></ul><p>Compare the operational assumptions behind withdrawing a deployed model with the game-theoretic conditions under which an agent would preserve a human’s ability to shut it down.</p></details></li>
+    <li><strong>Mechanistic interpretability.</strong> What evidence would show that an identified circuit causally explains a model’s behavior across tasks?
+      <details><summary>Optional starting papers</summary><ul><li><a href="https://arxiv.org/abs/2211.00593">Interpretability in the Wild</a></li><li><a href="https://arxiv.org/abs/2304.14997">Towards Automated Circuit Discovery for Mechanistic Interpretability</a></li></ul><p>Compare the hand-traced indirect-object circuit with automated circuit discovery on the same task. Which interventions would distinguish competing explanations on new inputs?</p></details></li>
+    <li><strong>Weak-to-strong generalization.</strong> Under what conditions can a strong model trained on a weaker supervisor’s labels outperform that supervisor, and when does it inherit the same errors?
+      <details><summary>Optional starting papers</summary><ul><li><a href="https://arxiv.org/abs/2312.09390">Weak-to-Strong Generalization</a></li><li><a href="https://arxiv.org/abs/2502.01458">Understanding the Capabilities and Limitations of Weak-to-Strong Generalization</a></li></ul><p>Compare the observed gains over weak supervisors with the assumptions about teacher calibration and training duration in the theoretical bounds.</p></details></li>
+    <li><strong>Unlearning and model editing.</strong> How can we test whether a model has forgotten information it was trained on when it may simply have learned to withhold an answer?
+      <details><summary>Optional starting papers</summary><ul><li><a href="https://arxiv.org/abs/2401.06121">TOFU</a></li><li><a href="https://arxiv.org/abs/2407.06460">MUSE</a></li></ul><p>TOFU uses fictional biographies to construct a retraining baseline. Compare that evidence for forgetting with MUSE’s tests of memorization and privacy leakage on books and news.</p></details></li>
 
     <li>Any other safety/alignment topic approved by course staff.</li>
   </ul>
