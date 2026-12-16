@@ -18,7 +18,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="/">Elad Hazan</a>
-<nav aria-label="Page navigation"><a href="#lectures">Lectures</a> <a href="#course">Exercises</a> <a href="#cite">Cite</a> <a href="/oco/">OCO</a></nav>
+<nav aria-label="Page navigation"><a href="#lectures">Lectures</a> <a href="#course">Exercises</a> <a href="#tutorials">Tutorials</a> <a href="#cite">Cite</a> <a href="/oco/">OCO</a></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap lead">
@@ -77,6 +77,99 @@
 <li><a href="https://drive.google.com/open?id=1Vwx6q9Gxtzq2Gkcoek1lgxL3IqSCp642">Definitions · def.tex</a></li>
 </ul></div>
 </div>
+
+</section>
+</div><section class="block wrap" id="tutorials">
+<div class="heading"><h2>Optimization for Machine Learning tutorials</h2></div><div class="split" id="simons-2017">
+<div><p class="kicker">January 2017 · Berkeley</p><h3>Simons Institute<br>Machine Learning Program</h3></div>
+<div><p>We study how optimization algorithms train machine learning models. Starting with stochastic and online gradient descent, we cover adaptive regularization, acceleration, and variance reduction. We close with second-order stochastic methods and guarantees for nonconvex optimization.</p><p class="actions"><a href="/optml/Berkeley-tutorial-part1.pdf">Part 1 slides (PDF)</a> <a href="/optml/Berkeley-tutorial-part2.pdf">Part 2 slides (PDF)</a> <a href="https://simons.berkeley.edu/optimization-machine-learning">Recordings</a></p></div>
+</div>
+<div class="split" id="mlss-2018">
+<div><p class="kicker">June 2018 · Buenos Aires</p><h3>Machine Learning Summer School</h3></div>
+<div><p>We survey stochastic and online gradient descent, adaptive regularization, acceleration, and variance reduction. We then turn to second-order stochastic optimization, the conditional gradient algorithm, and provable guarantees for nonconvex problems.</p><p class="actions"><a href="/optml/MLSS-complete.pdf">Slides (PDF)</a></p></div>
+</div>
+
+</section>
+<div class="wash"><section class="block wrap" id="tutorial-readings">
+<div class="heading"><h2>Tutorial bibliography</h2><button hidden aria-controls="tutorial-readings">Expand all</button></div><details>
+<summary><span class="num">01</span>Books and surveys</summary>
+<div class="readings"><ul>
+<li><a href="https://web.stanford.edu/~boyd/cvxbook/">Convex Optimization</a> · Boyd and Vandenberghe</li>
+<li><a href="https://hengshuaiyao.github.io/papers/nesterov03.pdf">Introductory Lectures on Convex Programming</a> · Y. Nesterov</li>
+<li><a href="https://arxiv.org/abs/1405.4980">Convex Optimization: Algorithms and Complexity</a> · S. Bubeck</li>
+<li><a href="/oco/">Introduction to Online Convex Optimization</a> · E. Hazan</li>
+<li><a href="https://cris.huji.ac.il/en/publications/online-learning-and-online-convex-optimization/">Online Learning and Online Convex Optimization</a> · S. Shalev-Shwartz</li>
+<li><a href="https://theoryofcomputing.org/articles/v008a006/">The Multiplicative Weights Update Method: a Meta-Algorithm and Applications</a> · S. Arora, E. Hazan and S. Kale</li>
+<li><a href="https://home.ttic.edu/~karthik/lecnotes.pdf">Statistical Learning and Sequential Prediction</a> · A. Rakhlin and K. Sridharan <small>· Simons 2017</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">02</span>Variance reduction</summary>
+<div class="readings"><ul>
+<li>M. Schmidt, N. Le Roux, F. Bach. “Minimizing Finite Sums with the Stochastic Average Gradient”</li>
+<li>R. Johnson, T. Zhang. “Stochastic Gradient Descent with Variance Reduction”</li>
+<li>S. Shalev-Shwartz, T. Zhang. “Stochastic Dual Coordinate Ascent Methods for Regularized Loss Minimization”</li>
+<li>M. Mahdavi, L. Zhang, R. Jin. “Mixed Optimization for Smooth Functions”</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">03</span>Online gradient descent, logarithmic regret and applications to soft-margin SVM</summary>
+<div class="readings"><ul>
+<li>Martin Zinkevich. “Online Convex Programming and Generalized Infinitesimal Gradient Ascent.” ICML 2003: 928-936</li>
+<li>Elad Hazan, Amit Agarwal, Satyen Kale. “Logarithmic regret algorithms for online convex optimization.” Machine Learning 69(2-3): 169-192 (2007)</li>
+<li>Shai Shalev-Shwartz, Yoram Singer, Nathan Srebro, Andrew Cotter. “Pegasos: primal estimated sub-gradient solver for SVM.” Math. Program. 127(1): 3-30 (2011)</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">04</span>Stochastic Second Order Methods</summary>
+<div class="readings"><ul>
+<li>Murat A. Erdogdu, Andrea Montanari. “Convergence rates of sub-sampled Newton methods”</li>
+<li>Naman Agarwal, Brian Bullins, Elad Hazan. “Second Order Stochastic Optimization in Linear Time”</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">05</span>Non-convex optimization for ML</summary>
+<div class="readings"><ul>
+<li>Rong Ge, Furong Huang, Chi Jin and Yang Yuan. “Escaping From Saddle Points — Online Stochastic Gradient for Tensor Decomposition”. COLT 2015.</li>
+<li>Naman Agarwal, Zeyuan Allen-Zhu, Brian Bullins, Elad Hazan, Tengyu Ma. “Finding Approximate Local Minima for Nonconvex Optimization in Linear Time”</li>
+<li>Yair Carmon, John Duchi, Oliver Hinder, Aaron Sidford. “Accelerated Methods for Non-Convex Optimization”</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">06</span>Follow-the-regularized-leader</summary>
+<div class="readings"><ul>
+<li>Shai Shalev-Shwartz, Yoram Singer. “A primal-dual perspective of online learning algorithms.” Machine Learning 69(2-3): 115-142 (2007)</li>
+<li>Jacob Abernethy, Elad Hazan, Alexander Rakhlin. “Interior-Point Methods for Full-Information and Bandit Online Learning.” IEEE Trans. Information Theory 58(7): 4164-4175 (2012)</li>
+<li>Elad Hazan, Satyen Kale. “Extracting certainty from uncertainty: regret bounded by variation in costs.” Machine Learning 80(2-3): 165-188 (2010)</li>
+<li>H. Brendan McMahan. “Follow-the-Regularized-Leader and Mirror Descent: Equivalence Theorems and L1 Regularization.” AISTATS 2011: 525-533</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">07</span>Adaptive regularization and AdaGrad</summary>
+<div class="readings"><ul>
+<li>John C. Duchi, Elad Hazan, Yoram Singer. “Adaptive Subgradient Methods for Online Learning and Stochastic Optimization.” Journal of Machine Learning Research 12: 2121-2159 (2011)</li>
+<li>H. Brendan McMahan, Matthew J. Streeter. “Adaptive Bound Optimization for Online Convex Optimization.” COLT 2010: 244-256</li>
+<li>Naman Agarwal, Brian Bullins, Xinyi Chen, Elad Hazan, Karan Singh, Cyril Zhang, Yi Zhang. “The Case for Full-Matrix Adaptive Regularization.” <a href="https://arxiv.org/abs/1806.02958">arXiv:1806.02958</a> <small>· MLSS 2018</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">08</span>Projection-free algorithms</summary>
+<div class="readings"><ul>
+<li>Marguerite Frank, Philip Wolfe. “An algorithm for quadratic programming.” Naval Research Logistics Quarterly 3: 95. (1956)</li>
+<li>Elad Hazan, Satyen Kale. “Projection-free Online Learning.” ICML 2012</li>
+<li>Dan Garber, Elad Hazan. “Playing Non-linear Games with Linear Oracles.” FOCS 2013: 420-428</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">09</span>Lower bounds</summary>
+<div class="readings"><ul>
+<li>Yossi Arjevani, Ohad Shamir. “Oracle Complexity of Second-Order Methods for Finite-Sum Problems”</li>
+<li>Blake Woodworth, Nathan Srebro. “Tight Complexity Bounds for Optimizing Composite Objectives”</li>
+<li>Jacob Abernethy, Peter L. Bartlett, Alexander Rakhlin, and Ambuj Tewari. “Optimal strategies and minimax lower bounds for online convex games.” In Proceedings of the 21st Annual Conference on Learning Theory (COLT 2008), pages 415-423</li>
+<li>Elad Hazan, Tomer Koren. “The computational power of optimization in online learning.” STOC 2016: 128-141</li>
+<li>Naman Agarwal, Elad Hazan. “Lower Bounds for Higher-Order Convex Optimization.” COLT 2018. <small>· MLSS 2018</small></li>
+</ul></div>
+</details>
 
 </section>
 </div><section class="wrap block" id="cite"><div class="heading"><h2>Citation</h2><button hidden id="copy" aria-live="polite">Copy BibTeX</button></div><pre>@misc{hazan2019optimization,

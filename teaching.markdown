@@ -19,7 +19,10 @@ permalink: /teaching/
 ### Tutorials
 
 - [New Techniques for Sequence Prediction: Spectral Filtering and Preconditioning](/usp/) — ICML 2026.
-- [Introduction to Nonstochastic Online Control](https://www.ieeecss.org/presentation/conference-tutorial-session/introduction-nonstochastic-online-control) — CDC 2025.
-- [Online Nonstochastic Control](/control/tutorial/) — ICML 2021.
+- [Online Nonstochastic Control](/control/cdc2025/) — CDC 2025, with Max Simchowitz.
+- [Online Nonstochastic Control](/control/tutorial/) — ICML 2021, with Karan Singh.
+- [Optimization for Machine Learning](/optml/#mlss-2018) — Buenos Aires Machine Learning Summer School, 2018.
+- [Optimization for Machine Learning](/optml/#simons-2017) — Simons Institute, 2017.
+- [Online Convex Optimization](/oco/tutorials/) — ICML 2016, with Satyen Kale.
 
 See also my [books and surveys](/#books-and-surveys).
