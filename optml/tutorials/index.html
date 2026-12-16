@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimization for Machine Learning Tutorials · Elad Hazan</title>
+  <meta name="description" content="Elad Hazan’s optimization tutorials at the Simons Institute in 2017 and the Buenos Aires Machine Learning Summer School in 2018. Slides, recordings and readings by topic.">
+  <meta name="theme-color" content="#f8f7f1">
+  <link rel="canonical" href="https://www.ehazan.com/optml/tutorials/">
+  <meta property="og:title" content="Optimization for Machine Learning Tutorials · Elad Hazan">
+  <meta property="og:description" content="Simons Institute 2017 and MLSS Buenos Aires 2018. Lecture slides, recordings and a shared bibliography.">
+  <meta property="og:url" content="https://www.ehazan.com/optml/tutorials/">
+  <link rel="stylesheet" href="/assets/learning/site.css">
+  <script defer src="/assets/learning/site.js"></script>
+  <style>
+    .session .kicker {margin-bottom:10px}
+    .session .heading {align-items:baseline;gap:12px 24px}
+    .session .heading a {font-size:15px;font-weight:560}
+    .session .row .links {font-weight:560;gap:8px 18px}
+    .session .row .num {min-width:3.3em}
+    .session .row p {margin-top:5px;max-width:60ch}
+    .slide-index {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;list-style:none;padding:0}
+    .slide-index li {margin:0;border-top:1px solid var(--rule)}
+    .slide-index a {display:flex;align-items:baseline;gap:12px;padding:12px 0;text-decoration:none}
+    .slide-index a:hover,.slide-index a:focus-visible {text-decoration:underline}
+    .slide-index .num {min-width:3em;color:var(--muted)}
+    @media (max-width:760px) {.slide-index {grid-template-columns:1fr}}
+    @media (max-width:620px) {.session .row .links {margin-left:60px}}
+  </style>
+</head>
+<body id="top" class="academic">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="/">Elad Hazan</a>
+  <nav aria-label="Page navigation">
+    <a href="#simons-2017">Simons 2017</a>
+    <a href="#mlss-2018">MLSS 2018</a>
+    <a href="#tutorial-readings">Bibliography</a>
+    <a href="/optml/">Lecture notes</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="hero"><div class="wrap lead">
+    <p class="kicker">Tutorials · 2017 and 2018</p>
+    <h1>Optimization for Machine Learning</h1>
+    <p class="by"><a href="/">Elad Hazan</a></p>
+    <p class="intro">These tutorials introduce optimization through the problem of training a model. We start with stochastic and online gradient descent, then study how regularization, variance reduction and curvature affect convergence.</p>
+  </div></section>
+  <section class="block wrap session" id="simons-2017">
+    <p class="kicker">Berkeley · January 2017</p>
+    <div class="heading">
+      <h2>Simons Institute</h2>
+      <a href="https://simons.berkeley.edu/optimization-machine-learning">Foundations of Machine Learning Boot Camp</a>
+    </div>
+    <div class="row">
+      <div><span class="num">Part 1</span><div>From convex optimization to online learning
+        <p>Convex relaxations, stochastic and online gradient descent, mirror descent and AdaGrad.</p>
+      </div></div>
+      <div class="links">
+        <a href="/optml/Berkeley-tutorial-part1.pdf" aria-label="Simons Part 1 slides (PDF)">Slides (PDF)</a>
+        <a href="https://www.youtube.com/watch?v=f0qQsz4-o68" aria-label="Watch video for Simons Part 1">Watch video</a>
+      </div>
+    </div>
+    <div class="row">
+      <div><span class="num">Part 2</span><div>Beyond gradient descent
+        <p>Acceleration, variance reduction, stochastic Newton methods, Frank–Wolfe and nonconvex optimization.</p>
+      </div></div>
+      <div class="links">
+        <a href="/optml/Berkeley-tutorial-part2.pdf" aria-label="Simons Part 2 slides (PDF)">Slides (PDF)</a>
+        <a href="https://www.youtube.com/watch?v=iXBp0OeD02Y" aria-label="Watch video for Simons Part 2">Watch video</a>
+      </div>
+    </div>
+  </section>
+  <div class="wash">
+    <section class="block wrap session" id="mlss-2018">
+      <p class="kicker">Buenos Aires · June 2018</p>
+      <div class="heading">
+        <h2>Machine Learning Summer School</h2>
+        <a class="primary" href="/optml/MLSS-complete.pdf">All 107 slides (PDF)</a>
+      </div>
+      <p>The MLSS tutorial covers convergence proofs, projection-free optimization and full-matrix adaptive regularization. Select a topic to open the corresponding slide.</p>
+      <ul class="slide-index">
+        <li><a href="/optml/MLSS-complete.pdf#page=20"><span class="num">p. 20</span>Gradient descent</a></li>
+        <li><a href="/optml/MLSS-complete.pdf#page=36"><span class="num">p. 36</span>Online gradient descent</a></li>
+        <li><a href="/optml/MLSS-complete.pdf#page=51"><span class="num">p. 51</span>Adaptive regularization</a></li>
+        <li><a href="/optml/MLSS-complete.pdf#page=59"><span class="num">p. 59</span>Variance reduction</a></li>
+        <li><a href="/optml/MLSS-complete.pdf#page=66"><span class="num">p. 66</span>Momentum and Nesterov acceleration</a></li>
+        <li><a href="/optml/MLSS-complete.pdf#page=71"><span class="num">p. 71</span>Newton’s method and trust regions</a></li>
+        <li><a href="/optml/MLSS-complete.pdf#page=84"><span class="num">p. 84</span>Conditional gradient (Frank–Wolfe)</a></li>
+        <li><a href="/optml/MLSS-complete.pdf#page=95"><span class="num">p. 95</span>Full-matrix adaptive regularization</a></li>
+      </ul>
+    </section>
+  </div>
+<section class="block wrap" id="tutorial-readings">
+<div class="heading"><h2>Bibliography</h2><button hidden aria-controls="tutorial-readings">Expand all</button></div><details>
+<summary><span class="num">01</span>Books and surveys</summary>
+<div class="readings"><ul>
+<li><a href="https://web.stanford.edu/~boyd/cvxbook/">Convex Optimization</a> · Boyd and Vandenberghe</li>
+<li><a href="https://hengshuaiyao.github.io/papers/nesterov03.pdf">Introductory Lectures on Convex Programming</a> · Y. Nesterov</li>
+<li><a href="https://arxiv.org/abs/1405.4980">Convex Optimization: Algorithms and Complexity</a> · S. Bubeck</li>
+<li><a href="/oco/">Introduction to Online Convex Optimization</a> · E. Hazan</li>
+<li><a href="https://cris.huji.ac.il/en/publications/online-learning-and-online-convex-optimization/">Online Learning and Online Convex Optimization</a> · S. Shalev-Shwartz</li>
+<li><a href="https://theoryofcomputing.org/articles/v008a006/">The Multiplicative Weights Update Method: a Meta-Algorithm and Applications</a> · S. Arora, E. Hazan and S. Kale</li>
+<li><a href="https://home.ttic.edu/~karthik/lecnotes.pdf">Statistical Learning and Sequential Prediction</a> · A. Rakhlin and K. Sridharan <small>· Simons 2017</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">02</span>Variance reduction</summary>
+<div class="readings"><ul>
+<li>M. Schmidt, N. Le Roux, F. Bach. “Minimizing Finite Sums with the Stochastic Average Gradient”</li>
+<li>R. Johnson, T. Zhang. “Stochastic Gradient Descent with Variance Reduction”</li>
+<li>S. Shalev-Shwartz, T. Zhang. “Stochastic Dual Coordinate Ascent Methods for Regularized Loss Minimization”</li>
+<li>M. Mahdavi, L. Zhang, R. Jin. “Mixed Optimization for Smooth Functions”</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">03</span>Online gradient descent, logarithmic regret and applications to soft-margin SVM</summary>
+<div class="readings"><ul>
+<li>Martin Zinkevich. “Online Convex Programming and Generalized Infinitesimal Gradient Ascent.” ICML 2003: 928-936</li>
+<li>Elad Hazan, Amit Agarwal, Satyen Kale. “Logarithmic regret algorithms for online convex optimization.” Machine Learning 69(2-3): 169-192 (2007)</li>
+<li>Shai Shalev-Shwartz, Yoram Singer, Nathan Srebro, Andrew Cotter. “Pegasos: primal estimated sub-gradient solver for SVM.” Math. Program. 127(1): 3-30 (2011)</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">04</span>Stochastic second-order methods</summary>
+<div class="readings"><ul>
+<li>Murat A. Erdogdu, Andrea Montanari. “Convergence rates of sub-sampled Newton methods”</li>
+<li>Naman Agarwal, Brian Bullins, Elad Hazan. “Second Order Stochastic Optimization in Linear Time”</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">05</span>Nonconvex optimization for machine learning</summary>
+<div class="readings"><ul>
+<li>Rong Ge, Furong Huang, Chi Jin and Yang Yuan. “Escaping From Saddle Points — Online Stochastic Gradient for Tensor Decomposition”. COLT 2015.</li>
+<li>Naman Agarwal, Zeyuan Allen-Zhu, Brian Bullins, Elad Hazan, Tengyu Ma. “Finding Approximate Local Minima for Nonconvex Optimization in Linear Time”</li>
+<li>Yair Carmon, John Duchi, Oliver Hinder, Aaron Sidford. “Accelerated Methods for Non-Convex Optimization”</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">06</span>Follow-the-regularized-leader</summary>
+<div class="readings"><ul>
+<li>Shai Shalev-Shwartz, Yoram Singer. “A primal-dual perspective of online learning algorithms.” Machine Learning 69(2-3): 115-142 (2007)</li>
+<li>Jacob Abernethy, Elad Hazan, Alexander Rakhlin. “Interior-Point Methods for Full-Information and Bandit Online Learning.” IEEE Trans. Information Theory 58(7): 4164-4175 (2012)</li>
+<li>Elad Hazan, Satyen Kale. “Extracting certainty from uncertainty: regret bounded by variation in costs.” Machine Learning 80(2-3): 165-188 (2010)</li>
+<li>H. Brendan McMahan. “Follow-the-Regularized-Leader and Mirror Descent: Equivalence Theorems and L1 Regularization.” AISTATS 2011: 525-533</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">07</span>Adaptive regularization and AdaGrad</summary>
+<div class="readings"><ul>
+<li>John C. Duchi, Elad Hazan, Yoram Singer. “Adaptive Subgradient Methods for Online Learning and Stochastic Optimization.” Journal of Machine Learning Research 12: 2121-2159 (2011)</li>
+<li>H. Brendan McMahan, Matthew J. Streeter. “Adaptive Bound Optimization for Online Convex Optimization.” COLT 2010: 244-256</li>
+<li>Naman Agarwal, Brian Bullins, Xinyi Chen, Elad Hazan, Karan Singh, Cyril Zhang, Yi Zhang. “The Case for Full-Matrix Adaptive Regularization.” <a href="https://arxiv.org/abs/1806.02958">arXiv:1806.02958</a> <small>· MLSS 2018</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">08</span>Projection-free algorithms</summary>
+<div class="readings"><ul>
+<li>Marguerite Frank, Philip Wolfe. “An algorithm for quadratic programming.” Naval Research Logistics Quarterly 3: 95. (1956)</li>
+<li>Elad Hazan, Satyen Kale. “Projection-free Online Learning.” ICML 2012</li>
+<li>Dan Garber, Elad Hazan. “Playing Non-linear Games with Linear Oracles.” FOCS 2013: 420-428</li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">09</span>Lower bounds</summary>
+<div class="readings"><ul>
+<li>Yossi Arjevani, Ohad Shamir. “Oracle Complexity of Second-Order Methods for Finite-Sum Problems”</li>
+<li>Blake Woodworth, Nathan Srebro. “Tight Complexity Bounds for Optimizing Composite Objectives”</li>
+<li>Jacob Abernethy, Peter L. Bartlett, Alexander Rakhlin, and Ambuj Tewari. “Optimal strategies and minimax lower bounds for online convex games.” In Proceedings of the 21st Annual Conference on Learning Theory (COLT 2008), pages 415-423</li>
+<li>Elad Hazan, Tomer Koren. “The computational power of optimization in online learning.” STOC 2016: 128-141</li>
+<li>Naman Agarwal, Elad Hazan. “Lower Bounds for Higher-Order Convex Optimization.” COLT 2018. <small>· MLSS 2018</small></li>
+</ul></div>
+</details>
+
+</section>
+
+</main>
+<footer class="wrap">
+  <a href="/">Elad Hazan</a>
+  <a href="/optml/">Optimization lecture notes</a>
+  <a href="/teaching/#tutorials">All tutorials</a>
+  <a href="#top">Back to top</a>
+</footer>
+</body>
+</html>
