@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Nonstochastic Control Tutorials · Elad Hazan</title>
+  <meta name="description" content="Online nonstochastic control at CDC 2025 with Max Simchowitz and ICML 2021 with Karan Singh. Slides, video, code and a shared bibliography.">
+  <meta name="theme-color" content="#f8f7f1">
+  <link rel="canonical" href="https://www.ehazan.com/control/tutorials/">
+  <meta property="og:title" content="Online Nonstochastic Control Tutorials · Elad Hazan">
+  <meta property="og:description" content="Tutorials by Elad Hazan with Max Simchowitz at CDC 2025 and Karan Singh at ICML 2021.">
+  <meta property="og:url" content="https://www.ehazan.com/control/tutorials/">
+  <link rel="stylesheet" href="/assets/learning/site.css">
+  <script defer src="/assets/learning/site.js"></script>
+  <style>
+    .edition .heading {align-items:baseline;gap:10px 24px}
+    .edition .heading>div:first-child {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
+    .edition .by {margin:0;font-size:21px;gap:5px 10px}
+    .edition .heading>a,.edition .links {font-weight:560;font-size:15px}
+    .edition .row>div:first-child {min-width:0}
+    .edition .num {min-width:3.3em}
+    .edition .row p {margin:5px 0 2px;max-width:71ch}
+    .edition .links {white-space:nowrap}
+    .edition .kicker {margin-bottom:10px}
+    @media (max-width:620px) {
+      .edition .heading>div:first-child {display:block;width:100%}
+      .edition .by {margin-top:10px}
+      .edition .links {margin-left:60px}
+      .edition .row>div:first-child {display:block}
+      .edition .row .num {display:block;margin-bottom:5px}
+      .edition .row .links {margin:10px 0 0}
+    }
+  </style>
+</head>
+<body id="top" class="academic">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="/">Elad Hazan</a>
+  <nav aria-label="Page navigation">
+    <a href="#cdc-2025">CDC 2025</a>
+    <a href="#icml-2021">ICML 2021</a>
+    <a href="#experiments">Code</a>
+    <a href="#references">Bibliography</a>
+    <a href="/control/">Control book</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="hero"><div class="wrap lead">
+    <p class="kicker">Tutorials · CDC 2025 and ICML 2021</p>
+    <h1>Online Nonstochastic Control</h1>
+    <p class="intro">How well can a controller perform when disturbances are unpredictable or even adversarial? We compare its cumulative cost with that of the best policy in hindsight. This notion of regret lets us use online convex optimization to design adaptive controllers.</p>
+  </div></section>
+  <section class="block wrap edition" id="cdc-2025">
+    <p class="kicker">IEEE Conference on Decision and Control</p>
+    <div class="heading">
+      <div>
+        <h2>CDC 2025</h2>
+        <p class="by"><a href="/">Elad Hazan</a> <span>and</span> <a href="https://msimchowitz.github.io/">Max Simchowitz</a></p>
+      </div>
+      <a href="https://www.ieeecss.org/presentation/conference-tutorial-session/introduction-nonstochastic-online-control">IEEE program</a>
+    </div>
+    <div class="row">
+      <div><span class="num">Part 1</span><div>Controlling dynamics online
+        <p>Starting from robust and stochastic control, we combine Youla’s convex parameterization with online optimization. We derive regret bounds for unknown dynamics and partially observed systems, and discuss optimal rates for curved losses.</p>
+        <small>Max Simchowitz · Carnegie Mellon University</small>
+      </div></div>
+      <div class="links"><a href="/control/cdc2025/cdc-part1.pdf" aria-label="CDC 2025 Part 1 slides (PDF)">Slides (PDF)</a></div>
+    </div>
+    <div class="row">
+      <div><span class="num">Part 2</span><div>Online spectral learning and control
+        <p>We use spectral filtering to predict the behavior of linear dynamical systems under adversarial disturbances. We then explore connections to sequence modeling, neural architectures and nonlinear control.</p>
+        <small>Elad Hazan · Princeton University and Google DeepMind</small>
+      </div></div>
+      <div class="links"><a href="/control/cdc2025/cdc-part2.pdf" aria-label="CDC 2025 Part 2 slides (PDF)">Slides (PDF)</a></div>
+    </div>
+  </section>
+  <div class="wash">
+  <section class="block wrap edition" id="icml-2021">
+    <p class="kicker">International Conference on Machine Learning</p>
+    <div class="heading">
+      <div>
+        <h2>ICML 2021</h2>
+        <p class="by"><a href="/">Elad Hazan</a> <span>and</span> <a href="https://i-am-karan-singh.github.io/">Karan Singh</a></p>
+      </div>
+      <a href="https://icml.cc/virtual/2021/tutorial/10838">ICML slides and video</a>
+    </div>
+    <div class="row">
+      <div><span class="num">Part 1</span><div>From online convex optimization to control
+        <p>We introduce online gradient descent, formulate the control problem with adversarial disturbances and derive the gradient perturbation controller using online optimization with memory.</p>
+      </div></div>
+      <div class="links"><a href="/control/tutorials/icml2021-part1.pdf" aria-label="ICML 2021 Part 1 slides (PDF)">Slides (PDF)</a></div>
+    </div>
+    <div class="row">
+      <div><span class="num">Part 2</span><div>Unknown dynamics, partial observations and applications
+        <p>We study adaptive regret in changing environments, then apply the framework to controller verification and planning. The <a href="#experiments">notebooks and code</a> illustrate these ideas.</p>
+      </div></div>
+      <div class="links"><a href="/control/tutorials/icml2021-part2.pdf" aria-label="ICML 2021 Part 2 slides (PDF)">Slides (PDF)</a></div>
+    </div>
+  </section>
+  </div>
+<section class="block wrap" id="experiments">
+<div class="heading"><h2>Code and experiments</h2></div><p>The ICML tutorial includes notebooks and code for online control, controller verification and iterative learning. The <a href="https://github.com/MinRegret/deluca">Deluca library</a> provides differentiable environments and control algorithms.</p><div class="row"><div><span class="num">01</span><div>Online nonstochastic control</div></div><div class="links"><a href="https://colab.research.google.com/github/google/nsc-tutorial/blob/main/online-control.ipynb">Open in Colab</a></div></div>
+<div class="row"><div><span class="num">02</span><div>Adversarial disturbances for controller verification</div></div><div class="links"><a href="https://colab.research.google.com/github/google/nsc-tutorial/blob/main/controller-verification.ipynb">Open in Colab</a></div></div>
+<div class="row"><div><span class="num">03</span><div>Regret minimization for iterative learning control</div></div><div class="links"><a href="https://github.com/google/deluca-igpc">GitHub</a></div></div>
+<div class="row"><div><span class="num">04</span><div>Machine learning for mechanical ventilation control</div></div><div class="links"><a href="https://colab.research.google.com/drive/1BUVJJUR79mxiBVrqHSz2mjw0NdxnGnVt">Open in Colab</a></div></div>
+
+</section>
+<div class="wash">
+<section class="block wrap" id="references">
+<div class="heading"><h2>Bibliography</h2><button hidden aria-controls="references">Expand all</button></div><details>
+<summary><span class="num">01</span>Foundations of nonstochastic control</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/1902.08721">Online control with adversarial disturbances</a><br><small>N Agarwal, B Bullins, E Hazan, S Kakade, K Singh · International Conference on Machine Learning, 111-119</small></li>
+<li><a href="https://arxiv.org/abs/1909.05062">Logarithmic regret for online control</a><br><small>N Agarwal, E Hazan, K Singh · Advances in Neural Information Processing Systems 32 (NeurIPS 2019)</small></li>
+<li><a href="https://arxiv.org/abs/1911.12178">The nonstochastic control problem</a><br><small>E Hazan, S Kakade, K Singh · Algorithmic Learning Theory, 408-421</small></li>
+<li><a href="https://arxiv.org/abs/2007.04393">Adaptive regret for control of time-varying dynamics</a><br><small>P Gradu, E Hazan, E Minasyan</small></li>
+<li><a href="https://arxiv.org/abs/2007.06650">Black-box control for linear dynamical systems</a><br><small>X Chen, E Hazan</small></li>
+<li><a href="https://arxiv.org/abs/2001.09254">Improper learning for non-stochastic control</a><br><small>M Simchowitz, K Singh, E Hazan · Conference on Learning Theory, 3320-3436</small></li>
+<li><a href="https://proceedings.mlr.press/v119/foster20b.html">Logarithmic Regret for Adversarial Online Control</a><br><small>D Foster, M Simchowitz · International Conference on Machine Learning, 3211–3221 (2020)</small></li>
+<li><a href="https://arxiv.org/abs/2006.05910">Making Non-Stochastic Control (Almost) as Easy as Stochastic</a><br><small>M Simchowitz · Advances in Neural Information Processing Systems 33 (NeurIPS 2020)</small></li>
+<li><a href="https://arxiv.org/abs/2107.07732">Robust Online Control with Model Misspecification</a><br><small>X Chen, U Ghai, E Hazan, A Megretski</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">02</span>Extensions and applications</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/2008.05523">Non-stochastic control with bandit feedback</a><br><small>P Gradu, J Hallman, E Hazan · Advances in Neural Information Processing Systems 33</small></li>
+<li><a href="https://arxiv.org/abs/2012.06695">Generating Adversarial Disturbances for Controller Verification</a><br><small>U Ghai, D Snyder, A Majumdar, E Hazan · L4DC 2021</small></li>
+<li><a href="https://arxiv.org/abs/2102.13478">A Regret Minimization Approach to Iterative Learning Control</a><br><small>N Agarwal, E Hazan, A Majumdar, K Singh</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">03</span>Learning in nonstochastic dynamical systems</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/1711.00946">Learning linear dynamical systems via spectral filtering</a><br><small>E Hazan, K Singh, C Zhang · Advances in Neural Information Processing Systems 30 (NIPS 2017)</small></li>
+<li><a href="https://arxiv.org/abs/1802.03981">Spectral filtering for general linear dynamical systems</a><br><small>E Hazan, H Lee, K Singh, C Zhang, Y Zhang · Neural Information Processing Systems (NIPS), 2018</small></li>
+<li><a href="https://proceedings.mlr.press/v125/ghai20a.html">No-regret prediction in marginally stable systems</a><br><small>U Ghai, H Lee, K Singh, C Zhang, Y Zhang · Conference on Learning Theory, 1714-1757</small></li>
+<li><a href="https://arxiv.org/abs/2502.06545">Universal Sequence Preconditioning</a><br><small>A Marsden, E Hazan · NeurIPS 2025</small></li>
+<li><a href="https://arxiv.org/abs/2411.01035">Provable Length Generalization in Sequence Prediction via Spectral Filtering</a><br><small>A Marsden, E Dogariu, N Agarwal, X Chen, D Suo, E Hazan · ICML 2025</small></li>
+<li><a href="https://arxiv.org/abs/2508.11990">Universal Learning of Nonlinear Dynamics</a><br><small>E Dogariu, A Brahmbhatt, E Hazan</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">04</span>Online stochastic control</summary>
+<div class="readings"><ul>
+<li><a href="https://proceedings.mlr.press/v19/abbasi-yadkori11a.html">Regret Bounds for the Adaptive Control of Linear Quadratic Systems</a><br><small>Y Abbasi-Yadkori, C Szepesvári · COLT 2011, 1-26</small></li>
+<li>Model-Free Linear Quadratic Control via Reduction to Expert Prediction<br><small>Y Abbasi-Yadkori, N Lazic, C Szepesvari · The 22nd International Conference on Artificial Intelligence and Statistics</small></li>
+<li>Online Policy Gradient for Model Free Learning of Linear Quadratic Regulators with √T Regret<br><small>A Cassel, T Koren</small></li>
+<li>Logarithmic regret for learning linear quadratic regulators efficiently<br><small>A Cassel, A Cohen, T Koren · International Conference on Machine Learning, 1328-1337</small></li>
+<li>Online linear quadratic control<br><small>A Cohen, A Hasidim, T Koren, N Lazic, Y Mansour, K Talwar · International Conference on Machine Learning, 1029-1038</small></li>
+<li>Learning without mixing: Towards a sharp analysis of linear system identification<br><small>M Simchowitz, H Mania, S Tu, MI Jordan, B Recht · Conference On Learning Theory, 439-473</small></li>
+<li>Learning linear dynamical systems with semi-parametric least squares<br><small>M Simchowitz, R Boczar, B Recht · Conference on Learning Theory, 2714-2802</small></li>
+<li>Naive Exploration is optimal for online LQR<br><small>M Simchowitz, D Foster · International Conference on Machine Learning, 8937-8948</small></li>
+<li>Logarithmic regret bound in partially observable linear dynamical systems<br><small>S Lale, K Azizzadenesheli, B Hassibi, A Anandkumar</small></li>
+<li>Adaptive Control and Regret Minimization in Linear Quadratic Gaussian (LQG) Setting<br><small>S Lale, K Azizzadenesheli, B Hassibi, A Anandkumar</small></li>
+<li>Learning nonlinear dynamical systems from a single trajectory<br><small>D Foster, T Sarkar, A Rakhlin · Learning for Dynamics and Control, 851-861</small></li>
+<li>Global convergence of policy gradient methods for the linear quadratic regulator<br><small>M Fazel, R Ge, S Kakade, M Mesbahi · International Conference on Machine Learning, 1467-1476</small></li>
+<li>Online convex programming and regularization in adaptive control<br><small>M Raginsky, A Rakhlin, S Yüksel · 49th IEEE Conference on Decision and Control (CDC), 1957-1962</small></li>
+<li><a href="https://arxiv.org/abs/2010.13178">Geometric Exploration for Online Control</a><br><small>O Plevrakis, E Hazan · Advances in Neural Information Processing Systems 33 (NeurIPS 2020)</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">05</span>Competitive ratio for online control</summary>
+<div class="readings"><ul>
+<li>Competitive Control with Delayed Imperfect Information<br><small>C Yu, G Shi, SJ Chung, Y Yue, A Wierman</small></li>
+<li>Online Optimization with Memory and Competitive Control<br><small>G Shi, Y Lin, SJ Chung, Y Yue, A Wierman · Proceedings of NeurIPS</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">06</span>Regret minimization for Markov decision processes</summary>
+<div class="readings"><ul>
+<li>Online Markov decision processes<br><small>E Even-Dar, SM Kakade, Y Mansour · Mathematics of Operations Research 34 (3), 726-736</small></li>
+<li>Experts in a Markov decision process<br><small>E Even-Dar, SM Kakade, Y Mansour · Advances in neural information processing systems, 401-408</small></li>
+<li>Markov decision processes with arbitrary reward processes<br><small>JY Yu, S Mannor, N Shimkin · Mathematics of Operations Research 34 (3), 737-757</small></li>
+<li>Online Learning in Markov Decision Processes with Adversarially Chosen Transition Probability Distributions<br><small>Y Abbasi-Yadkori, P Bartlett, V Kanade, Y Seldin, C Szepesvari · Neural Information Processing Systems</small></li>
+<li>Better rates for any adversarial deterministic MDP<br><small>O Dekel, E Hazan · International Conference on Machine Learning, 675-683</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">07</span>Spectral control</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/2505.20943">Efficient Spectral Control of Partially Observed Linear Dynamical Systems</a><br><small>A Brahmbhatt, G Buzaglo, S Druchyna, E Hazan · arXiv preprint arXiv:2505.20943</small></li>
+<li><a href="https://arxiv.org/abs/2504.03952">A New Approach to Controlling Linear Dynamical Systems</a><br><small>A Brahmbhatt, G Buzaglo, S Druchyna, E Hazan · arXiv preprint arXiv:2504.03952</small></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">08</span>Books and further reading</summary>
+<div class="readings"><ul>
+<li><a href="/oco/">Introduction to Online Convex Optimization</a> · Elad Hazan</li>
+<li><a href="https://underactuated.mit.edu/">Underactuated Robotics</a> · Russ Tedrake</li>
+<li><a href="https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf">Reinforcement Learning: An Introduction</a> · Richard S. Sutton and Andrew G. Barto</li>
+<li><a href="https://rltheorybook.github.io/rltheorybook_AJKS.pdf">Reinforcement Learning: Theory and Algorithms</a> · Alekh Agarwal, Nan Jiang, Sham M. Kakade, and Wen Sun</li>
+<li><a href="https://banditalgs.com/">Bandit Algorithms</a> · Tor Lattimore and Csaba Szepesvári</li>
+<li><a href="https://www.dropbox.com/s/jipyia6rca0tpym/MonographRL_July16.pdf?dl=0">Control Systems &amp; Reinforcement Learning</a> · Sean Meyn</li>
+</ul></div>
+</details>
+
+</section>
+</div>
+<section class="block wrap" id="related">
+<div class="heading"><h2>Related materials</h2></div><div class="split">
+<div><p class="kicker">Elad Hazan and Karan Singh</p><h3>Online control book</h3></div>
+<div><ul>
+<li><a href="/control/">Introduction to Online Control</a></li>
+<li><a href="https://www.cambridge.org/core/books/introduction-to-online-control/4EAE3F32A195899D073E496D2EDBD730">Cambridge University Press</a></li>
+<li><a href="https://arxiv.org/abs/2211.09619">Book on arXiv</a></li>
+<li><a href="https://drive.google.com/file/d/1DDPrsWIineGu_LK_M2BpezT7aJTgGBwW/view?usp=sharing">Lecture notes</a></li>
+<li><a href="/control/course/">Computational Control Theory</a></li>
+</ul></div>
+</div>
+<div class="split">
+  <div><p class="kicker">UIUC · 2021</p><h3>Control and reinforcement learning</h3></div>
+  <div><ul>
+    <li><a href="https://drive.google.com/open?id=15O1gmFWUNbUDQ_C3n6CDW9H9dWJ7FeQ5">Workshop slides</a></li>
+    <li><a href="https://publish.illinois.edu/ids2-tripods/events/control-and-rl-spring2021/">Workshop program</a></li>
+  </ul></div>
+</div>
+</section>
+</main>
+<footer class="wrap">
+  <a href="/">Elad Hazan</a>
+  <a href="/control/">Introduction to Online Control</a>
+  <a href="/teaching/#tutorials">All tutorials</a>
+  <a href="#top">Back to top</a>
+</footer>
+</body>
+</html>

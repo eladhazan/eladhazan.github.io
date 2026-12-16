@@ -44,7 +44,7 @@ We develop [online nonstochastic control](/control/) and [spectral methods](/usp
 - **[Linearly convergent projection-free optimization](https://arxiv.org/abs/1301.4666)**  
   Frank-Wolfe methods replace expensive projections with linear optimization. This method achieves linear convergence for smooth, strongly convex objectives over polyhedral sets with one linear optimization step per iteration. Iteration counts grow logarithmically with inverse target accuracy and also depend on the objective and domain geometry.
 
-- **[Online nonstochastic control](/control/tutorial/)**  
+- **[Online nonstochastic control](/control/tutorials/)**  
   Under adversarial disturbances and changing costs, this framework uses regret minimization to learn disturbance-based control policies, competing with a benchmark policy class in hindsight. See [Introduction to Online Control](/control/) for theory and algorithms.
 
 See [Google Scholar](https://scholar.google.com/citations?user=LnhCGNMAAAAJ&hl=en&view_op=list_works&sortby=pubdate) for all publications and [our group webpage](https://www.minregret.com) for research updates.
