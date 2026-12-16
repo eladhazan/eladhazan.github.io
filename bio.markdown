@@ -10,6 +10,8 @@ Hazan co-developed AdaGrad, an adaptive optimization algorithm widely used in ma
 
 An ACM Fellow, Hazan has received the Bell Labs Prize and two IBM Goldberg Best Paper Awards. His research has been supported by a European Research Council grant, a Marie Curie fellowship, and a Google Research Award.
 
+[Short CV (PDF, 1 page)](/Elad-Hazan-Short-CV.pdf) · [Full CV (PDF, 26 pages)](/Elad-Hazan-CV.pdf)
+
 ### Research highlights
 
 - [Online Newton Step: logarithmic regret for exp-concave losses](https://link.springer.com/article/10.1007/s10994-007-5016-8)  
@@ -19,8 +21,5 @@ An ACM Fellow, Hazan has received the Bell Labs Prize and two IBM Goldberg Best 
 - [Linearly convergent conditional gradients for smooth, strongly convex optimization over polytopes](https://arxiv.org/abs/1301.4666)  
 - [Introducing nonstochastic control theory](/control/)  
 
-
 More details and papers: [group webpage](https://www.minregret.com).
-
-[Download full CV (PDF)](/cv-eh.pdf)
 

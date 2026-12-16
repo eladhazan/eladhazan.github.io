@@ -10,7 +10,7 @@ I develop algorithms and mathematical foundations for machine learning, optimiza
 
 At [Princeton AI Alignment and Safety (AIAS)](https://alignment.dais.princeton.edu/), we use game theory, mechanism design, and online learning to evaluate capabilities beyond human expertise and design incentives for reliable behavior.
 
-- [Measuring Intelligence Beyond Human Scale (SepaRank)](https://arxiv.org/abs/2607.07040): model-generated challenges for relative evaluation without human-authored benchmarks or a semantic judge.
+- [Measuring Intelligence Beyond Human Scale (SepaRank)](/separank/): model-generated challenges for relative evaluation without human-authored benchmarks or a semantic judge. [Paper](https://arxiv.org/abs/2607.07040) · [Experiments](/separank/#experiments)
 - [AI Alignment via Incentives and Correction](https://arxiv.org/abs/2605.01643): adapting rewards for solver–auditor interactions using bandit feedback.
 
 ## Online learning and optimization

@@ -18,7 +18,7 @@ See [research](/research/), [bio and CV](/bio/), and our [group webpage and blog
 
 ### Selected recent research
 
-- [Measuring Intelligence Beyond Human Scale](https://arxiv.org/abs/2607.07040)
+- [Measuring Intelligence Beyond Human Scale (SepaRank)](/separank/) · [Paper](https://arxiv.org/abs/2607.07040)
 - [AI Alignment via Incentives and Correction](https://arxiv.org/abs/2605.01643)
 - [Universal Sequence Preconditioning](https://arxiv.org/abs/2502.06545)
 
@@ -44,8 +44,10 @@ Other courses include [Theoretical Machine Learning](/cos511/), [Computational C
 
 ### Selected talks
 
+- [Measuring Intelligence Beyond Human Scale](https://docs.google.com/presentation/d/1dPp3p-oM4nHr_3lX0hN8OXakQ1Z0-HcBXsdutZEskt8/preview) — AI Week 2026 · Slides
+- [AI Alignment via Mechanism Design](https://mediacentral.princeton.edu/media/AI%2Bfor%2BAlignment%2B%2BSafety%2B%7C%2BElad%2BHazan/1_f6240e3v/420690023) — Princeton AIAS launch, 2026 · Video
 - [Provably Efficient Learning in Nonlinear Dynamical Systems via Spectral Transformers](https://lids.mit.edu/events/lids-seminar-elad-hazan)
 - [Optimization for Machine Learning](https://youtu.be/f0qQsz4-o68)
 - [The Nonstochastic Control Problem](https://www.youtube.com/watch?v=dmWXHmjVxcI)
 
-More talks and lectures on my [YouTube channel](https://www.youtube.com/@hazanprinceton).
+[AIAS podcast](https://alignment.dais.princeton.edu/aias-podcast) · [More talks and lectures on YouTube](https://www.youtube.com/@hazanprinceton)
