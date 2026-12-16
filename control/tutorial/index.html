@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Nonstochastic Control · ICML 2021 · Elad Hazan</title>
+  <meta name="description" content="Learn how online convex optimization leads to control algorithms that compete with the best policy in hindsight. The tutorial connects regret minimization with optimal, robust and adaptive control.">
+  <meta name="theme-color" content="#f8f7f1">
+  <link rel="canonical" href="https://www.ehazan.com/control/tutorial/">
+  <meta property="og:title" content="Online Nonstochastic Control · ICML 2021">
+  <meta property="og:description" content="Learn how online convex optimization leads to control algorithms that compete with the best policy in hindsight. The tutorial connects regret minimization with optimal, robust and adaptive control.">
+  <meta property="og:url" content="https://www.ehazan.com/control/tutorial/">
+  <link rel="stylesheet" href="/assets/learning/site.css">
+  <script defer src="/assets/learning/site.js"></script>
+  
+</head>
+<body id="top" class="academic">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="/">Elad Hazan</a>
+<nav aria-label="Page navigation"><a href="#talks">Slides</a> <a href="#experiments">Code</a> <a href="#papers">Reading</a> <a href="/control/">Control book</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap lead">
+<div>
+<p class="kicker">ICML 2021 · Tutorial</p>
+<h1>Online Nonstochastic Control</h1>
+<p class="by"><a href="/">Elad Hazan</a> <span>and</span> <a href="https://i-am-karan-singh.github.io/">Karan Singh</a></p>
+<p class="intro">Learn how online convex optimization leads to control algorithms that compete with the best policy in hindsight. The tutorial connects regret minimization with optimal, robust and adaptive control.</p>
+<div class="actions"><a href="https://icml.cc/virtual/2021/tutorial/10838" class="primary">ICML slides and video</a> <a href="#experiments">Try the notebooks</a></div>
+</div>
+
+</div></section>
+<section class="block wrap" id="talks">
+<div class="heading"><h2>Slides and recordings</h2></div><div class="row"><div><span class="num">2021</span><div>ICML · Online Nonstochastic Control</div></div><div class="links"><a href="https://drive.google.com/open?id=1g8i2-jEZOpyMRZLqAlQy8qeFm7bZ1i7s">Part 1</a> <a href="https://drive.google.com/open?id=1--6YWxnk5cwVpcddPsj2TyfuwCHbi5gn">Part 2</a> <a href="https://icml.cc/virtual/2021/tutorial/10838">Conference page</a></div></div>
+<div class="row"><div><span class="num">2021</span><div>UIUC · Control and reinforcement learning</div></div><div class="links"><a href="https://drive.google.com/open?id=15O1gmFWUNbUDQ_C3n6CDW9H9dWJ7FeQ5">Slides</a> <a href="https://publish.illinois.edu/ids2-tripods/events/control-and-rl-spring2021/">Workshop</a></div></div>
+<div class="row"><div><span class="num">2025</span><div>CDC · Introduction to Nonstochastic Online Control</div></div><div class="links"><a href="https://drive.google.com/open?id=1pjX34V5s5Bt9wX9udPOYi-8RiKNe07B4">Part 1</a> <a href="https://drive.google.com/open?id=1K8fdU66ZhMVt1yEYF-HqKaalq2jYL2jF">Part 2</a> <a href="https://www.ieeecss.org/presentation/conference-tutorial-session/introduction-nonstochastic-online-control">Tutorial</a></div></div>
+
+</section>
+<section class="block wrap" id="experiments">
+<div class="heading"><h2>Code and experiments</h2></div><p>These notebooks illustrate online control, controller evaluation and iterative learning. The <a href="https://github.com/MinRegret/deluca">Deluca library</a> provides differentiable environments and control algorithms.</p><div class="row"><div><span class="num">01</span><div>Online nonstochastic control</div></div><div class="links"><a href="https://colab.research.google.com/github/google/nsc-tutorial/blob/main/online-control.ipynb">Open in Colab</a></div></div>
+<div class="row"><div><span class="num">02</span><div>Adversarial disturbances for controller verification</div></div><div class="links"><a href="https://colab.research.google.com/github/google/nsc-tutorial/blob/main/controller-verification.ipynb">Open in Colab</a></div></div>
+<div class="row"><div><span class="num">03</span><div>Regret minimization for iterative learning control</div></div><div class="links"><a href="https://github.com/google/deluca-igpc">GitHub</a></div></div>
+<div class="row"><div><span class="num">04</span><div>Machine learning for mechanical ventilation control</div></div><div class="links"><a href="https://colab.research.google.com/drive/1BUVJJUR79mxiBVrqHSz2mjw0NdxnGnVt">Open in Colab</a></div></div>
+
+</section>
+<section class="block wrap" id="papers">
+<div class="heading"><h2>Reading list</h2><button hidden aria-controls="papers">Expand all</button></div><details>
+<summary><span class="num">01</span>Online control and regret</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/1902.08721">Online Control with Adversarial Disturbances</a></li>
+<li><a href="https://arxiv.org/abs/1909.05062">Logarithmic Regret for Online Control</a></li>
+<li><a href="https://arxiv.org/abs/1911.12178">The Nonstochastic Control Problem</a></li>
+<li><a href="https://arxiv.org/abs/2007.04393">Adaptive Regret for Control of Time-Varying Dynamics</a></li>
+<li><a href="https://arxiv.org/abs/2007.06650">Black-Box Control for Linear Dynamical Systems</a></li>
+<li><a href="https://arxiv.org/abs/2001.09254">Improper Learning for Non-Stochastic Control</a></li>
+<li><a href="https://proceedings.mlr.press/v119/foster20b.html">Logarithmic Regret for Adversarial Online Control</a></li>
+<li><a href="https://arxiv.org/abs/2107.07732">Robust Online Control with Model Misspecification</a></li>
+<li><a href="https://arxiv.org/abs/2008.05523">Non-Stochastic Control with Bandit Feedback</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">02</span>Applications and related work</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/2012.06695">Generating Adversarial Disturbances for Controller Verification</a></li>
+<li><a href="https://arxiv.org/abs/2102.13478">A Regret Minimization Approach to Iterative Learning Control</a></li>
+<li><a href="https://proceedings.mlr.press/v125/ghai20a.html">No-Regret Prediction in Marginally Stable Systems</a></li>
+<li><a href="https://proceedings.mlr.press/v19/abbasi-yadkori11a.html">Regret Bounds for the Adaptive Control of Linear Quadratic Systems</a></li>
+<li><a href="https://arxiv.org/abs/2010.13178">Geometric Exploration for Online Control</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">03</span>Books and lecture notes</summary>
+<div class="readings"><ul>
+<li><a href="/control/">Introduction to Online Control</a></li>
+<li><a href="/oco/">Introduction to Online Convex Optimization</a></li>
+<li><a href="https://underactuated.mit.edu/">Underactuated Robotics</a></li>
+<li><a href="https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf">Reinforcement Learning: An Introduction</a></li>
+<li><a href="https://rltheorybook.github.io/rltheorybook_AJKS.pdf">Reinforcement Learning: Theory and Algorithms</a></li>
+<li><a href="https://banditalgs.com/">Bandit Algorithms</a></li>
+<li><a href="https://www.dropbox.com/s/jipyia6rca0tpym/MonographRL_July16.pdf?dl=0">Control Systems &amp; Reinforcement Learning</a></li>
+<li><a href="/control/course/">Computational Control Theory</a></li>
+</ul></div>
+</details>
+
+</section>
+
+</main>
+<footer class="wrap"><a href="/">Elad Hazan</a> <a href="/#books-and-surveys">Books and surveys</a> <a href="/teaching/">Teaching</a> <a href="#top">Back to top ↑</a></footer>
+</body></html>

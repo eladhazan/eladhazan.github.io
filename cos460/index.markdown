@@ -18,4 +18,4 @@ Prerequisite: COS 324, Introduction to Machine Learning, or equivalent preparati
 
 ## Related courses
 
-[COS 597Q: AI Safety & Alignment, Fall 2023](https://sites.google.com/view/cos598aisafety/) — earlier graduate seminar materials.
+[COS 597Q: AI Safety & Alignment, Fall 2023](/cos597q/fall2023/) — earlier graduate seminar materials.

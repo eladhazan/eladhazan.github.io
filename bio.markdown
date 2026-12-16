@@ -17,7 +17,7 @@ An ACM Fellow, Hazan has received the Bell Labs Prize and two IBM Goldberg Best 
 - [AdaGrad: adaptive gradient methods](https://dl.acm.org/doi/10.5555/1953048.2021068)  
 - [Fast, simple low-rank SDP solver with guarantees](https://link.springer.com/chapter/10.1007/978-3-540-78773-0_27)  
 - [Linearly convergent conditional gradients for smooth, strongly convex optimization over polytopes](https://arxiv.org/abs/1301.4666)  
-- [Introducing nonstochastic control theory](https://sites.google.com/view/online-nonstochastic-control/home)  
+- [Introducing nonstochastic control theory](/control/)  
 
 
 More details and papers: [group webpage](https://www.minregret.com).

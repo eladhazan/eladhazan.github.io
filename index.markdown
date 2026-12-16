@@ -29,8 +29,8 @@ See [research](/research/), [bio and CV](/bio/), and our [group webpage and blog
 ### Books and surveys
 
 - [Introduction to Online Convex Optimization](/oco/) · [LeanOCO](/LeanOCO/)
-- [Optimization for Machine Learning](https://arxiv.org/abs/1909.03550)
-- [Introduction to Online Nonstochastic Control](https://sites.google.com/view/online-nonstochastic-control/home)
+- [Optimization for Machine Learning](/optml/)
+- [Introduction to Online Control](/control/) · with Karan Singh
 
 ---
 
@@ -38,7 +38,7 @@ See [research](/research/), [bio and CV](/bio/), and our [group webpage and blog
 
 Spring 2027 · [COS 460: AI Safety and Alignment](/cos460/spring2027/)
 
-Other courses include Theoretical Machine Learning, Computational Control Theory, and Introduction to Machine Learning. [Course websites, semesters, and tutorials](/teaching/).
+Other courses include [Theoretical Machine Learning](/cos511/), [Computational Control Theory](/control/course/), and Introduction to Machine Learning. [Course websites, semesters, and tutorials](/teaching/).
 
 ---
 

@@ -21,7 +21,7 @@ Book: [Introduction to Online Convex Optimization](/oco/).
 
 ## Control and sequence modeling
 
-We develop [online nonstochastic control](https://sites.google.com/view/online-nonstochastic-control/home) and spectral methods for learning dynamical systems and modeling long sequences.
+We develop [online nonstochastic control](/control/) and [spectral methods](/usp/) for learning dynamical systems and modeling long sequences.
 
 - [Universal Sequence Preconditioning](https://arxiv.org/abs/2502.06545): memory-efficient prediction using orthogonal polynomials, with a [second-order extension](https://arxiv.org/abs/2605.08390).
 - [Universal Learning of Nonlinear Dynamics](https://arxiv.org/abs/2508.11990): provable prediction through observation-based spectral filtering.
@@ -44,7 +44,7 @@ We develop [online nonstochastic control](https://sites.google.com/view/online-n
 - **[Linearly convergent projection-free optimization](https://arxiv.org/abs/1301.4666)**  
   Frank-Wolfe methods replace expensive projections with linear optimization. This method achieves linear convergence for smooth, strongly convex objectives over polyhedral sets with one linear optimization step per iteration. Iteration counts grow logarithmically with inverse target accuracy and also depend on the objective and domain geometry.
 
-- **[Online nonstochastic control](https://sites.google.com/view/online-nonstochastic-control/home)**  
-  Under adversarial disturbances and changing costs, this framework uses regret minimization to learn disturbance-based control policies, competing with a benchmark policy class in hindsight. See [Introduction to Online Control](https://arxiv.org/abs/2211.09619) for theory and algorithms.
+- **[Online nonstochastic control](/control/tutorial/)**  
+  Under adversarial disturbances and changing costs, this framework uses regret minimization to learn disturbance-based control policies, competing with a benchmark policy class in hindsight. See [Introduction to Online Control](/control/) for theory and algorithms.
 
 See [Google Scholar](https://scholar.google.com/citations?user=LnhCGNMAAAAJ&hl=en&view_op=list_works&sortby=pubdate) for all publications and [our group webpage](https://www.minregret.com) for research updates.

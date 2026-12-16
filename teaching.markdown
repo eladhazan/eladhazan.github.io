@@ -10,15 +10,16 @@ permalink: /teaching/
 
 ### Previous courses
 
-- [Theoretical Machine Learning (COS 511)](https://sites.google.com/view/cos-511-spring-2026/home) — Spring 2026. Statistical and online learning, optimization, and learning and control in dynamical systems.
-- [AI Safety & Alignment (COS 597Q)](https://sites.google.com/view/cos598aisafety/) — Fall 2023. Advanced seminar on AI risks, alignment methods, interpretability, and game-theoretic approaches.
+- [Theoretical Machine Learning (COS 511)](/cos511/) — Spring 2026 and [earlier offerings](/cos511/#offerings). Statistical and online learning, optimization, and learning and control in dynamical systems.
+- [AI Safety & Alignment (COS 597Q)](/cos597q/fall2023/) — Fall 2023. Advanced seminar on AI risks, alignment methods, interpretability, and game-theoretic approaches.
 - [Introduction to Machine Learning (COS 324)](https://www.cs.princeton.edu/courses/archive/spring21/cos324/) — Spring 2021. Introduction to machine learning principles and algorithms.
-- [Computational Control Theory (COS 597D)](https://sites.google.com/view/cos59x-cct/) — 2020–21 materials. Control and reinforcement learning, emphasizing efficient algorithms, nonstochastic control, and regret minimization.
+- [Computational Control Theory (COS 597D)](/control/course/) — 2020–21 materials. Control and reinforcement learning, emphasizing efficient algorithms, nonstochastic control, and regret minimization.
+- [Optimization for Machine Learning (COS 598D)](/optml/) — Lecture notes, exercises, and student scribe notes.
 
 ### Tutorials
 
-- [New Techniques for Sequence Prediction: Spectral Filtering and Preconditioning](https://sites.google.com/view/usp-tutorial/home) — ICML 2026.
+- [New Techniques for Sequence Prediction: Spectral Filtering and Preconditioning](/usp/) — ICML 2026.
 - [Introduction to Nonstochastic Online Control](https://www.ieeecss.org/presentation/conference-tutorial-session/introduction-nonstochastic-online-control) — CDC 2025.
-- [Online Nonstochastic Control](https://sites.google.com/view/nsc-tutorial/home) — ICML 2020.
+- [Online Nonstochastic Control](/control/tutorial/) — ICML 2021.
 
 See also my [books and surveys](/#books-and-surveys).

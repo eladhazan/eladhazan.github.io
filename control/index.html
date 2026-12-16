@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction to Online Control · Elad Hazan</title>
+  <meta name="description" content="How can a controller learn when both the costs and the disturbances can change adversarially? This book develops online nonstochastic control through the lens of regret minimization.">
+  <meta name="theme-color" content="#f8f7f1">
+  <link rel="canonical" href="https://www.ehazan.com/control/">
+  <meta property="og:title" content="Introduction to Online Control">
+  <meta property="og:description" content="How can a controller learn when both the costs and the disturbances can change adversarially? This book develops online nonstochastic control through the lens of regret minimization.">
+  <meta property="og:url" content="https://www.ehazan.com/control/">
+  <link rel="stylesheet" href="/assets/learning/site.css">
+  <script defer src="/assets/learning/site.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Introduction to Online Control", "author": [{"@type": "Person", "name": "Elad Hazan"}, {"@type": "Person", "name": "Karan Singh"}], "isbn": "9781009499668", "datePublished": "2026", "publisher": {"@type": "Organization", "name": "Cambridge University Press"}, "url": "https://www.ehazan.com/control/"}</script>
+</head>
+<body id="top" class="illustrated">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="/">Elad Hazan</a>
+<nav aria-label="Page navigation"><a href="#chapters">Chapters</a> <a href="#teaching">Teaching</a> <a href="#research">Research</a> <a href="#cite">Cite</a> <a href="/oco/">OCO ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap lead">
+<div>
+<p class="kicker">Cambridge University Press · 2026</p>
+<h1><em>Introduction to</em> Online Control</h1>
+<p class="by"><a href="/">Elad Hazan</a> <span>and</span> <a href="https://i-am-karan-singh.github.io/">Karan Singh</a></p>
+<p class="intro">How can a controller learn when both the costs and the disturbances can change adversarially? This book develops online nonstochastic control through the lens of regret minimization.</p>
+<div class="actions"><a href="https://arxiv.org/pdf/2211.09619" class="primary">Read for free</a> <a href="https://doi.org/10.1017/9781009499705">Cambridge edition</a> <a href="https://arxiv.org/abs/2211.09619">arXiv</a></div>
+</div>
+<figure class="plot" data-demo="control">
+<p class="kicker">Feedback in a linear system</p><div class="legend"><span>With feedback</span><span>Free response</span></div>
+<svg viewBox="0 0 420 224" role="img" aria-label="Position over 80 time steps after a displacement. The dashed line shows the unforced response."><path d="M10.00 12.00 L10.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M50.00 12.00 L50.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M90.00 12.00 L90.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M130.00 12.00 L130.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M170.00 12.00 L170.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M210.00 12.00 L210.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M250.00 12.00 L250.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M290.00 12.00 L290.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M330.00 12.00 L330.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M370.00 12.00 L370.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M410.00 12.00 L410.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M10.00 12.00 L410.00 12.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M10.00 52.00 L410.00 52.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M10.00 92.00 L410.00 92.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M10.00 132.00 L410.00 132.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M10.00 172.00 L410.00 172.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M10.00 212.00 L410.00 212.00" fill="none" stroke="#31505c" stroke-width="1" /><path d="M10.00 22.00 L15.00 27.40 L20.00 37.82 L25.00 52.59 L30.00 70.78 L35.00 91.25 L40.00 112.77 L45.00 134.03 L50.00 153.75 L55.00 170.77 L60.00 184.09 L65.00 192.95 L70.00 196.87 L75.00 195.66 L80.00 189.44 L85.00 178.64 L90.00 163.94 L95.00 146.28 L100.00 126.73 L105.00 106.50 L110.00 86.80 L115.00 68.81 L120.00 53.59 L125.00 42.03 L130.00 34.78 L135.00 32.23 L140.00 34.50 L145.00 41.40 L150.00 52.46 L155.00 66.98 L160.00 84.06 L165.00 102.65 L170.00 121.61 L175.00 139.81 L180.00 156.15 L185.00 169.68 L190.00 179.62 L195.00 185.40 L200.00 186.71 L205.00 183.53 L210.00 176.10 L215.00 164.89 L220.00 150.62 L225.00 134.17 L230.00 116.56 L235.00 98.85 L240.00 82.11 L245.00 67.33 L250.00 55.37 L255.00 46.94 L260.00 42.49 L265.00 42.26 L270.00 46.21 L275.00 54.07 L280.00 65.33 L285.00 79.28 L290.00 95.05 L295.00 111.68 L300.00 128.16 L305.00 143.51 L310.00 156.81 L315.00 167.30 L320.00 174.36 L325.00 177.60 L330.00 176.88 L335.00 172.28 L340.00 164.10 L345.00 152.88 L350.00 139.32 L355.00 124.25 L360.00 108.60 L365.00 93.31 L370.00 79.30 L375.00 67.38 L380.00 58.27 L385.00 52.47 L390.00 50.30 L395.00 51.85 L400.00 56.99 L405.00 65.39 L410.00 76.50" fill="none" stroke="#ffba84" stroke-width="2" stroke-dasharray="6 5"/><path d="M10.00 22.00 L15.00 27.40 L20.00 37.28 L25.00 50.56 L30.00 66.06 L35.00 82.62 L40.00 99.12 L45.00 114.57 L50.00 128.17 L55.00 139.31 L60.00 147.58 L65.00 152.80 L70.00 155.01 L75.00 154.39 L80.00 151.29 L85.00 146.18 L90.00 139.58 L95.00 132.05 L100.00 124.15 L105.00 116.39 L110.00 109.21 L115.00 103.00 L120.00 98.00 L125.00 94.40 L130.00 92.25 L135.00 91.52 L140.00 92.10 L145.00 93.81 L150.00 96.42 L155.00 99.68 L160.00 103.32 L165.00 107.08 L170.00 110.73 L175.00 114.04 L180.00 116.87 L185.00 119.10 L190.00 120.66 L195.00 121.52 L200.00 121.72 L205.00 121.31 L210.00 120.39 L215.00 119.07 L220.00 117.47 L225.00 115.71 L230.00 113.93 L235.00 112.23 L240.00 110.70 L245.00 109.42 L250.00 108.43 L255.00 107.76 L260.00 107.43 L265.00 107.40 L270.00 107.66 L275.00 108.14 L280.00 108.81 L285.00 109.59 L290.00 110.43 L295.00 111.27 L300.00 112.07 L305.00 112.77 L310.00 113.35 L315.00 113.78 L320.00 114.06 L325.00 114.19 L330.00 114.17 L335.00 114.02 L340.00 113.77 L345.00 113.44 L350.00 113.06 L355.00 112.65 L360.00 112.26 L365.00 111.89 L370.00 111.57 L375.00 111.31 L380.00 111.12 L385.00 111.00 L390.00 110.96 L395.00 110.98 L400.00 111.06 L405.00 111.19 L410.00 111.36" fill="none" stroke="#89e8cc" stroke-width="3" id="trajectory"/><circle cx="10" cy="22" r="4" fill="#89e8cc"/></svg>
+<div class="adjust" hidden><label for="parameter">Velocity gain</label>
+<input id="parameter" type="range" min="0" max="0.6" step="0.01" value="0.1"><output for="parameter"></output></div>
+<figcaption>A spring starts at rest, one unit from equilibrium. Vary the damping to see how quickly the position settles.</figcaption>
+</figure>
+</div></section>
+<section class="block wrap" id="chapters">
+<div class="heading"><h2>Inside the book</h2><button hidden aria-controls="chapters">Expand all</button></div><p>Chapter links open the expanded April 2026 edition on arXiv. It adds chapters on Luenberger observers and nonlinear dynamics, as well as an appendix on online least squares. Chapters 14 and 15 correspond to Chapters 12 and 13 in the Cambridge edition.</p><div class="split">
+<div><p class="kicker">Part I</p><h3>Background in control and reinforcement learning</h3></div>
+<div><details>
+<summary><span class="num">01</span>Introduction</summary>
+<div class="inner"><p>What is This Book About? · The Origins of Control · Formalization and Examples of a Control Problem · Simple Control Algorithms · Classical Theory: Optimal and Robust Control · The Need for a New Theory</p><a href="https://arxiv.org/pdf/2211.09619v8#page=21">Open PDF at page 3 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">02</span>Dynamical Systems</summary>
+<div class="inner"><p>Examples of Dynamical Systems · Solution Concepts for Dynamical Systems · Complexity of Dynamical Systems and Hardness of Stabilizability</p><a href="https://arxiv.org/pdf/2211.09619v8#page=33">Open PDF at page 15 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">03</span>Markov Decision Processes</summary>
+<div class="inner"><p>Reinforcement Learning · Markov Decision Processes · The Bellman Equation · The Value Iteration Algorithm</p><a href="https://arxiv.org/pdf/2211.09619v8#page=47">Open PDF at page 29 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">04</span>Linear Dynamical Systems</summary>
+<div class="inner"><p>Approximating General Dynamics via LTV Systems · Stabilizability of Linear Systems · Controllability of Linear Dynamical Systems · Quantitative Definitions</p><a href="https://arxiv.org/pdf/2211.09619v8#page=65">Open PDF at page 47 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">05</span>Optimal Control of Linear Dynamical Systems</summary>
+<div class="inner"><p>The Linear Quadratic Regulator · Optimal Solution of the LQR · Infinite Horizon LQR · Robust Control</p><a href="https://arxiv.org/pdf/2211.09619v8#page=75">Open PDF at page 57 ↗</a></div>
+</details>
+</div>
+</div>
+<div class="split">
+<div><p class="kicker">Part II</p><h3>Basics of online control</h3></div>
+<div><details>
+<summary><span class="num">06</span>Regret in Control</summary>
+<div class="inner"><p>Online Convex Optimization · Regret for Control · Expressivity of Control Policy Classes</p><a href="https://arxiv.org/pdf/2211.09619v8#page=87">Open PDF at page 69 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">07</span>Online Nonstochastic Control</summary>
+<div class="inner"><p>From Optimal and Robust to Online Control · The Online Nonstochastic Control Problem · The Gradient Perturbation Controller</p><a href="https://arxiv.org/pdf/2211.09619v8#page=101">Open PDF at page 83 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">08</span>Online Nonstochastic System Identification</summary>
+<div class="inner"><p>The Role of System Identification in Online Control · A Nonstochastic Approach to System Identification · Nonstochastic System Identification · From Indentification to Nonstochastic Control</p><a href="https://arxiv.org/pdf/2211.09619v8#page=113">Open PDF at page 95 ↗</a></div>
+</details>
+</div>
+</div>
+<div class="split">
+<div><p class="kicker">Part III</p><h3>Learning and filtering</h3></div>
+<div><details>
+<summary><span class="num">09</span>Learning in Unknown Linear Dynamical Systems</summary>
+<div class="inner"><p>Learning in Dynamical Systems · Online Learning of Dynamical Systems · Classes of Prediction Rules · Convex Relaxations of Linear Dynamical Predictors · Efficient Learning of Linear Predictors</p><a href="https://arxiv.org/pdf/2211.09619v8#page=125">Open PDF at page 107 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">10</span>Kalman Filtering</summary>
+<div class="inner"><p>Observable Systems · The Kalman Filter · Bayes-Optimality under Gaussian Noise</p><a href="https://arxiv.org/pdf/2211.09619v8#page=139">Open PDF at page 121 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">11</span>Spectral Filtering</summary>
+<div class="inner"><p>Spectral filtering in One Dimension · Spectral Predictors · Online Spectral Filtering</p><a href="https://arxiv.org/pdf/2211.09619v8#page=151">Open PDF at page 133 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">12</span>Luenberger Observers</summary>
+<div class="inner"><p>Lower Bounds for Learning Asymmetric LDS · Pole Placement · The Luenberger Observer · Reduction to Stable Learning</p><a href="https://arxiv.org/pdf/2211.09619v8#page=165">Open PDF at page 147 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">13</span>Learning in Nonlinear Dynamical Systems</summary>
+<div class="inner"><p>Global Linear Approximation via Discretization · The Koopman Operator · Improper Learning of Nonlinear Dynamics</p><a href="https://arxiv.org/pdf/2211.09619v8#page=179">Open PDF at page 161 ↗</a></div>
+</details>
+</div>
+</div>
+<div class="split">
+<div><p class="kicker">Part IV</p><h3>Online control with partial observation</h3></div>
+<div><details>
+<summary><span class="num">14</span>Policy Classes for Partially Observed Systems</summary>
+<div class="inner"><p>Linear Observation Action Controllers · Linear Dynamic Controllers · Disturbance Response Controllers</p><a href="https://arxiv.org/pdf/2211.09619v8#page=195">Open PDF at page 177 ↗</a></div>
+</details>
+<details>
+<summary><span class="num">15</span>Online Nonstochastic Control with Partial Observation</summary>
+<div class="inner"><p>The Gradient Response Controller · Extension to Time Varying Systems</p><a href="https://arxiv.org/pdf/2211.09619v8#page=207">Open PDF at page 189 ↗</a></div>
+</details>
+</div>
+</div>
+<div class="split">
+<div><p class="kicker">Appendix</p><h3>Online learning</h3></div>
+<div><details>
+<summary><span class="num">A</span>Second Order Online Learning with the Square Loss</summary>
+<div class="inner"><p>Setting · Algorithm: ONS for Square Loss · Regret Bound · The VAW Algorithm for Online Least Squares</p><a href="https://arxiv.org/pdf/2211.09619v8#page=217">Open PDF at page 199 ↗</a></div>
+</details>
+</div>
+</div>
+
+</section>
+<div class="wash"><section class="block wrap" id="teaching">
+<div class="heading"><h2>Lectures and experiments</h2></div><div class="columns"><div><p class="kicker">ICML 2021</p><h3><a href="/control/tutorial/">Online Nonstochastic Control</a></h3><p>Elad Hazan and Karan Singh introduce the theory, with slides, a recording link and computational experiments.</p></div>
+<div><p class="kicker">Princeton · COS 597D</p><h3><a href="/control/course/">Computational Control Theory</a></h3><p>Lecture notes and readings on dynamical systems, reinforcement learning and online control.</p></div>
+<div><p class="kicker">ICML 2026</p><h3><a href="/usp/">Sequence prediction</a></h3><p>Elad Hazan and Annie Marsden develop spectral filtering and preconditioning for learning from long sequences.</p></div>
+</div>
+</section>
+</div><section class="block wrap" id="research">
+<div class="heading"><h2>Further reading</h2></div><div class="split">
+<div><p class="kicker">Foundations</p><h3>Regret and control</h3></div>
+<div><ul>
+<li><a href="/oco/">Introduction to Online Convex Optimization</a></li>
+<li><a href="https://arxiv.org/abs/1902.08721">Online Control with Adversarial Disturbances</a></li>
+<li><a href="https://arxiv.org/abs/1911.12178">The Nonstochastic Control Problem</a></li>
+<li><a href="https://youtu.be/dmWXHmjVxcI">The Nonstochastic Control Problem · recorded talk</a></li>
+<li><a href="https://www.ieeecss.org/presentation/conference-tutorial-session/introduction-nonstochastic-online-control">Introduction to Nonstochastic Online Control · CDC 2025</a></li>
+</ul></div>
+</div>
+<div class="split">
+<div><p class="kicker">Recent work</p><h3>Prediction and filtering</h3></div>
+<div><ul>
+<li><a href="https://arxiv.org/abs/2502.06545">Universal Sequence Preconditioning</a></li>
+<li><a href="https://arxiv.org/abs/2508.11990">Universal Learning of Nonlinear Dynamics</a></li>
+<li><a href="https://arxiv.org/abs/2605.08390">The Power of Second Order Methods for Sequence Preconditioning</a></li>
+</ul></div>
+</div>
+
+</section>
+<section class="wrap block" id="cite"><div class="heading"><h2>Citation</h2><button hidden id="copy" aria-live="polite">Copy BibTeX</button></div><pre>@book{hazan2026control,
+  author = {Elad Hazan and Karan Singh},
+  title = {Introduction to Online Control},
+  publisher = {Cambridge University Press},
+  year = {2026},
+  doi = {10.1017/9781009499705}
+}</pre></section>
+</main>
+<footer class="wrap"><a href="/">Elad Hazan</a> <a href="/#books-and-surveys">Books and surveys</a> <a href="/teaching/">Teaching</a> <a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Safety and Alignment · COS 597Q · Fall 2023 · Elad Hazan</title>
+  <meta name="description" content="What risks do advanced AI systems pose, and how can we tell whether safeguards work? This seminar examined alignment through machine learning, game theory, philosophy and economics.">
+  <meta name="theme-color" content="#f8f7f1">
+  <link rel="canonical" href="https://www.ehazan.com/cos597q/fall2023/">
+  <meta property="og:title" content="AI Safety and Alignment · COS 597Q · Fall 2023">
+  <meta property="og:description" content="What risks do advanced AI systems pose, and how can we tell whether safeguards work? This seminar examined alignment through machine learning, game theory, philosophy and economics.">
+  <meta property="og:url" content="https://www.ehazan.com/cos597q/fall2023/">
+  <link rel="stylesheet" href="/assets/learning/site.css">
+  <script defer src="/assets/learning/site.js"></script>
+  
+</head>
+<body id="top" class="academic">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="/">Elad Hazan</a>
+<nav aria-label="Page navigation"><a href="#readings">Readings</a> <a href="#slides">Slides</a> <a href="#course">Seminar</a> <a href="/cos460/spring2027/">COS 460</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap lead">
+<div>
+<p class="kicker">Princeton University · COS 597Q · Fall 2023</p>
+<h1>AI Safety and Alignment</h1>
+<p class="by"><a href="/">Elad Hazan</a></p>
+<p class="intro">What risks do advanced AI systems pose, and how can we tell whether safeguards work? This seminar examined alignment through machine learning, game theory, philosophy and economics.</p>
+
+</div>
+
+</div></section>
+<section class="block wrap" id="readings">
+<div class="heading"><h2>Seminar readings</h2><button hidden aria-controls="readings">Expand all</button></div><details>
+<summary><span class="num">01</span>Introduction</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/2209.00626">The alignment problem from a deep learning perspective, Ngo et al. (2022)</a></li>
+<li><a href="https://arxiv.org/abs/1606.06565">Concrete Problems in AI Safety, Amodei et al. (2016)</a></li>
+<li><a href="https://www.cold-takes.com/why-ai-alignment-could-be-hard-with-modern-deep-learning/">Why AI alignment could be hard with modern deep learning, Cotra (2021)</a></li>
+<li><a href="https://openai.com/blog/introducing-superalignment">Introducing Superalignment, Leike and Sutskever (2023)</a></li>
+<li><a href="https://www.safe.ai/statement-on-ai-risk">Statement on AI risk, Center for AI Safety (2023)</a></li>
+<li><a href="https://www.theguardian.com/tv-and-radio/2023/jul/10/unknown-killer-robots-review-the-future-of-ai-will-fill-you-with-unholy-terror">Unknown: Killer Robots review – the future of AI will fill you with unholy terror, The Guardian (2023).</a></li>
+<li><a href="https://www.palantir.com/platforms/aip/">Palantir AIP for Defense, Palantir (2023)</a></li>
+<li><a href="https://www.vox.com/future-perfect/2022/8/10/23298108/ai-dangers-ethics-alignment-present-future-risk">There are two factions working to prevent AI dangers. Here’s why they’re deeply divided. Piper (2022)</a></li>
+<li><a href="https://www.newyorker.com/magazine/2022/08/15/the-reluctant-prophet-of-effective-altruism">The Reluctant Prophet of Effective Altruism, Lewis Kraus (2022).</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://www.alignmentforum.org/">AI Alignment Forum</a></li>
+<li><a href="https://www.lesswrong.com/">LessWrong</a></li>
+<li><a href="https://forum.effectivealtruism.org/">Effective Altruism Forum</a></li>
+<li><a href="https://www.aisafetysupport.org/resources/lots-of-links">AI Safety Support - Lots of Links</a></li>
+<li><a href="https://sites.google.com/princeton.edu/princeton-ai-alignment">Princeton AI Alignment</a></li>
+<li><a href="https://library.oapen.org/bitstream/handle/20.500.12657/51945/978-3-030-86144-5.pdf?sequence=1#page=33">Artificial intelligence and the problem of control, Russell (2019)</a></li>
+<li><a href="https://www.amacad.org/publication/if-we-succeed">If we succeed, Russell (2022)</a></li>
+<li><a href="https://arxiv.org/abs/2206.13353">Is Power-Seeking AI an Existential Risk? Carlsmith (2022)</a></li>
+<li><a href="https://www.amazon.com/dp/B07N5J5FTS">Human Compatible: Artificial Intelligence and the Problem of Control, Russell (2019)</a></li>
+<li><a href="https://www.amazon.com/dp/B085T55LGK">The Alignment Problem: Machine Learning and Human Values, Christian (2020)</a></li>
+<li><a href="https://astralcodexten.substack.com/p/biological-anchors-a-trick-that-might">Biological Anchors: A Trick That Might Or Might Not Work, Alexander (2022)</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">02</span>Capabilities and scaling</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/2001.08361">Scaling laws for neural language models, Kaplan et al. (2020)</a></li>
+<li><a href="https://arxiv.org/abs/2112.11446">Scaling Language Models: Methods, Analysis &amp; Insights from Training Gopher. Rae et al. (2021)</a></li>
+<li><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models, Hoffman et al. (2022)</a></li>
+<li><a href="https://arxiv.org/abs/2303.12712">Sparks of Artificial General Intelligence: Early experiments with GPT-4, Bubeck et al. (2023)</a></li>
+<li><a href="https://youtu.be/Mqg3aTGNxZ0">Video summary of Sparks of AGI</a></li>
+<li><a href="https://dl.acm.org/doi/abs/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? Bender et al. (2021)</a></li>
+</ul><h3>Recommended</h3><ul>
+<li><a href="https://bounded-regret.ghost.io/future-ml-systems-will-be-qualitatively-different/">Future ML Systems Will Be Qualitatively Different, Steinhardt (2020)</a></li>
+<li><a href="https://bounded-regret.ghost.io/scoring-ml-forecasts-for-2023/">AI Forecasting: Two Years In, Steinhardt (2022)</a></li>
+<li><a href="https://www.alignmentforum.org/posts/WZXqNYbJhtidjRXSi/what-will-gpt-2030-look-like">What will GPT-2030 look like? Steinhardt (2023)</a></li>
+<li><a href="https://evals.alignment.org/Evaluating_LMAs_Realistic_Tasks.pdf">Evaluating Language-Model Agents on Realistic Autonomous Tasks, Kinniment et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2308.03688">AgentBench: Evaluating LLMs as Agents, Liu et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2305.10601">Tree of Thoughts: Deliberate Problem Solving with Large Language Models, Yao et al. (2023)</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://arxiv.org/abs/2301.06627">Dissociating language and thought in large language models: a cognitive perspective, Mahowald et al. (2023)</a></li>
+<li><a href="https://epochai.org/blog/literature-review-of-transformative-artificial-intelligence-timelines">Literature review of Transformative Artificial Intelligence timelines, Wynroe et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2304.15004">Are Emergent Abilities of Large Language Models a Mirage? Schaeffer et al. (2023)</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">03</span>Rewards and goals</summary>
+<div class="readings"><h3>Reward misspecification</h3><ul>
+<li><a href="https://www.deepmind.com/blog/specification-gaming-the-flip-side-of-ai-ingenuity">Specification gaming: the flip side of AI ingenuity, Krakovna et al. (2020)</a></li>
+<li><a href="https://arxiv.org/abs/1706.03741">Deep reinforcement learning from human preferences, Christiano et al. (2017)</a></li>
+<li><a href="https://arxiv.org/abs/2307.15217">Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback, Casper et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/1811.07871">Scalable agent alignment via reward modeling: a research direction, Leike et al. (2018)</a></li>
+<li><a href="https://deepmindsafetyresearch.medium.com/scalable-agent-alignment-via-reward-modeling-bf4ab06dfd84">Scalable agent alignment via reward modeling | by DeepMind Safety Research | Medium · blog post</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://arxiv.org/abs/2210.10760">Scaling Laws for Reward Model Overoptimization, Gao et al. (2022)</a></li>
+<li><a href="https://arxiv.org/abs/2201.03544">The Effects of Reward Misspecification: Mapping and Mitigating Misaligned Models, Pan, Bhatia, Steinhardt (2022)</a></li>
+<li><a href="https://proceedings.neurips.cc/paper_files/paper/2016/hash/c3395dd46c34fa7fd8d729d8cf88b7a8-Abstract.html">Cooperative Inverse Reinforcement Learning, Hadfield-Menell et al. (2016)</a></li>
+<li><a href="https://arxiv.org/abs/2306.03286">Survival Instinct in Offline Reinforcement Learning, Li et al. (2023)</a></li>
+</ul><h3>Goal misgeneralization</h3><ul>
+<li><a href="https://arxiv.org/abs/2210.01790">Goal Misgeneralization: Why Correct Specifications Aren&#x27;t Enough For Correct Goals, Shah et al. (2022)</a></li>
+<li><a href="https://deepmindsafetyresearch.medium.com/goal-misgeneralisation-why-correct-specifications-arent-enough-for-correct-goals-cf96ebc60924">Goal Misgeneralisation: Why Correct Specifications Aren’t Enough For Correct Goals | by DeepMind Safety Research | Medium</a></li>
+<li><a href="https://arxiv.org/abs/2105.14111">Goal Misgeneralization in Deep Reinforcement Learning, Langosco et al. (2021)</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://www.alignmentforum.org/posts/JKwrDwsaRiSxTv9ur/categorizing-failures-as-outer-or-inner-misalignment-is">Categorizing failures as “outer” or “inner” misalignment is often confused, Shah (2023)</a></li>
+<li><a href="https://arxiv.org/abs/1906.01820">Risks from Learned Optimization, Hubinger et al. (2019)</a></li>
+</ul><h3>Constitutional AI</h3><ul>
+<li><a href="https://arxiv.org/abs/2212.08073">Constitutional AI: Harmlessness from AI Feedback, Bai et al. (2022)</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html">Training language models to follow instructions with human feedback, Ouyang et al. (2022)</a></li>
+<li><a href="https://arxiv.org/abs/2112.00861">A General Language Assistant as a Laboratory for Alignment, Askell et al. (2022)</a></li>
+<li><a href="https://arxiv.org/abs/2204.05862">Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback, Bai et al. (2022)</a></li>
+<li><a href="https://www.anthropic.com/index/measuring-faithfulness-in-chain-of-thought-reasoning">Measuring Faithfulness in Chain-of-Thought Reasoning, Lanham et al. (2023)</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">04</span>Understanding and aligning ethics</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/2008.02275">Aligning AI With Shared Human Values, Hendrycks et al. (2021)</a></li>
+<li><a href="https://arxiv.org/abs/2304.03279">Do the Rewards Justify the Means? Measuring Trade-Offs Between Rewards and Ethical Behavior in the MACHIAVELLI Benchmark, Hendrycks et al. (2023)</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://arxiv.org/abs/2110.13136">What Would Jiminy Cricket Do? Towards Agents That Behave Morally, Hendrycks et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2307.14324">Evaluating the Moral Beliefs Encoded in LLMs, Scherrer et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2306.14308">Let’s Do a Thought Experiment: Using Counterfactuals to Improve Moral Reasoning, Ma et al. (2023)</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">05</span>Adversarial attacks and red teaming</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/2307.15043">Universal and Transferable Adversarial Attacks on Aligned Language Models, Zou, et al. (2023)</a></li>
+<li><a href="https://www.nytimes.com/2023/07/27/business/ai-chatgpt-safety-research.html">Researchers Poke Holes in Safety Controls of ChatGPT and Other Chatbots, Metz (2023)</a></li>
+<li><a href="https://www.anthropic.com/index/frontier-threats-red-teaming-for-ai-safety">Frontier Threats Red Teaming for AI Safety (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2212.09251">Discovering Language Model Behaviors with Model-Written Evaluations, Perez et al. (2022)</a></li>
+</ul><h3>Recommended</h3><ul>
+<li><a href="https://arxiv.org/abs/2304.11082">Fundamental Limitations of Alignment in Large Language Models, Wolf et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2211.10024">Diagnostics for Deep Neural Networks with Automated Copy/Paste Attacks, Casper et al. (2023)</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://arxiv.org/abs/1908.07125">Universal Adversarial Triggers for Attacking and Analyzing NLP, Wallace et al. (2021)</a></li>
+<li><a href="https://arxiv.org/abs/2306.09442">Explore, Establish, Exploit: Red Teaming Language Models from Scratch, Casper et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2202.03286">Red Teaming Language Models with Language Models, Perez et al. (2022)</a></li>
+<li><a href="https://arxiv.org/abs/2308.04265">FLIRT: Feedback Loop In-context Red Teaming, Mehrabi et al. (2023)</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">06</span>Game theory and alignment</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/1805.00899">AI safety via debate, Irving et al. (2018)</a></li>
+<li><a href="https://arxiv.org/abs/2211.03540">Measuring Progress on Scalable Oversight for Large Language Models, Perez et al. (2022)</a></li>
+<li><a href="https://arxiv.org/abs/2208.10469">Get It in Writing: Formal Contracts Mitigate Social Dilemmas in Multi-Agent RL, Christoffersen et al. (2023)</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://arxiv.org/abs/2306.09983">Evaluating Superhuman Models with Consistency Checks, Fluri et al. (2023)</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">07</span>Interpretability</summary>
+<div class="readings"><h3>Discovering latent knowledge</h3><ul>
+<li><a href="https://arxiv.org/abs/2212.03827">Discovering Latent Knowledge in Language Models Without Supervision, Burns et al. (2022)</a></li>
+<li><a href="https://www.alignmentforum.org/posts/L4anhrxjv8j2yRKKp/how-discovering-latent-knowledge-in-language-models-without">How &quot;Discovering Latent Knowledge in Language Models Without Supervision&quot; Fits Into a Broader Alignment Scheme — AI Alignment Forum</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://arxiv.org/abs/2306.03341">Inference-Time Intervention: Eliciting Truthful Answers from a Language Model, Li et al. (2023)</a></li>
+</ul><h3>Steering model outputs</h3><ul>
+<li><a href="https://www.alignmentforum.org/posts/5spBue2z2tw4JuDCx/steering-gpt-2-xl-by-adding-an-activation-vector">Steering GPT-2-XL by adding an activation vector, Turner et al. (2023)</a></li>
+<li><a href="https://rome.baulab.info/">Locating and Editing Factual Associations in GPT, Meng et al. (2022)</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://arxiv.org/abs/2301.04213">Does Localization Inform Editing? Surprising Differences in Causality-Based Localization vs. Knowledge Editing in Language Models, Hase et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2306.03819">LEACE: Perfect linear concept erasure in closed form, Belrose et al. (2023)</a></li>
+</ul><h3>The science of deep learning</h3><ul>
+<li><a href="https://www.alignmentforum.org/posts/TjaeCWvLZtEDAS5Ex/towards-developmental-interpretability">Towards Developmental Interpretability, Hoogland et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2308.03296">Studying Large Language Model Generalization with Influence Functions, Grosse et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2303.14151">Double Descent Demystified: Identifying, Interpreting &amp; Ablating the Sources of a Deep Learning Puzzle Shaeffer et al. (2023)</a></li>
+</ul><h3>Mechanistic interpretability</h3><ul>
+<li><a href="https://transformer-circuits.pub/2023/interpretability-dreams/index.html#end-goals">Interpretability Dreams, Olah (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2211.00593">Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small, Wang et al. (2022)</a></li>
+</ul><h3>Supplementary</h3><ul>
+<li><a href="https://arxiv.org/abs/2306.17844">The Clock and the Pizza: Two Stories in Mechanistic Explanation of Neural Networks, Zhong et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2307.09458">Does Circuit Analysis Interpretability Scale? Evidence from Multiple Choice Capabilities in Chinchilla, Lieberum et al. (2023)</a></li>
+<li><a href="https://openai.com/research/language-models-can-explain-neurons-in-language-models">Language models can explain neurons in language models, Bills et al (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2301.05217">Progress measures for grokking via mechanistic interpretability, Nanda et al. (2023)</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">08</span>Economic implications of AGI</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/2303.10130">GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models, Eloundou et al. (2023)</a></li>
+<li><a href="https://globalprioritiesinstitute.org/wp-content/uploads/Philip-Trammell-and-Anton-Korinek_economic-growth-under-transformative-ai.pdf">Economic Growth under Transformative AI, Trammell et al. (2020)</a></li>
+<li><a href="https://www.brookings.edu/articles/machines-of-mind-the-case-for-an-ai-powered-productivity-boom/">Machines of mind: The case for an AI-powered productivity boom, Neil et al. (2023)</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">09</span>Computer security implications of AGI</summary>
+<div class="readings"><ul>
+<li><a href="https://arxiv.org/abs/2306.12338">Do you still need a manual smart contract audit? David et al. (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2307.15008">An LLM-Assisted Exploitation of AI-Guardian, Carlini (2023)</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">10</span>Critiques of AI risk and safety</summary>
+<div class="readings"><h3>General critiques</h3><ul>
+<li><a href="https://www.alignmentforum.org/posts/LDRQ5Zfqwi8GjzPYG/counterarguments-to-the-basic-ai-x-risk-case">Counterarguments to the basic AI x-risk case, Grace (2022)</a></li>
+<li><a href="https://www.alignmentforum.org/posts/zB3ukZJqt3pQDw9jz/ai-will-change-the-world-but-won-t-take-it-over-by-playing-3">AI will change the world, but won’t take it over by playing “3-dimensional chess”, Boaz and Edelman (2022)</a></li>
+<li><a href="https://medium.com/@francois.chollet/the-impossibility-of-intelligence-explosion-5be4a9eda6ec">The implausibility of intelligence explosion, Chollet (2017)</a></li>
+<li><a href="https://idlewords.com/talks/superintelligence.htm">Superintelligence: The Idea That Eats Smart People (idlewords.com)</a></li>
+<li><a href="https://blogs.scientificamerican.com/observations/dont-fear-the-terminator/">Don&#x27;t Fear the Terminator - Scientific American Blog Network</a></li>
+<li><a href="https://www.alignmentforum.org/posts/WxW6Gc6f2z3mzmqKs/debate-on-instrumental-convergence-between-lecun-russell">Debate on Instrumental Convergence between LeCun, Russell, Bengio, Zador, and More — AI Alignment Forum</a></li>
+<li><a href="https://www.youtube.com/watch?v=144uOfr4SYA">Munk Debate on Artificial Intelligence | Bengio &amp; Tegmark vs. Mitchell &amp; LeCun - YouTube</a></li>
+<li><a href="https://www.lesswrong.com/posts/CA7iLZHNT5xbLK59Y/did-bengio-and-tegmark-lose-a-debate-about-ai-x-risk-against">Did Bengio and Tegmark lose a debate about AI x-risk against LeCun and Mitchell? — LessWrong</a></li>
+<li><a href="https://www.lesswrong.com/posts/LNwtnZ7MGTmeifkz3/munk-ai-debate-confusions-and-possible-cruxes">Munk AI debate: confusions and possible cruxes — LessWrong</a></li>
+<li><a href="https://www.cs.princeton.edu/~arvindn/talks/MIT-STS-AI-snakeoil.pdf">“AI snake oil”</a></li>
+</ul><h3>Perspectives from AI ethics</h3><ul>
+<li><a href="https://medium.com/@emilymenonbender/talking-about-a-schism-is-ahistorical-3c454a77220f">Talking about a ‘schism’ is ahistorical, Bender (2023)</a></li>
+<li><a href="https://www.wired.com/story/effective-altruism-artificial-intelligence-sam-bankman-fried/">Effective Altruism Is Pushing a Dangerous Brand of ‘AI Safety’, Gebru (2022)</a></li>
+</ul></div>
+</details>
+<details>
+<summary><span class="num">11</span>Related courses and resources</summary>
+<div class="readings"><h3>Courses</h3><ul>
+<li><a href="https://aisafetyfundamentals.com/">AI Safety Fundamentals Course</a></li>
+<li><a href="https://course.mlsafety.org/">Center for AI Safety ML safety course</a></li>
+<li><a href="https://inst.eecs.berkeley.edu/~cs294-149/fa18/">UC Berkeley safety course</a></li>
+<li><a href="https://aisafety.stanford.edu/">Stanford AI Safety</a></li>
+<li><a href="https://docs.google.com/document/d/1goyFTfu-_EB90yuepTFN2unmf-fel3TycTPYh7Kn6dI/edit">Princeton philosophy</a></li>
+</ul><h3>Resource pages</h3><ul>
+<li><a href="https://vkrakovna.wordpress.com/ai-safety-resources/">AI alignment materials</a></li>
+<li><a href="https://www.aisafetysupport.org/resources/lots-of-links">AI Safety Support - Lots of Links</a></li>
+</ul><h3>Classical material</h3><ul>
+<li><a href="https://academic.oup.com/mind/article/LIX/236/433/986238">Alan Turing&#x27;s paper on AI</a></li>
+<li><a href="https://norvig.com/chomsky.html">Norvig-Chomsky debate</a></li>
+</ul></div>
+</details>
+
+</section>
+<div class="wash"><section class="block wrap" id="slides">
+<div class="heading"><h2>Student presentations</h2></div><p>These slides were prepared by students in the Fall 2023 seminar and may contain errors or omissions.</p><ul>
+<li><a href="https://drive.google.com/open?id=17NfbM4bqw9IA_M5Gr_ypbfUHW8bcSQM-">Capabilities and scaling</a></li>
+<li><a href="https://drive.google.com/open?id=1-M-tbh-FRutaLswldi2rK1ZhDpihbC9B">Criticism of safety and alignment</a></li>
+<li><a href="https://drive.google.com/open?id=1fY6m8SPXXzUIaG6pYVa_NY0hBiIHRFZI">Reinforcement learning from human feedback</a></li>
+<li><a href="https://drive.google.com/open?id=1HEmnM813aKYZUrq-dFeahUuLIdQ6LfOr">Constitutional AI</a></li>
+<li><a href="https://drive.google.com/open?id=1VPYCPWuILFoiO_zejtO-MaHZg-OnG9mJ">Understanding and aligning ethics</a></li>
+<li><a href="https://drive.google.com/open?id=1VXvKxQMedo8w5a1fp0SgMVYAPnQqU173">Adversarial attacks</a></li>
+<li><a href="https://drive.google.com/open?id=1ejnDbvzEqPk3FJJPdLzuAUWofzExlks8">Game-theoretic approaches</a></li>
+<li><a href="https://drive.google.com/open?id=1P58w5sMNc8h8BdL_dzQloGInike4EecS">Interpretability</a></li>
+<li><a href="https://drive.google.com/open?id=1-HN1-QvCmuOKAcBo3d1De0gKbLaisBtz">Economic impacts of AGI</a></li>
+</ul>
+</section>
+</div><section class="block wrap" id="course">
+<div class="heading"><h2>About the seminar</h2></div><p>Elad Hazan taught this advanced undergraduate and graduate seminar with teaching assistants <a href="https://xinyi.github.io/">Xinyi Chen</a>, <a href="https://orfe.princeton.edu/people/jennifer-sun">Jennifer Sun</a> and Waree Sethapun. COS 324 or equivalent preparation was required. The class met on Wednesdays in Robertson Hall. Exercises and discussion were hosted on Canvas.</p><p>For the Spring 2027 course, see <a href="/cos460/spring2027/">COS 460 · AI Safety and Alignment</a>.</p>
+</section>
+
+</main>
+<footer class="wrap"><a href="/">Elad Hazan</a> <a href="/#books-and-surveys">Books and surveys</a> <a href="/teaching/">Teaching</a> <a href="#top">Back to top ↑</a></footer>
+</body></html>
