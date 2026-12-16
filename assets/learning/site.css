@@ -41,7 +41,7 @@ nav a:last-child {color:var(--teal)}
 .actions {margin-top:28px;gap:14px 22px}
 .primary {display:inline-block;border-radius:5px;background:var(--teal);color:white;padding:13px 21px;text-decoration:none}
 .primary:hover {background:var(--ink);color:white}
-.primary::after {content:" ↗";margin-left:5px}
+.primary::after {content:""; display:inline-block; width:.84em; height:.84em; margin-left:9px; background:linear-gradient(currentColor,currentColor) top right/86% 1.6px no-repeat,linear-gradient(currentColor,currentColor) top right/1.6px 86% no-repeat,linear-gradient(135deg,transparent 44%,currentColor 46% 54%,transparent 56%)}
 .plot {color:var(--paper);background:#10313e;border-radius:7px;padding:6%;box-shadow:0 15px 28px -20px #10313e70}
 .plot .kicker {color:#a6e7d9;margin:0;font-size:11px}
 .plot svg {display:block;width:100%;margin-block:12px}
