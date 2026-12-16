@@ -28,7 +28,7 @@ See [research](/research/), [bio and CV](/bio/), and our [group webpage and blog
 
 ### Books and surveys
 
-- [Introduction to Online Convex Optimization](https://sites.google.com/view/intro-oco/)
+- [Introduction to Online Convex Optimization](https://sites.google.com/view/intro-oco/) · [LeanOCO](/LeanOCO/)
 - [Optimization for Machine Learning](https://arxiv.org/abs/1909.03550)
 - [Introduction to Online Nonstochastic Control](https://sites.google.com/view/online-nonstochastic-control/home)
 
