@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction to Online Convex Optimization · Elad Hazan</title>
+  <meta name="description" content="Read Elad Hazan’s graduate textbook for free, explore the 13 chapters and their Lean proofs, and find lectures, teaching materials and corrections.">
+  <meta name="theme-color" content="#f8f7f1">
+  <link rel="canonical" href="https://www.ehazan.com/oco/">
+  <meta property="og:title" content="Introduction to Online Convex Optimization">
+  <meta property="og:description" content="Elad Hazan · Second edition, MIT Press. Read the book for free and explore its algorithms and proofs in Lean.">
+  <meta property="og:type" content="book">
+  <meta property="og:image" content="https://www.ehazan.com/oco/art/cover-art.webp">
+  <meta property="og:url" content="https://www.ehazan.com/oco/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="book.css">
+  <script src="book.js" defer></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Book","name":"Introduction to Online Convex Optimization","author":{"@type":"Person","name":"Elad Hazan","url":"https://www.ehazan.com/"},"url":"https://www.ehazan.com/oco/","isbn":"9780262046985","publisher":{"@type":"Organization","name":"The MIT Press"},"datePublished":"2022-09-06","bookEdition":"Second edition","inLanguage":"en","workExample":{"@type":"Book","url":"https://arxiv.org/abs/1909.05207","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true}}
+  </script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the book</a>
+<header>
+  <div class="wrap mast">
+    <a class="identity" href="/" aria-label="Elad Hazan’s homepage"><img alt="" src="mark.svg" width="33" height="33">Elad Hazan</a>
+    <nav aria-label="Book">
+      <a href="#chapters">Chapters</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#editions">Editions</a>
+      <a href="#cite">Cite</a>
+      <a class="out sibling" href="/LeanOCO/">LeanOCO</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap lead">
+      <div class="copy">
+        <p class="eyebrow imprint">MIT Press <i></i> Second edition</p>
+        <h1 id="title"><em>Introduction to</em> Online Convex <br>Optimization</h1>
+        <p class="byline"><a href="/">Elad Hazan</a><span>Princeton University</span></p>
+        <p class="intro">You make a prediction. Only then do you learn what it cost. Over many rounds, can you keep up with the best fixed decision in hindsight?</p>
+        <div class="actions">
+          <a class="primary" href="https://arxiv.org/pdf/1909.05207v3">
+            <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.65" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+            Read for free
+          </a>
+          <a class="out buy" href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/">Buy the book</a>
+          <a class="out proofs" href="/LeanOCO/">Explore Lean proofs</a>
+        </div>
+      </div>
+      <div class="display">
+        <a class="book" href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/" aria-label="Second edition at MIT Press">
+          <span class="fallback" aria-hidden="true">Introduction to<br> Online Convex<br> Optimization<small>second edition</small><b>Elad Hazan</b></span>
+          <img id="jacket" width="298" height="441" fetchpriority="high" src="https://mit-press-new-us.imgix.net/covers/9780262046985.jpg?auto=format&amp;w=298&amp;dpr=2&amp;q=80" alt="Introduction to Online Convex Optimization by Elad Hazan, second edition" referrerpolicy="no-referrer">
+        </a>
+      </div>
+    </div>
+  </section>
+  <figure class="quote">
+    <div class="wrap">
+      <blockquote>“This book is a valuable resource for researchers and students interested in the intersection of convex optimization and machine learning.”</blockquote>
+      <figcaption>Arkadi Nemirovski</figcaption>
+    </div>
+  </figure>
+  <section id="chapters" class="wrap section" aria-labelledby="chapter-title">
+    <div class="heading"><h2 id="chapter-title">Inside the book</h2>
+      <button id="expand" aria-controls="contents" hidden>Expand all</button>
+    </div>
+    <div class="split">
+      <div id="contents">
+        <details id="chapter-1" open>
+          <summary><span class="num">01</span><span>Introduction</span></summary>
+          <div class="description">
+            <p>Suppose several experts disagree about tomorrow’s weather. How should you combine their forecasts, and how many more mistakes will you make than the best expert?</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=23" aria-label="Read chapter 1 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-1" aria-label="Lean proofs for chapter 1">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-2">
+          <summary><span class="num">02</span><span>Basic Concepts in Convex Optimization</span></summary>
+          <div class="description">
+            <p>Learn how gradients and projections guide a search for a minimum, and how smoothness and curvature change the speed of convergence.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=39" aria-label="Read chapter 2 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-2" aria-label="Lean proofs for chapter 2">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-3">
+          <summary><span class="num">03</span><span>First-Order Algorithms for Online Convex Optimization</span></summary>
+          <div class="description">
+            <p>Derive the regret bound for online gradient descent, see why its dependence on the horizon is sharp, and apply it to stochastic optimization.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=63" aria-label="Read chapter 3 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-3" aria-label="Lean proofs for chapter 3">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-4">
+          <summary><span class="num">04</span><span>Second-Order Methods</span></summary>
+          <div class="description">
+            <p>Can an investor match the best fixed portfolio chosen in hindsight? Portfolio selection motivates the online Newton step and logarithmic regret.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=77" aria-label="Read chapter 4 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-4" aria-label="Lean proofs for chapter 4">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-5">
+          <summary><span class="num">05</span><span>Regularization</span></summary>
+          <div class="description">
+            <p>See how the choice of regularizer connects gradient descent, multiplicative weights, and AdaGrad. Compare mirror descent with following the regularized leader.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=93" aria-label="Read chapter 5 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-5" aria-label="Lean proofs for chapter 5">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-6">
+          <summary><span class="num">06</span><span>Bandit Convex Optimization</span></summary>
+          <div class="description">
+            <p>When you observe only the cost of your own action, how can you estimate a gradient? Start with multi-armed bandits and extend the idea to convex losses.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=123" aria-label="Read chapter 6 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-6" aria-label="Lean proofs for chapter 6">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-7">
+          <summary><span class="num">07</span><span>Projection-Free Algorithms</span></summary>
+          <div class="description">
+            <p>Replace a costly projection with a linear optimization step. Matrix completion illustrates why this can make large problems tractable.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=145" aria-label="Read chapter 7 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-7" aria-label="Lean proofs for chapter 7">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-8">
+          <summary><span class="num">08</span><span>Games, Duality, and Regret</span></summary>
+          <div class="description">
+            <p>Play two no-regret algorithms against each other to prove the minimax theorem, then use the same idea to approximate a linear program.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=161" aria-label="Read chapter 8 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-8" aria-label="Lean proofs for chapter 8">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-9">
+          <summary><span class="num">09</span><span>Learning Theory, Generalization, and Online Convex Optimization</span></summary>
+          <div class="description">
+            <p>Turn an online learner into a predictor for unseen examples. Concentration inequalities connect regret on the training sequence to population risk.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=173" aria-label="Read chapter 9 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-9" aria-label="Lean proofs for chapter 9">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-10">
+          <summary><span class="num">10</span><span>Learning in Changing Environments</span></summary>
+          <div class="description">
+            <p>What if the best expert changes over time? Track a shifting comparator and measure regret on any interval of the sequence.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=191" aria-label="Read chapter 10 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-10" aria-label="Lean proofs for chapter 10">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-11">
+          <summary><span class="num">11</span><span>Boosting and Regret</span></summary>
+          <div class="description">
+            <p>Use a no-regret algorithm to put more weight on examples that are hard to classify. Combine the resulting weak classifiers into a strong one.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=207" aria-label="Read chapter 11 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-11" aria-label="Lean proofs for chapter 11">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-12">
+          <summary><span class="num">12</span><span>Online Boosting</span></summary>
+          <div class="description">
+            <p>Build an ensemble while examples arrive one at a time. The Frank–Wolfe method shows how to combine weak online learners.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=217" aria-label="Read chapter 12 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-12" aria-label="Lean proofs for chapter 12">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-13">
+          <summary><span class="num">13</span><span>Blackwell Approachability and Online Convex Optimization</span></summary>
+          <div class="description">
+            <p>Can a player steer the average payoff vector toward a target set? Reduce this problem to regret minimization and then prove the converse.</p>
+            <div class="links">
+              <a class="out" href="https://arxiv.org/pdf/1909.05207v3#page=229" aria-label="Read chapter 13 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanOCO/#chapter-13" aria-label="Lean proofs for chapter 13">Lean proofs</a>
+            </div>
+          </div>
+        </details>
+      </div>
+      <aside class="plates" aria-label="Illustrations from the book">
+        <div class="gallery-nav">
+          <h3 class="eyebrow">Geometric intuition</h3>
+          <div class="controls" hidden>
+            <button aria-label="Previous illustration" id="previous">←</button>
+            <span id="position" aria-hidden="true"></span>
+            <button aria-label="Next illustration" id="next">→</button>
+          </div>
+        </div>
+        <div id="gallery" aria-live="polite" aria-atomic="true">
+          <figure>
+            <img src="art/fig_gd_poly3.webp" alt="A gradient step leaves the blue polytope. The nearest point on a face becomes the next iterate." width="1024" height="768" loading="lazy">
+            <figcaption><a href="#chapter-3">Online gradient descent</a>
+              <p>Take a step against the gradient. If the step takes you outside the feasible set, project back to the closest point.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="art/fig_kt.webp" alt="A supporting plane touches the polytope at its minimizer, with the negative gradient pointing outward." width="1024" height="768" loading="lazy">
+            <figcaption><a href="#chapter-2">Optimality at the boundary</a>
+              <p>The gradient need not vanish at a constrained minimum. Every feasible direction makes a nonnegative inner product with the gradient.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="art/fig_mink.webp" alt="A smaller blue polytope lies inside the original set, leaving room for a perturbation." width="1024" height="768" loading="lazy">
+            <figcaption><a href="#chapter-6">Room to explore</a>
+              <p>In bandit optimization, moving the center of a random query into a smaller set keeps the perturbed point feasible.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="art/fig_fw2.webp" alt="A conditional gradient step moves along a line segment from the current iterate toward a vertex." width="1024" height="768" loading="lazy">
+            <figcaption><a href="#chapter-7">A Frank–Wolfe step</a>
+              <p>Minimize the linear approximation over the feasible set, then move partway toward that minimizer. Convexity keeps the entire segment feasible.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="credit">Illustrations by Udi Aharoni</p>
+      </aside>
+    </div>
+  </section>
+  <section class="formal">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">LeanOCO</p>
+        <h2>From theorem to proof</h2>
+        <p>Search the book by theorem number or algorithm, read the mathematical argument, and inspect the proof checked by Lean&nbsp;4.</p>
+        <a class="out" href="/LeanOCO/#proofs">Explore the proof index</a>
+      </div>
+      <div class="examples">
+        <a href="/LeanOCO/#adaptive"><span>Chapter 5</span>Which AdaGrad step size is sharp?</a>
+        <a href="/LeanOCO/#chapter-7"><span>Chapter 7</span>Can we learn without projections?</a>
+        <a href="/LeanOCO/#chapter-13"><span>Chapter 13</span>When is a target set approachable?</a>
+      </div>
+    </div>
+  </section>
+  <section id="teaching" class="wrap section" aria-labelledby="teach-title">
+    <h2 id="teach-title">Teaching resources</h2>
+    <div class="split">
+      <div>
+        <p>The book grew out of lectures at the Technion and Princeton. The <a href="https://arxiv.org/pdf/1909.05207v3#page=12">reading guide</a> suggests how to organize a graduate course around the chapters.</p>
+        <ul class="resources">
+          <li><a class="out" href="https://simons.berkeley.edu/optimization-machine-learning">Optimization for Machine Learning</a><span>Two video lectures and slides · Simons Institute</span></li>
+          <li><a class="out" href="https://icml.cc/media/icml-2021/Slides/10838_XuEBWTU.pdf#page=7">A short introduction to OCO</a><span>ICML tutorial slides with Karan Singh</span></li>
+          <li><a class="out" href="https://arxiv.org/pdf/1909.03550">Optimization for Machine Learning</a><span>Companion lecture notes · Princeton</span></li>
+          <li><a class="out" href="https://www.microsoft.com/en-us/research/video/sublinear-optimization/">Sublinear Optimization</a><span>Research talk · Microsoft Research</span></li>
+        </ul>
+      </div>
+      <div class="courses">
+        <h3>Course materials</h3>
+        <ul>
+          <li><a href="https://sites.google.com/view/cos-511-spring-2026/home">Theoretical Machine Learning</a> · Princeton</li>
+          <li><a href="https://haipeng-luo.net/courses/CSCI699/">Introduction to Online Learning</a> · USC</li>
+          <li><a href="https://swatigupta.tech/isye-4803-online-learning-and-decision-making-2/">Online Learning and Decision Making</a> · Georgia Tech</li>
+        </ul>
+        <h3>Exercise solutions</h3>
+        <p>Solutions are available to instructors only. To request a copy, <a href="mailto:ehazan@princeton.edu?subject=OCO%20exercise%20solutions">email Elad Hazan</a>.</p>
+      </div>
+    </div>
+  </section>
+  <div class="paper">
+    <div class="wrap section split">
+      <section id="editions" aria-labelledby="editions-title">
+        <h2 id="editions-title">Editions &amp; corrections</h2>
+        <dl>
+          <dt>2023</dt><dd><a href="https://arxiv.org/abs/1909.05207v3">Free online edition</a><p>Chapter links follow arXiv v3, revised August 6, 2023.</p></dd>
+          <dt>2022</dt><dd><a href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/">Second edition · MIT Press</a><p>New chapters cover adaptive regret, boosting, online boosting and Blackwell approachability.</p></dd>
+          <dt>2016</dt><dd><a href="https://doi.org/10.1561/2400000013">Original survey</a><p>Foundations and Trends in Optimization, 2 (3–4), 157–325.</p></dd>
+        </dl>
+        <p class="notes">The <a href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Corrections.md">Lean verification notes</a> document corrections and differences from arXiv v3. <a href="mailto:ehazan@princeton.edu?subject=OCO%20book%20correction">Report a correction</a>.</p>
+      </section>
+      <section id="cite" aria-labelledby="cite-title">
+        <h2 id="cite-title">Cite the book</h2>
+        <p>Elad Hazan. <cite>Introduction to Online Convex Optimization.</cite> Second edition. MIT Press, 2022.</p>
+        <div class="citation">
+          <div><span class="eyebrow">BibTeX</span><button id="copy" hidden>Copy BibTeX</button></div>
+          <pre><code>@book{hazan2022oco,
+  author    = {Hazan, Elad},
+  title     = {Introduction to Online Convex Optimization},
+  edition   = {2},
+  publisher = {The MIT Press},
+  year      = {2022},
+  isbn      = {9780262046985}
+}</code></pre>
+          <span class="sr" role="status" id="message"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="wrap">
+  <a href="/">Elad Hazan</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

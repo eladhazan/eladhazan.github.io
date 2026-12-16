@@ -17,7 +17,7 @@ At [Princeton AI Alignment and Safety (AIAS)](https://alignment.dais.princeton.e
 
 I study efficient algorithms for sequential decision-making, focusing on regret minimization, adaptive optimization, and bandit feedback, with connections to game theory and reinforcement learning.
 
-Book: [Introduction to Online Convex Optimization](https://sites.google.com/view/intro-oco/).
+Book: [Introduction to Online Convex Optimization](/oco/).
 
 ## Control and sequence modeling
 
