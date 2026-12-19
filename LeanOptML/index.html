@@ -55,7 +55,7 @@
 <article id="epochs">
   <div><p class="ref">Theorem 7.2</p><h3>Why shrink the radius by √2?</h3>
     <p>Strong convexity bounds the squared distance to the minimizer by twice the objective gap divided by α. When an epoch halves the gap bound, the radius drops by a factor of √2. A martingale bound controls the chance of losing the minimizer across epochs.</p>
-    <div class="links"><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter07.lean#L157">Proof in Lean</a><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter07.lean#L120">Algorithm 11</a></div>
+    <div class="links"><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter07.lean#L157">Proof in Lean</a><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter07.lean#L120">Algorithm 11</a></div>
   </div>
   <div class="comparison">
     <div><span>Gap bound</span><b>H / 2<sup>k</sup></b></div>
@@ -65,7 +65,7 @@
 <article id="acceleration">
   <div><p class="ref">Theorem 8.1</p><h3>Twice the work, a quarter of the gap bound</h3>
     <p>Each new phase takes twice as many gradient steps. It starts one sequence at the preceding average and resets the other to the original point. After R phases the error bound has fallen by a factor of 4<sup>R</sup>, giving the accelerated rate.</p>
-    <div class="links"><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter08.lean#L188">Proof in Lean</a><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter08.lean#L40">Algorithm 12</a></div>
+    <div class="links"><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter08.lean#L188">Proof in Lean</a><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter08.lean#L40">Algorithm 12</a></div>
   </div>
   <div class="comparison">
     <div><span>Gradient evaluations</span><b>6(2<sup>R</sup> − 1)</b></div>
@@ -75,7 +75,7 @@
 <article id="newton">
   <div><p class="ref">Theorem 10.5</p><h3>How far can an approximate Newton step go?</h3>
     <p>The gradient g and the approximate inverse-Hessian direction v give a computable step size. Each step either decreases the objective by a fixed amount or contracts its gap geometrically. The proof counts both kinds of steps even when they alternate.</p>
-    <div class="links"><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter10.lean#L239">Proof in Lean</a><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter10.lean#L123">Algorithm 14</a></div>
+    <div class="links"><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter10.lean#L241">Proof in Lean</a><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter10.lean#L125">Algorithm 14</a></div>
   </div>
   <div class="comparison">
     <div><span>Measured quantity</span><b>q = g<sup>⊤</sup>v</b></div>
@@ -85,7 +85,7 @@
 <article id="harmonica">
   <div><p class="ref">Theorem 11.6</p><h3>One sample, every accuracy level</h3>
     <p>Suppose a noiseless Boolean-cube objective has at most k nonzero coefficients among N monomials of degree at most d. With probability at least 0.9, the same uniform sample works for every desired accuracy 0 &lt; ε ≤ 1. Only the penalty changes.</p>
-    <div class="links"><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter11.lean#L41">Proof in Lean</a><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Coherence.lean#L72">Sampling bound</a></div>
+    <div class="links"><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter11.lean#L41">Proof in Lean</a><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Coherence.lean#L72">Sampling bound</a></div>
   </div>
   <div class="comparison">
     <div><span>Independent samples</span><b>T ≥ 128k² ln(20N²)</b></div>
@@ -94,7 +94,7 @@
 </article>
 </div></section>
 <section class="wrap" id="proofs">
-<div class="sectiontitle"><h2>Proof index</h2><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/docs/Book.md">Statements and assumptions</a></div>
+<div class="sectiontitle"><h2>Proof index</h2><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/docs/Book.md">Statements and assumptions</a></div>
 <p>Numbers follow Version 1.0. Where the books share a result, the link opens its source in <a href="/LeanOCO/">LeanOCO</a>.</p>
 <div id="tools" hidden>
   <div class="search"><label class="sr" for="query">Find a number, topic or Lean declaration</label>
@@ -106,7 +106,7 @@
   <details id="chapter-1" open>
     <summary><span class="number">01</span><span>Introduction</span><span class="total">1</span></summary>
     <ul>
-      <li id="t1.1" data-keywords="max cut hardness hastad"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/MaxCut.lean#L209">
+      <li id="t1.1" data-keywords="max cut hardness hastad"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/MaxCut.lean#L209">
         <span class="kind">Lemma 1.1</span>
         <span>Additive hardness of quadratic minimization via MAX-CUT<small>LeanOptML · <code>additive_hardness_transfer</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -115,23 +115,23 @@
   <details id="chapter-2">
     <summary><span class="number">02</span><span>Basic concepts in optimization and analysis</span><span class="total">6</span></summary>
     <ul>
-      <li id="t2.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter02.lean#L26">
+      <li id="t2.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter02.lean#L26">
         <span class="kind">Theorem 2.1</span>
         <span>Pythagorean inequality for Euclidean projection<small>LeanOptML · <code>projection_distance</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t2.2" data-keywords="kkt"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter02.lean#L31">
+      <li id="t2.2" data-keywords="kkt"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter02.lean#L31">
         <span class="kind">Theorem 2.2</span>
         <span>Karush–Kuhn–Tucker condition on a convex set<small>LeanOptML · <code>optimality</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t2.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter02.lean#L47">
+      <li id="t2.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter02.lean#L47">
         <span class="kind">Lemma 2.3</span>
         <span>Distance, gradient norm and objective gap<small>LeanOptML · <code>strong_comparisons</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t2.4" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Sequence.lean#L199">
+      <li id="t2.4" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Sequence.lean#L199">
         <span class="kind">Theorem 2.4</span>
         <span>Convergence of gradient descent with Polyak steps<small>LeanOptML · <code>polyak_book_rates</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t2.5" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Sequence.lean#L93">
+      <li id="t2.5" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Sequence.lean#L93">
         <span class="kind">Lemma 2.5</span>
         <span>Best-iterate bounds from a distance recurrence<small>LeanOptML · <code>sequence_rates</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -144,27 +144,27 @@
   <details id="chapter-3">
     <summary><span class="number">03</span><span>Stochastic gradient descent</span><span class="total">6</span></summary>
     <ul>
-      <li id="t3.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Backprop.lean#L197">
+      <li id="t3.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Backprop.lean#L197">
         <span class="kind">Lemma 3.1</span>
         <span>Linear-time gradient computation by backpropagation<small>LeanOptML · <code>backpropagation</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t3.2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter03.lean#L45">
+      <li id="t3.2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter03.lean#L45">
         <span class="kind">Theorem 3.2</span>
         <span>Stationarity of gradient descent for smooth objectives<small>LeanOptML · <code>gd_stationarity</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t3.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter03.lean#L75">
+      <li id="t3.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter03.lean#L75">
         <span class="kind">Lemma 3.3</span>
         <span>Bounding the objective gap by the gradient norm<small>LeanOptML · <code>convex_gap</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t3.4" data-keywords="SGD"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter03.lean#L119">
+      <li id="t3.4" data-keywords="SGD"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter03.lean#L119">
         <span class="kind">Theorem 3.4</span>
         <span>Expected stationarity of stochastic gradient descent<small>LeanOptML · <code>sgd_stationarity</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="a2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter03.lean#L45">
+      <li id="a2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter03.lean#L45">
         <span class="kind">Algorithm 2</span>
         <span>Projected gradient descent<small>LeanOptML · <code>gd_stationarity</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="a3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter03.lean#L119">
+      <li id="a3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter03.lean#L119">
         <span class="kind">Algorithm 3</span>
         <span>Stochastic gradient descent<small>LeanOptML · <code>sgd_stationarity</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -173,11 +173,11 @@
   <details id="chapter-4">
     <summary><span class="number">04</span><span>Generalization and nonsmooth optimization</span><span class="total">7</span></summary>
     <ul>
-      <li id="t4.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter04.lean#L53">
+      <li id="t4.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter04.lean#L53">
         <span class="kind">Lemma 4.1</span>
         <span>Online-to-batch conversion with a random iterate<small>LeanOptML · <code>random_iterate</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t4.2" data-keywords="OGD"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter04.lean#L104">
+      <li id="t4.2" data-keywords="OGD"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter04.lean#L104">
         <span class="kind">Theorem 4.2</span>
         <span>Regret of online gradient descent<small>LeanOptML · <code>online_gradient_descent</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -185,11 +185,11 @@
         <span class="kind">Theorem 4.3</span>
         <span>Worst-case regret lower bound for online convex optimization<small>LeanOCO · <code>measure_expected_regret_lower_bound</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t4.4" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter04.lean#L120">
+      <li id="t4.4" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter04.lean#L120">
         <span class="kind">Theorem 4.4</span>
         <span>Logarithmic regret for strongly convex losses<small>LeanOptML · <code>strongly_convex</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t4.5" data-keywords="SGD"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter04.lean#L183">
+      <li id="t4.5" data-keywords="SGD"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter04.lean#L183">
         <span class="kind">Theorem 4.5</span>
         <span>Expected excess loss of stochastic gradient descent<small>LeanOptML · <code>stochastic_gradient_descent</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -230,7 +230,7 @@
         <span class="kind">Definition 5.6</span>
         <span>Bregman divergence of a regularizer<small>LeanOCO · <code>bregman</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t5.7" data-keywords="omd"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter05.lean#L80">
+      <li id="t5.7" data-keywords="omd"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter05.lean#L80">
         <span class="kind">Theorem 5.7</span>
         <span>Regret of agile online mirror descent<small>LeanOptML · <code>agile_regret</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -251,35 +251,35 @@
   <details id="chapter-6">
     <summary><span class="number">06</span><span>Adaptive regularization</span><span class="total">10</span></summary>
     <ul>
-      <li id="t6.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter06.lean#L34">
+      <li id="t6.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter06.lean#L34">
         <span class="kind">Proposition 6.1</span>
         <span>Trace inequality for matrix square roots<small>LeanOptML · <code>trace_increment</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t6.2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter06.lean#L80">
+      <li id="t6.2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter06.lean#L80">
         <span class="kind">Proposition 6.2</span>
         <span>Optimal preconditioner under a trace constraint<small>LeanOptML · <code>trace_optimum</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t6.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter06.lean#L164">
+      <li id="t6.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter06.lean#L164">
         <span class="kind">Theorem 6.3</span>
         <span>Full-matrix AdaGrad against the best fixed metric<small>LeanOptML · <code>full_adagrad</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t6.4" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter06.lean#L128">
+      <li id="t6.4" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter06.lean#L128">
         <span class="kind">Corollary 6.4</span>
         <span>Trace formula for the AdaGrad benchmark<small>LeanOptML · <code>full_benchmark</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t6.5" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter06.lean#L153">
+      <li id="t6.5" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter06.lean#L153">
         <span class="kind">Lemma 6.5</span>
         <span>Regret of full-matrix AdaGrad in terms of trace<small>LeanOptML · <code>full_regret_trace</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t6.6" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter06.lean#L136">
+      <li id="t6.6" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter06.lean#L136">
         <span class="kind">Lemma 6.6</span>
         <span>Cumulative squared gradient norms in adaptive metrics<small>LeanOptML · <code>full_energy</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t6.7" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter06.lean#L147">
+      <li id="t6.7" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter06.lean#L147">
         <span class="kind">Lemma 6.7</span>
         <span>Bounding the cost of changing the AdaGrad metric<small>LeanOptML · <code>metric_drift</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t6.8" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter06.lean#L177">
+      <li id="t6.8" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter06.lean#L177">
         <span class="kind">Theorem 6.8</span>
         <span>Diagonal AdaGrad against the best diagonal metric<small>LeanOptML · <code>diagonal_adagrad</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -296,19 +296,19 @@
   <details id="chapter-7">
     <summary><span class="number">07</span><span>Variance reduction</span><span class="total">4</span></summary>
     <ul>
-      <li id="t7.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Epoch.lean#L27">
+      <li id="t7.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Epoch.lean#L27">
         <span class="kind">Theorem 7.1</span>
         <span>Linear convergence of gradient descent<small>LeanOptML · <code>gd_linear</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t7.2" data-keywords="azuma hoeffding shrinking ball martingale epoch gd"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter07.lean#L157">
+      <li id="t7.2" data-keywords="azuma hoeffding shrinking ball martingale epoch gd"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter07.lean#L157">
         <span class="kind">Theorem 7.2</span>
         <span>High-probability convergence of epoch gradient descent<small>LeanOptML · <code>epochGD_rate</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t7.3" data-keywords="shrinking ball"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter07.lean#L64">
+      <li id="t7.3" data-keywords="shrinking ball"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter07.lean#L64">
         <span class="kind">Lemma 7.3</span>
         <span>Halving the gap bound in one epoch<small>LeanOptML · <code>epoch_contraction</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="a11" data-keywords="shrinking ball variance reduction"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter07.lean#L120">
+      <li id="a11" data-keywords="shrinking ball variance reduction"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter07.lean#L120">
         <span class="kind">Algorithm 11</span>
         <span>Epoch gradient descent<small>LeanOptML · <code>epochGD</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -317,19 +317,19 @@
   <details id="chapter-8">
     <summary><span class="number">08</span><span>Nesterov acceleration</span><span class="total">4</span></summary>
     <ul>
-      <li id="t8.1" data-keywords="restarts nesterov"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter08.lean#L188">
+      <li id="t8.1" data-keywords="restarts nesterov"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter08.lean#L188">
         <span class="kind">Theorem 8.1</span>
         <span>Accelerated convergence with restarts<small>LeanOptML · <code>acceleration</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t8.2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter08.lean#L59">
+      <li id="t8.2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter08.lean#L59">
         <span class="kind">Lemma 8.2</span>
         <span>Distance estimate for Nesterov’s auxiliary sequence<small>LeanOptML · <code>distance_step</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t8.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter08.lean#L76">
+      <li id="t8.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter08.lean#L76">
         <span class="kind">Lemma 8.3</span>
         <span>Coupling the two descent estimates<small>LeanOptML · <code>coupled_step</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="a12" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter08.lean#L40">
+      <li id="a12" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter08.lean#L40">
         <span class="kind">Algorithm 12</span>
         <span>Simplified Nesterov acceleration<small>LeanOptML · <code>phase</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -338,11 +338,11 @@
   <details id="chapter-9">
     <summary><span class="number">09</span><span>The conditional gradient method</span><span class="total">2</span></summary>
     <ul>
-      <li id="t9.1" data-keywords="projection free"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter09.lean#L99">
+      <li id="t9.1" data-keywords="projection free"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter09.lean#L99">
         <span class="kind">Theorem 9.1</span>
         <span>Frank–Wolfe convergence with clipped step sizes<small>LeanOptML · <code>conditionalGradient_rate_on</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="a13" data-keywords="frank wolfe"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter09.lean#L77">
+      <li id="a13" data-keywords="frank wolfe"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter09.lean#L77">
         <span class="kind">Algorithm 13</span>
         <span>Conditional gradient method<small>LeanOptML · <code>conditionalGradient</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -351,51 +351,51 @@
   <details id="chapter-10">
     <summary><span class="number">10</span><span>Second-order methods for machine learning</span><span class="total">12</span></summary>
     <ul>
-      <li id="t10.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/NewtonLocal.lean#L28">
+      <li id="t10.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/NewtonLocal.lean#L28">
         <span class="kind">Definition 10.1</span>
         <span>Self-concordance along lines<small>LeanOptML · <code>IsSelfConcordant</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t10.2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/NewtonLocal.lean#L34">
+      <li id="t10.2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/NewtonLocal.lean#L34">
         <span class="kind">Definition 10.2</span>
         <span>The Dikin ellipsoid<small>LeanOptML · <code>dikin</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t10.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Polarization.lean#L171">
+      <li id="t10.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Polarization.lean#L171">
         <span class="kind">Lemma 10.3</span>
         <span>Hessian comparison inside a Dikin ellipsoid<small>LeanOptML · <code>hessian_comparison_of_diagonal</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t10.4" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/NewtonLocal.lean#L157">
+      <li id="t10.4" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/NewtonLocal.lean#L157">
         <span class="kind">Lemma 10.4</span>
         <span>Distance to the optimum from the Newton decrement<small>LeanOptML · <code>local_distance</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t10.5" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter10.lean#L239">
+      <li id="t10.5" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter10.lean#L241">
         <span class="kind">Theorem 10.5</span>
-        <span>Iteration bound for robust Newton’s method<small>LeanOptML · <code>robustNewton_ceiling</code></small></span>
+        <span>Iteration bound for robust Newton’s method<small>LeanOptML · <code>robustNewton_bound</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t10.6" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter10.lean#L52">
+      <li id="t10.6" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter10.lean#L52">
         <span class="kind">Lemma 10.6</span>
         <span>Guaranteed decrease for a damped Newton step<small>LeanOptML · <code>damped_decrease</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t10.7" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Preconditioner.lean#L94">
+      <li id="t10.7" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Preconditioner.lean#L94">
         <span class="kind">Lemma 10.7</span>
         <span>Linear convergence of preconditioned gradient descent<small>LeanOptML · <code>preconditioned_hessian_rate</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t10.8" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Inverse.lean#L359">
+      <li id="t10.8" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Inverse.lean#L359">
         <span class="kind">Lemma 10.8</span>
         <span>Neumann series for a matrix inverse<small>LeanOptML · <code>scaled_inverse_series</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t10.9" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Inverse.lean#L47">
+      <li id="t10.9" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Inverse.lean#L47">
         <span class="kind">Definition 10.9</span>
         <span>Random-depth inverse Hessian estimator<small>LeanOptML · <code>singleEstimator</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t10.10" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Inverse.lean#L52">
+      <li id="t10.10" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Inverse.lean#L52">
         <span class="kind">Definition 10.10</span>
         <span>Recursive inverse Hessian estimator<small>LeanOptML · <code>recursiveEstimator</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="a14" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter10.lean#L123">
+      <li id="a14" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter10.lean#L125">
         <span class="kind">Algorithm 14</span>
         <span>Robust Newton’s method<small>LeanOptML · <code>robustNewton</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="a15" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter10.lean#L252">
+      <li id="a15" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter10.lean#L262">
         <span class="kind">Algorithm 15</span>
         <span>Preconditioned gradient descent<small>LeanOptML · <code>preconditioned</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -404,27 +404,27 @@
   <details id="chapter-11">
     <summary><span class="number">11</span><span>Hyperparameter optimization</span><span class="total">6</span></summary>
     <ul>
-      <li id="t11.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Fourier.lean#L103">
+      <li id="t11.1" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Fourier.lean#L103">
         <span class="kind">Fact 11.1</span>
         <span>Unique Fourier expansion on the Boolean cube<small>LeanOptML · <code>fourier_expansion</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t11.2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Fourier.lean#L116">
+      <li id="t11.2" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Fourier.lean#L116">
         <span class="kind">Assumption 11.2</span>
         <span>Low-degree Fourier approximation with bounded coefficient mass<small>LeanOptML · <code>Approximate</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t11.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Remarks.lean#L26">
+      <li id="t11.3" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Remarks.lean#L26">
         <span class="kind">Remark 11.3</span>
         <span>When low-degree Fourier approximation fails<small>LeanOptML · <code>parity_obstruction</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t11.4" data-keywords="RIP compressed sensing"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Recovery.lean#L34">
+      <li id="t11.4" data-keywords="RIP compressed sensing"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Recovery.lean#L34">
         <span class="kind">Proposition 11.4</span>
         <span>Sparse recovery under bounded measurement noise<small>LeanOptML · <code>sparse_recovery</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t11.5" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Remarks.lean#L80">
+      <li id="t11.5" data-keywords=""><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Remarks.lean#L80">
         <span class="kind">Remark 11.5</span>
         <span>Convexity of the penalized LASSO objective<small>LeanOptML · <code>penalized_convex</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li id="t11.6" data-keywords="HPO lasso sparse recovery noiseless"><a href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/LeanOptML/Chapter11.lean#L41">
+      <li id="t11.6" data-keywords="HPO lasso sparse recovery noiseless"><a href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/LeanOptML/Chapter11.lean#L41">
         <span class="kind">Theorem 11.6</span>
         <span>Harmonica optimization for exactly sparse Fourier expansions<small>LeanOptML · <code>harmonica_probability</code></small></span>
         <span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -436,11 +436,11 @@
 <section id="verify"><div class="wrap split">
  <div><h2>Verify the proofs</h2>
  <p>With <a href="https://lean-lang.org/install/">Lean’s toolchain manager</a>, Git and Bash installed, run the commands to build the library, audit the axioms and replay the compiled modules.</p>
- <div class="links"><a class="external" href="https://github.com/eladhazan/LeanOptML/actions/workflows/lean.yml">Build history</a><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/65787a20f78567397583cfae01f064b50a4f5185/Audit.lean">Axiom audit</a></div></div>
+ <div class="links"><a class="external" href="https://github.com/eladhazan/LeanOptML/actions/workflows/lean.yml">Build history</a><a class="external" href="https://github.com/eladhazan/LeanOptML/blob/88bf80d32d344e49b7076d846c4a4b2f2a22b6e6/Audit.lean">Axiom audit</a></div></div>
  <div class="terminal"><div class="meta"><span>Lean 4 · Bash</span><button id="copy" hidden>Copy commands</button></div>
  <pre><code>git clone https://github.com/eladhazan/LeanOptML.git
 cd LeanOptML
-git checkout --detach 65787a20f78567397583cfae01f064b50a4f5185
+git checkout --detach 88bf80d32d344e49b7076d846c4a4b2f2a22b6e6
 bash scripts/check.sh</code></pre></div>
  <div class="scope"><h3>What the proofs assume</h3>
  <p><a href="#t1.1">Lemma 1.1</a> uses Håstad’s MAX-CUT hardness bound and closure under the reduction. <a href="#t11.4">Proposition 11.4</a> takes a random restricted-isometry estimate as an input. The noiseless result in <a href="#t11.6">Theorem 11.6</a> proves its sampling bound directly.</p>
