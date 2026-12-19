@@ -1,0 +1,228 @@
+:root {
+  --ink: #133331;
+  --muted: #506765;
+  --green: #0c625a;
+  --line: #d5dfda;
+  --paper: #f9f8f3;
+  --sand: #f1efe4;
+  --rust: #ab4527;
+  --display: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+::selection { color: var(--ink); background: #c1e8dc }
+a { color: var(--green); text-underline-offset: .22em; text-decoration: none }
+a:hover, button:hover { text-decoration: underline }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid #d06339;
+  outline-offset: 4px;
+}
+button, input { font: inherit; color: inherit }
+button { cursor: pointer; background: none; padding: 0; border: 0; color: var(--green) }
+a.ext::after { content: "↗"; font-size: .94em; margin-left: .3em; display: inline-block }
+a.ext { white-space: nowrap }
+h1, h2, h3, p, figure, pre { margin: 0 }
+h1, h2, h3 { font: 400 2em/1.07 var(--display); letter-spacing: -.037em; text-wrap: balance }
+h1 { font-size: clamp(51px, 5.75vw, 79px); line-height: .99 }
+h1 i { color: var(--green); font-weight: 400 }
+h2 { font-size: clamp(38px, 3.55vw, 50px) }
+h3 { font-size: clamp(27px, 2.35vw, 34px); letter-spacing: -.028em; line-height: 1.13 }
+code, kbd { font: .92em/1.4 var(--mono) }
+.wrap { width: min(1140px, 88%); margin-inline: auto }
+.under { text-decoration: underline; text-decoration-color: #87aaa5; text-underline-offset: .35em }
+.under:hover { text-decoration-color: currentColor }
+.skip { position: fixed; top: 10px; left: 10px; background: white; padding: 10px; transform: translateY(-200%); z-index: 3 }
+.skip:focus { transform: none }
+
+/* Masthead and figure */
+header nav { display: flex; align-items: center; gap: 14px; font-size: 15px; border-bottom: 1px solid var(--line); min-height: 82px }
+header a { color: var(--ink); font-weight: 500 }
+.wordmark { font: 32px/1.1 var(--display); letter-spacing: -.052em }
+.wordmark:hover { text-decoration: none }
+.wordmark i { color: var(--green) }
+.version { font: 12px var(--mono); color: var(--green); margin: 5px 0 0 2px }
+.navlinks { display: flex; gap: clamp(15px, 3.2vw, 44px); margin-left: auto }
+.github { margin-left: clamp(4px, 2vw, 28px); padding-left: clamp(16px, 3vw, 38px); border-left: 1px solid #bdcbc6 }
+.github span { margin-left: 3px }
+.hero { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: 1.5vw; padding-block: clamp(46px, 4.5vw, 68px) clamp(52px, 5vw, 82px) }
+.byline { color: var(--muted); font-size: 15px; margin-bottom: 23px }
+.byline a { font-weight: 600; color: var(--ink) }
+.byline span, .eyebrow span { margin-inline: 5px }
+.lead { max-width: 27em; margin-top: 24px; font-size: clamp(17px, 1.35vw, 19px); color: var(--muted); line-height: 1.5 }
+.actions, .primary { display: flex; align-items: center; gap: 27px }
+.actions { margin-top: 27px; font-size: 15px; font-weight: 550 }
+.primary { background: var(--ink); color: white; padding: 12px 21px; border-radius: 5px; gap: 17px }
+.primary span { font-size: 19px; line-height: 1 }
+.primary:hover { background: var(--green); text-decoration: none }
+#demo { width: 100%; align-self: center; margin: 0 auto }
+#plot { display: block; width: 100%; overflow: visible; height: auto }
+#plot text { font: italic 22px var(--display); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 5px }
+figcaption { width: 86%; margin: 13px auto 0; padding-top: 14px; border-top: 1px solid #bbcfca }
+.figmeta, .timeline { display: flex; align-items: center; justify-content: space-between; gap: 14px }
+.figmeta { font-size: 15px; font-weight: 550 }
+.formula { font: 17px var(--display); color: var(--muted) }
+.timeline { margin-top: 6px; color: var(--muted); font: 13px var(--mono); font-variant-numeric: tabular-nums }
+.timeline label { color: var(--ink); white-space: nowrap }
+#gap { min-width: 11ch; text-align: right }
+#step { flex: 1; min-width: 40px; height: 32px; margin: 0; accent-color: var(--rust); cursor: ew-resize }
+
+/* Book indexes */
+.index { background: #fff; padding-block: clamp(40px, 4.2vw, 62px) 65px; border-block: 1px solid var(--line) }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
+.section-heading a { font-size: 15px }
+.controls { display: flex; gap: 18px; margin-top: 27px }
+.search { display: flex; align-items: center; gap: 13px; flex: 1; border: 1px solid #9cada9; border-radius: 6px; padding-inline: 16px; min-width: 0 }
+.search:focus-within { border-color: var(--green); box-shadow: 0 0 0 2px #c1e2da }
+.search svg { stroke: var(--muted); fill: none; stroke-width: 1.8; stroke-linecap: round; flex: none }
+#search { padding: 0; background: none; border: none; outline: none; width: 100%; min-width: 0; height: 54px }
+#search::placeholder { opacity: 1; color: #627676 }
+.search kbd { color: var(--muted); font-size: 13px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 4px }
+.search:focus-within kbd, #search:not(:placeholder-shown) + kbd { visibility: hidden }
+#filters { display: flex; align-items: stretch; gap: 5px; border-radius: 6px; padding: 4px; background: #eef3f0; font-size: 15px }
+#filters a { display: grid; place-content: center; color: #2a514c; padding-inline: 20px; text-align: center; border-radius: 4px; min-height: 41px }
+#filters a[aria-current] { color: white; background: var(--green) }
+#filters a:hover:not([aria-current]) { color: var(--green); background-color: #e1ebe5; text-decoration: none }
+.summary { display: flex; gap: 15px; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); margin: 9px 0 22px }
+.summary button { min-height: 33px }
+.books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 5.4% }
+.book-head { padding: 20px 0 19px; border-top: 2px solid var(--green); font-size: 14px }
+.eyebrow { color: var(--green); font-size: 12px; font-weight: 650; letter-spacing: .085em; text-transform: uppercase }
+[data-book="optml"] .eyebrow { color: var(--rust) }
+[data-book="optml"] .book-head { border-color: #b5613e }
+.book-head h3 { max-width: 15em; margin: 11px 0 15px }
+.book-head a, footer .ext { display: inline-block; margin: 2px 18px 3px 0 }
+.items { border-bottom: 1px solid var(--line) }
+details { border-top: 1px solid var(--line); scroll-margin-top: 18px }
+summary { display: flex; align-items: center; gap: 16px; padding: 15px 1px; cursor: pointer; line-height: 1.4; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; display: block; width: 7px; height: 7px; flex: none; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); margin: 0 5px 4px 0; color: var(--green) }
+details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px }
+summary:hover { color: var(--green); background: #f6f9f7 }
+summary b { font: 14px var(--mono); color: var(--muted) }
+summary strong { font-weight: 500; text-wrap: pretty }
+summary small { margin-left: auto; font-size: 13px; color: #546966; font-variant-numeric: tabular-nums }
+details[open] summary strong { color: var(--green); font-weight: 600 }
+.chapter-links { font-size: 13px; padding: 0 0 14px 34px; display: flex; flex-wrap: wrap; gap: 4px 20px }
+.entry { padding: 16px 12px; margin: 0 0 0 22px; scroll-margin-top: 10px; border-top: 1px solid var(--line); overflow-wrap: anywhere; font-size: 15px; line-height: 1.45 }
+.entry:target, details:target > summary { background: #fbf3de }
+.entry-title { display: inline-block; color: var(--ink); font-weight: 600; font-size: 14px }
+.entry-title:hover::after { content: " #"; color: var(--green) }
+.entry p { margin: 3px 0 7px; color: #405753 }
+.entry .src { font: 13px/1.5 var(--mono); margin-right: 15px; max-width: 100%; overflow-wrap: anywhere; white-space: normal; display: inline-block }
+.entry .shared { color: var(--rust); font-size: 14px; font-family: inherit }
+.entry:last-child { padding-bottom: 22px }
+.books.single { grid-template-columns: minmax(0, 1fr) }
+.single .book-head h3 { max-width: none }
+.single .entry { padding-block: 16px }
+#empty { text-align: center; padding: 40px 5px }
+#empty p { margin: 12px auto; color: var(--muted) }
+
+/* Shared results */
+.library { padding-block: clamp(52px, 5vw, 72px) 76px }
+.intro { font-size: 18px; max-width: 43em; color: var(--muted); margin: 18px 0 27px }
+table { width: 100%; border-collapse: collapse; text-align: left; border-bottom: 1px solid var(--line) }
+th, td { font-weight: 400; padding: 13px 16px 13px 0; border-top: 1px solid var(--line) }
+th:first-child { width: 41% }
+td:last-child, th:last-child { padding-right: 0; width: 31% }
+thead th { font-weight: 600; font-size: 13px; color: var(--muted); border-top-color: var(--green) }
+td a { text-decoration: underline; text-decoration-color: #98b3ad }
+td a:hover { text-decoration-color: currentColor }
+.code-block { margin-top: 58px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 8%; align-items: center }
+.code-block p { margin: 13px 0; color: var(--muted) }
+pre { padding: clamp(16px, 3vw, 42px); font-size: clamp(14px, 1.32vw, 17px); background: #e5eee9; color: #163e38; border-radius: 5px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
+pre b { color: #963c1a; font-weight: 500 }
+footer { background: var(--ink); color: white; padding-block: 69px }
+footer .wrap { display: flex; justify-content: space-between; gap: 6%; align-items: end }
+footer h2 { font-size: clamp(32px, 3vw, 41px) }
+footer p { color: #d2e1dc; max-width: 33em; margin: 14px 0 }
+footer a { color: #fff; text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #639f93 }
+footer a:hover { text-decoration-color: #fff }
+.credits { font-size: 14px; max-width: 25em; flex: 0 1 25em }
+.credits p { margin: 6px 0 }
+
+@media (max-width: 965px) {
+  .wrap { width: 91% }
+  .hero { grid-template-columns: 1fr 1fr; gap: 2% }
+  h1 { font-size: 5.6vw }
+  .figmeta { flex-direction: column; gap: 0; align-items: start }
+  .formula { font-size: 16px }
+  .search kbd { display: none }
+  #filters a { padding-inline: 15px }
+  .books { column-gap: 4% }
+  summary { gap: 10px; font-size: 15px }
+  summary b { font-size: 13px }
+  .entry { margin-left: 14px }
+  .chapter-links { padding-left: 26px }
+  .book-head a { margin-right: 11px }
+}
+@media (max-width: 745px) {
+  .wrap { width: min(90%, 580px) }
+  header nav { min-height: 0; padding: 14px 0 10px; gap: 11px; flex-wrap: wrap; font-size: 14px }
+  .wordmark { font-size: 29px }
+  .navlinks { order: 1; width: 100%; justify-content: space-between; padding-top: 1px }
+  .github { padding-left: 0; border: 0; margin-left: auto }
+  .hero { display: block; padding-block: 34px 19px }
+  h1 { font-size: clamp(34px, 10.7vw, 61px) }
+  .byline { margin-bottom: 15px; font-size: 14px }
+  .lead { font-size: 16px; margin-top: 17px }
+  .actions { gap: 19px; font-size: 14px; margin-top: 22px }
+  .primary { gap: 12px; padding: 12px 16px }
+  #demo { max-width: 450px; margin-top: 25px }
+  figcaption { width: 100%; padding-top: 10px; margin-top: 5px }
+  .figmeta { flex-direction: row; align-items: center; font-size: 13px; gap: 8px }
+  .formula { font-size: 14px }
+  .timeline { font-size: 12px; margin-top: 2px }
+  .section-heading a, .summary { font-size: 13px }
+  .section-heading h2 { font-size: clamp(29px, 7.9vw, 39px) }
+  .index { padding-block: 35px 43px }
+  .controls { flex-direction: column; gap: 12px; margin-top: 19px }
+  #search { height: 48px }
+  .search { padding-inline: 10px; gap: 7px }
+  #filters a { flex: 1 auto; padding-inline: 6px }
+  #filters { font-size: 14px; gap: 3px }
+  .summary { margin-bottom: 12px }
+  .books { display: grid; grid-template-columns: minmax(0,1fr); gap: 37px }
+  .book-head { padding-block: 16px }
+  .book-head h3 { margin-block: 8px 10px; max-width: none }
+  summary { min-height: 55px; font-size: 16px }
+  .entry { margin-left: 0; padding-inline: 6px }
+  .chapter-links { padding-left: 0 }
+  .library { padding-block: 46px 54px }
+  .intro { font-size: 16px }
+  .code-block { display: block; margin-top: 43px }
+  pre { margin-top: 20px }
+  table, thead, tbody { display: block }
+  tr { display: grid; grid-template-columns: auto auto 1fr; column-gap: 14px; align-items: baseline; border-top: 1px solid var(--line); padding: 13px 0 }
+  td, th, th:first-child, td:last-child, th:last-child { display: block; padding: 0; width: auto; border: 0 }
+  thead { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%) }
+  tbody th { font-size: 16px; grid-column: 1/-1; margin-bottom: 5px }
+  td { font-size: 14px }
+  td:nth-child(2)::before { content: "OCO "; font-size: 12px }
+  td:nth-child(3)::before { content: "OptML "; font-size: 12px }
+  td:last-child { justify-self: end; font-size: 13px }
+  footer { padding-block: 44px }
+  footer .wrap { display: block }
+  footer .ext { font-size: 15px; margin-right: 12px }
+  .credits { margin-top: 32px; padding-top: 18px; border-top: 1px solid #416561; min-width: 0 }
+}
+@media (max-width: 365px) {
+  #search { font-size: 16px }
+  .search { padding-inline: 6px }
+  .search svg { width: 16px }
+  .section-heading { flex-wrap: wrap }
+  .actions { gap: 14px }
+  .primary { padding-inline: 12px }
+  .figmeta { flex-wrap: wrap }
+  tr { column-gap: 9px }
+  td:last-child { font-size: 12px }
+  pre { font-size: 13px }
+  footer .ext { font-size: 14px }
+}

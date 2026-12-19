@@ -28,9 +28,11 @@ See [research](/research/), [bio and CV](/bio/), and our [group webpage and blog
 
 ### Books and surveys
 
-- [Introduction to Online Convex Optimization](/oco/) · [LeanOCO](/LeanOCO/)
-- [Optimization for Machine Learning](/optml/) · [LeanOptML](/LeanOptML/)
+- [Introduction to Online Convex Optimization](/oco/) · [Lean proofs](/LeanRegret/#oco)
+- [Optimization for Machine Learning](/optml/) · [Lean proofs](/LeanRegret/#optml)
 - [Introduction to Online Control](/control/) · with Karan Singh
+
+[LeanRegret](/LeanRegret/) · A Lean 4 library for optimization and online learning · [GitHub](https://github.com/eladhazan/LeanRegret)
 
 ---
 

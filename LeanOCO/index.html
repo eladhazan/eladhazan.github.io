@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction to Online Convex Optimization · LeanRegret</title>
+  <link rel="canonical" href="https://www.ehazan.com/LeanRegret/#oco">
+  <script>
+    // Preserve chapter links, old highlights and individual proof bookmarks.
+    const id = location.hash.slice(1);
+    const highlights = new Map([
+      ['conditional-gradient', 't7.3'],
+      ['adaptive', 't5.12'],
+      ['adagrad', 't5.12'],
+      ['mirror', 'a14'],
+      ['perturbed', 't5.8']
+    ]);
+    const suffix = highlights.get(id) ||
+      (/^(?:chapter-(?:[1-9]|1[0-3])|t\d+\.\d+|a\d+)$/.test(id) ? id : '');
+    const target = id === 'verify' ? 'contribute' : 'oco' + (suffix ? '-' + suffix : '');
+    location.replace('/LeanRegret/#' + target);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/LeanRegret/#oco"></noscript>
+</head>
+<body>
+  <p><a href="/LeanRegret/#oco">Explore the LeanRegret proofs for <em>Introduction to Online Convex Optimization</em>.</a></p>
+</body>
+</html>
