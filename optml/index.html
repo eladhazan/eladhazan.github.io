@@ -42,7 +42,7 @@
 <p class="by"><a href="/">Elad Hazan</a></p>
 <p class="intro">These lecture notes develop the optimization methods used to train machine learning models, from stochastic gradient descent to adaptive regularization, variance reduction and second-order methods.</p>
 <div class="actions">
-  <a href="https://arxiv.org/pdf/1909.03550v1" class="primary">Read the 2019 notes</a>
+  <a href="/optml/OptML-v1.0.pdf" class="primary">Read Version 1.0</a>
   <a href="/LeanRegret/#optml">Lean proofs · Version 1.0</a>
   <a href="https://youtu.be/f0qQsz4-o68">Recorded lecture</a>
 </div>
@@ -60,13 +60,13 @@
     <h2 id="chapter-title">Chapters and Lean proofs</h2>
     <button hidden aria-controls="contents">Expand all</button>
   </div>
-  <p>The PDF links open the original 2019 notes on <a href="https://arxiv.org/abs/1909.03550">arXiv</a>. The proofs in <a href="/LeanRegret/#optml">LeanRegret</a> follow the revised notes, Version 1.0. Some statements and assumptions have changed.</p>
+  <p>Each chapter opens in Version 1.0. Click a teal heading in the PDF to see the corresponding Lean proof or algorithm.</p>
   <div id="contents">
     <details id="chapter-1" open>
       <summary><span class="num">01</span><span>Introduction</span></summary>
       <div class="inner">
         <p>How can a quadratic function on a box encode the problem of finding a maximum cut in a graph?</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=11" aria-label="2019 PDF, chapter 1">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=11" aria-label="Version 1.0 PDF, chapter 1">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-1" aria-label="Lean proofs for chapter 1, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -74,7 +74,7 @@
       <summary><span class="num">02</span><span>Basic concepts in optimization and analysis</span></summary>
       <div class="inner">
         <p>If you know the minimum value of a convex function, how far should you step along the negative gradient?</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=19" aria-label="2019 PDF, chapter 2">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=19" aria-label="Version 1.0 PDF, chapter 2">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-2" aria-label="Lean proofs for chapter 2, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -82,7 +82,7 @@
       <summary><span class="num">03</span><span>Stochastic gradient descent</span></summary>
       <div class="inner">
         <p>Follow a gradient backward through a neural network and see what happens when each update uses a random example.</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=33" aria-label="2019 PDF, chapter 3">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=31" aria-label="Version 1.0 PDF, chapter 3">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-3" aria-label="Lean proofs for chapter 3, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -90,7 +90,7 @@
       <summary><span class="num">04</span><span>Generalization and nonsmooth optimization</span></summary>
       <div class="inner">
         <p>How does a bound on regret translate into a guarantee on new examples?</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=41" aria-label="2019 PDF, chapter 4">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=39" aria-label="Version 1.0 PDF, chapter 4">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-4" aria-label="Lean proofs for chapter 4, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -98,7 +98,7 @@
       <summary><span class="num">05</span><span>Regularization</span></summary>
       <div class="inner">
         <p>Start with a vote among experts and derive the exponential weights update from a choice of regularizer.</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=55" aria-label="2019 PDF, chapter 5">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=51" aria-label="Version 1.0 PDF, chapter 5">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-5" aria-label="Lean proofs for chapter 5, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -106,7 +106,7 @@
       <summary><span class="num">06</span><span>Adaptive regularization</span></summary>
       <div class="inner">
         <p>How does AdaGrad use past gradients to choose a different learning rate for each coordinate?</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=73" aria-label="2019 PDF, chapter 6">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=67" aria-label="Version 1.0 PDF, chapter 6">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-6" aria-label="Lean proofs for chapter 6, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -114,7 +114,7 @@
       <summary><span class="num">07</span><span>Variance reduction</span></summary>
       <div class="inner">
         <p>Use one full gradient at the start of each epoch to reduce the noise in subsequent updates.</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=83" aria-label="2019 PDF, chapter 7">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=77" aria-label="Version 1.0 PDF, chapter 7">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-7" aria-label="Lean proofs for chapter 7, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -122,7 +122,7 @@
       <summary><span class="num">08</span><span>Nesterov acceleration</span></summary>
       <div class="inner">
         <p>How can combining two sequences of iterates speed up gradient descent on a smooth convex function?</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=89" aria-label="2019 PDF, chapter 8">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=83" aria-label="Version 1.0 PDF, chapter 8">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-8" aria-label="Lean proofs for chapter 8, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -130,7 +130,7 @@
       <summary><span class="num">09</span><span>The conditional gradient method</span></summary>
       <div class="inner">
         <p>See how Frank–Wolfe replaces a costly projection with a linear optimization step in matrix completion.</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=93" aria-label="2019 PDF, chapter 9">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=87" aria-label="Version 1.0 PDF, chapter 9">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-9" aria-label="Lean proofs for chapter 9, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -138,7 +138,7 @@
       <summary><span class="num">10</span><span>Second-order methods for machine learning</span></summary>
       <div class="inner">
         <p>What does curvature tell us about the direction and length of a Newton step?</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=103" aria-label="2019 PDF, chapter 10">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=97" aria-label="Version 1.0 PDF, chapter 10">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-10" aria-label="Lean proofs for chapter 10, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -146,7 +146,7 @@
       <summary><span class="num">11</span><span>Hyperparameter optimization</span></summary>
       <div class="inner">
         <p>Use a sparse Fourier expansion to identify which combinations of hyperparameters affect performance.</p>
-        <a href="https://arxiv.org/pdf/1909.03550v1#page=113" aria-label="2019 PDF, chapter 11">2019 PDF</a>
+        <a href="/optml/OptML-v1.0.pdf#page=107" aria-label="Version 1.0 PDF, chapter 11">Read chapter</a>
         <a href="/LeanRegret/#optml-chapter-11" aria-label="Lean proofs for chapter 11, Version 1.0">Lean proofs</a>
       </div>
     </details>
@@ -207,7 +207,7 @@
   <div class="actions"><a href="/optml/tutorials/">Both tutorials</a> <a id="tutorial-readings" href="/optml/tutorials/#tutorial-readings">Bibliography</a></div>
 </section>
 <section class="wrap block" id="cite"><div class="heading"><h2>Citation</h2><button hidden id="copy" aria-live="polite">Copy BibTeX</button></div>
-<p>Cite the original 2019 notes using the entry below. See the <a href="https://arxiv.org/abs/1909.03550">arXiv record</a> for the version history and the <a href="https://arxiv.org/pdf/1909.03550">latest PDF on arXiv</a>.</p>
+<p>The citation below refers to the <a href="https://arxiv.org/abs/1909.03550v1">original 2019 notes</a>. The <a href="/optml/OptML-v1.0.pdf">Version 1.0 PDF</a> includes revisions and links to Lean proofs.</p>
 <pre>@misc{hazan2019optimization,
   author = {Elad Hazan},
   title = {Lecture Notes: Optimization for Machine Learning},

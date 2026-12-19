@@ -94,6 +94,11 @@
     return {entry, number, text: text + " " + text.replaceAll("_", " ")};
   }
 
+  // Absolute PDF page numbers include front matter.
+  const editions = {
+    oco: {url: "/oco/OCO-v3.0.pdf", pages: [25, 41, 65, 77, 93, 123, 143, 159, 171, 189, 205, 215, 227]},
+    optml: {url: "/optml/OptML-v1.0.pdf", pages: [11, 19, 31, 39, 51, 67, 77, 83, 87, 97, 107]}
+  };
   const chapters = [];
   for (const [key, list] of Object.entries(data)) {
     const book = document.querySelector('[data-book="' + key + '"]');
@@ -104,10 +109,12 @@
       const summary = node("summary"), count = node("small");
       summary.append(node("b", nn), node("strong", title), count);
       const links = node("div", "", "chapter-links");
+      const edition = editions[key];
+      links.append(link("Read chapter", edition.url + "#page=" + edition.pages[i], "ext"));
       links.append(link("Chapter link", "#" + details.id));
       links.append(key === "oco"
-        ? link("Chapter guide", source + "docs/LeanOCO/Chapter" + nn + ".md", "ext")
-        : link("Reading the statements", source + "docs/LeanOptML/Book.md#reading-the-statements", "ext"));
+        ? link("Chapter guide", "https://github.com/eladhazan/LeanRegret/blob/main/docs/LeanOCO/Chapter" + nn + ".md", "ext")
+        : link("Reading the statements", "https://github.com/eladhazan/LeanRegret/blob/main/docs/LeanOptML/Book.md#reading-the-statements", "ext"));
       const entries = items.map(item => renderEntry(key, title, item));
       details.append(summary, links, ...entries.map(row => row.entry));
       book.querySelector(".items").append(details);
