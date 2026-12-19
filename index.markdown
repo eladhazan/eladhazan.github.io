@@ -29,7 +29,7 @@ See [research](/research/), [bio and CV](/bio/), and our [group webpage and blog
 ### Books and surveys
 
 - [Introduction to Online Convex Optimization](/oco/) · [LeanOCO](/LeanOCO/)
-- [Optimization for Machine Learning](/optml/)
+- [Optimization for Machine Learning](/optml/) · [LeanOptML](/LeanOptML/)
 - [Introduction to Online Control](/control/) · with Karan Singh
 
 ---
