@@ -122,6 +122,8 @@ ul { padding: 0; list-style: none; }
 .resources span { display: block; font-size: 14px; color: var(--muted); }
 .courses h3 { margin: 2px 0 15px; }
 .courses ul { margin-bottom: 32px; }
+.courses .request { margin-top: 12px; }
+.courses .request a { font-weight: 600; }
 .courses li { margin-bottom: 9px; color: var(--muted); font-size: 15px; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 19px 22px; margin: 0 0 21px; }
 dt { font: 550 14px/1.85 var(--sans); color: var(--muted); }
@@ -179,7 +181,7 @@ footer { padding-block: 25px; color: var(--green); }
 }
 @media (max-width:610px) {
   .mast { position: relative; }
-  nav { justify-content: space-between; width: 100%; }
+  nav { justify-content: space-between; width: 100%; column-gap: 6px; flex-wrap: wrap; }
   nav .sibling { position: absolute; top: 19px; right: 0; border: 0; }
   .actions { gap: 11px; }
   .actions .primary, .buy { min-height: 46px; }
@@ -201,6 +203,9 @@ footer { padding-block: 25px; color: var(--green); }
   .byline { font-size: 21px; }
   .byline span { font-size: 13px; }
   dl { column-gap: 14px; }
+}
+@media (max-width:360px) {
+  nav { font-size: 13px; }
 }
 @media print {
   nav, .display, button, .controls, .plates, .formal, footer, .skip { display: none !important; }
