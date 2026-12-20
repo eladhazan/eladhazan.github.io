@@ -8,11 +8,11 @@
   <meta name="theme-color" content="#f8f7f1">
   <link rel="canonical" href="https://www.ehazan.com/oco/">
   <meta property="og:title" content="Introduction to Online Convex Optimization">
-  <meta property="og:description" content="Elad Hazan · Second edition, MIT Press. Read the book for free and explore its algorithms and proofs in Lean.">
+  <meta property="og:description" content="Read Version 3.0 for free, explore the proofs in Lean and find solutions to all 75 exercises.">
   <meta property="og:type" content="book">
   <meta property="og:image" content="https://www.ehazan.com/oco/art/cover-art.webp">
   <meta property="og:url" content="https://www.ehazan.com/oco/">
-  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="book.css?v=810449329">
   <script src="book.js" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Book","name":"Introduction to Online Convex Optimization","author":{"@type":"Person","name":"Elad Hazan","url":"https://www.ehazan.com/"},"url":"https://www.ehazan.com/oco/","isbn":"9780262046985","publisher":{"@type":"Organization","name":"The MIT Press"},"datePublished":"2022-09-06","bookEdition":"Second edition","inLanguage":"en","workExample":{"@type":"Book","url":"https://www.ehazan.com/oco/OCO-v3.0.pdf","bookEdition":"3.0","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true}}
@@ -25,8 +25,8 @@
     <a class="identity" href="/" aria-label="Elad Hazan’s homepage">Elad Hazan</a>
     <nav aria-label="Book">
       <a href="#chapters">Chapters</a>
-      <a href="#teaching">Teaching</a>
       <a href="#solutions">Solutions</a>
+      <a href="#teaching">Teaching</a>
       <a href="#editions">Editions</a>
       <a href="#cite">Cite</a>
       <a class="out sibling" href="/LeanRegret/#oco">LeanRegret</a>
@@ -37,7 +37,6 @@
   <section class="hero" aria-labelledby="title">
     <div class="wrap lead">
       <div class="copy">
-        <p class="eyebrow imprint">MIT Press <i></i> Second edition</p>
         <h1 id="title"><em>Introduction to</em> Online Convex <br>Optimization</h1>
         <p class="byline"><a href="/">Elad Hazan</a><span>Princeton University</span></p>
         <p class="intro">This book views optimization as a process of learning from experience. It shows how regret minimization connects machine learning, convex optimization, and game theory.</p>
@@ -46,8 +45,8 @@
             <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.65" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
             Read Version 3.0
           </a>
-          <a class="out buy" href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/">Buy the book</a>
-          <a class="out proofs" href="/LeanRegret/#oco">Explore Lean proofs</a>
+          <a class="secondary out" href="/LeanRegret/#oco">Lean proofs</a>
+          <a class="solutions-link" href="#solutions">Exercise solutions</a>
         </div>
       </div>
       <div class="display">
@@ -55,6 +54,7 @@
           <span class="fallback" aria-hidden="true">Introduction to<br> Online Convex<br> Optimization<small>second edition</small><b>Elad Hazan</b></span>
           <img id="jacket" width="298" height="441" fetchpriority="high" src="https://mit-press-new-us.imgix.net/covers/9780262046985.jpg?auto=format&amp;w=298&amp;dpr=2&amp;q=80" alt="Introduction to Online Convex Optimization by Elad Hazan, second edition" referrerpolicy="no-referrer">
         </a>
+        <a class="out buy" href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/">Buy the print edition</a>
       </div>
     </div>
   </section>
@@ -268,35 +268,31 @@
       </div>
     </div>
   </section>
-  <section id="teaching" class="wrap section" aria-labelledby="teach-title">
-    <h2 id="teach-title">Teaching resources</h2>
-    <div class="split">
-      <div>
-        <p>The book grew out of lectures at the Technion and Princeton. The <a href="/oco/OCO-v3.0.pdf#page=14">reading guide</a> suggests how to organize a graduate course around the chapters.</p>
-        <ul class="resources">
-          <li><a class="out" href="/oco/tutorials/">Online Convex Optimization</a><span>ICML 2016 tutorial with Satyen Kale · Slides and bibliography</span></li>
-          <li><a class="out" href="/optml/tutorials/">Optimization for Machine Learning — Tutorials</a><span>Simons Institute and MLSS Buenos Aires · Slides and recordings</span></li>
-          <li><a class="out" href="https://icml.cc/media/icml-2021/Slides/10838_XuEBWTU.pdf#page=7">A short introduction to OCO</a><span>ICML tutorial slides with Karan Singh</span></li>
-          <li><a class="out" href="/optml/OptML-v1.0.pdf">Optimization for Machine Learning — Lecture Notes</a><span>Companion lecture notes · Princeton</span></li>
-          <li><a class="out" href="https://www.microsoft.com/en-us/research/video/sublinear-optimization/">Sublinear Optimization</a><span>Research talk · Microsoft Research</span></li>
-        </ul>
-      </div>
-      <div class="courses">
-        <h3>Course materials</h3>
-        <ul>
-          <li><a href="/cos511/">Theoretical Machine Learning</a> · Princeton</li>
-          <li><a href="https://haipeng-luo.net/courses/CSCI699/">Introduction to Online Learning</a> · USC</li>
-          <li><a href="https://swatigupta.tech/isye-4803-online-learning-and-decision-making-2/">Online Learning and Decision Making</a> · Georgia Tech</li>
-        </ul>
-        <h3 id="solutions">Exercise solutions</h3>
-        <p>Read the solutions to all 75 exercises in Chapters 1–13. Select an exercise number in the PDF to open its Lean proof.</p>
-        <div class="solution-links">
-          <a class="out" href="/oco/solutions/OCO-Solutions.pdf">Solutions (PDF)</a>
-          <a class="out" href="/LeanRegret/#oco-exercises">Browse proofs</a>
-        </div>
-        <p>Lean verifies the 70 mathematical results under the <a href="https://github.com/eladhazan/LeanRegret/blob/af14359d87ad36057126c04cc75591bba935b433/docs/OCOSolutions/README.md">listed assumptions</a>. For the five experiments, the PDF reports the numerical results and Lean checks the underlying mathematics.</p>
+  <section id="solutions" class="wrap section split" aria-labelledby="solutions-title">
+    <div>
+      <h2 id="solutions-title">Exercise solutions</h2>
+      <p>The guide includes a hint and a worked solution for each of the 75 exercises in Chapters 1–13. Click the number above a solution to open its Lean proof.</p>
+      <div class="solution-links">
+        <a class="out" href="/oco/solutions/OCO-Solutions.pdf">Solutions (PDF)</a>
+        <a class="out" href="/LeanRegret/#oco-exercises">Browse exercise proofs</a>
       </div>
     </div>
+    <div class="verification">
+      <h3>What Lean verifies</h3>
+      <p>Lean verifies 70 mathematical results under the <a href="https://github.com/eladhazan/LeanRegret/blob/af14359d87ad36057126c04cc75591bba935b433/docs/OCOSolutions/README.md">listed assumptions</a>. For the five experiments, Lean checks the underlying mathematics. The PDF reports the numerical results.</p>
+    </div>
+  </section>
+  <section id="teaching" class="wrap section split" aria-labelledby="teach-title">
+    <div>
+      <h2 id="teach-title">Teaching resources</h2>
+      <p>The book grew out of courses at the Technion and Princeton. The <a href="/oco/OCO-v3.0.pdf#page=14">reading guide</a> suggests how to organize a graduate course around the chapters.</p>
+      <p>See also <a href="/cos511/">Theoretical Machine Learning</a> (Princeton COS 511).</p>
+    </div>
+    <ul class="resources">
+      <li><a class="out" href="/oco/tutorials/">Online Convex Optimization</a><span>ICML 2016 tutorial with Satyen Kale</span></li>
+      <li><a class="out" href="https://icml.cc/media/icml-2021/Slides/10838_XuEBWTU.pdf#page=7">A short introduction to OCO</a><span>ICML 2021 tutorial with Karan Singh</span></li>
+      <li><a class="out" href="/optml/">Optimization for Machine Learning</a><span>Companion book, Lean proofs and tutorials</span></li>
+    </ul>
   </section>
   <div class="paper">
     <div class="wrap section split">
