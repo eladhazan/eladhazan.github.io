@@ -156,18 +156,37 @@ def catalog(root):
             raise ValueError("Review changed book numbering or chapter boundaries")
     # Exercise and theorem numbers overlap. Keep separate labels and URLs.
     exercise_index = root / "docs" / "LeanOptML" / "Exercises.md"
-    seen = set()
+    selected = {}
     for line in exercise_index.read_text(encoding="utf-8").splitlines():
         if not line.startswith("|") or ".lean#L" not in line:
             continue
         number, note, links = [piece.strip() for piece in line.strip("|").split("|")]
         chapter, _ = map(int, number.split("."))
+        selected[number] = proofs(links, root)
+    solutions = root / "docs" / "OptMLSolutions"
+    seen = set()
+    for line in (solutions / "README.md").read_text().splitlines():
+        if not line.startswith("|") or ".lean#L" not in line:
+            continue
+        exercise, notes = [x.strip() for x in line.strip("|").split("|", 1)]
+        match = re.search(r'\[(\d+\.(?:\d+|A))\]\([^)]+#page=(\d+)\) (.+)', exercise)
+        if not match:
+            raise ValueError(exercise)
+        number, page, title = match.groups()
+        chapter = int(number.split(".")[0])
         if number in seen or not 1 <= chapter <= len(ml):
-            raise ValueError(f"Check exercise number {number}")
+            raise ValueError(number)
         seen.add(number)
-        ml[chapter - 1]["items"].append([f"Exercise {number}", note, proofs(links, root)])
-    if not seen:
-        raise ValueError("No exercise proofs found")
+        links = proofs(notes, root)
+        urls = {url for _, url in links}
+        links.extend(pair for pair in selected.get(number, []) if pair[1] not in urls)
+        if number.endswith(".A"):
+            title = "In-text proof · " + title
+        elif number == "9.4":
+            title = "Numerical experiment · " + title
+        ml[chapter - 1]["items"].append([f"Exercise {number}", title, links, {"page": int(page)}])
+    if len(seen) != 28 or not selected.keys() <= seen:
+        raise ValueError("Review changed OptML exercise coverage")
     # Keep the guide's page numbers, experiment labels and additional proof notes.
     solutions = root / "docs" / "OCOSolutions"
     seen, experiments = set(), set()

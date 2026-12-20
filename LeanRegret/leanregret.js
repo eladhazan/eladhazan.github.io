@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const byId = (id) => document.getElementById(id);
-  const source = "https://github.com/eladhazan/LeanRegret/blob/a165d1d77e428ce0b16655471eca1877d4b66e95/";
+  const source = "https://github.com/eladhazan/LeanRegret/blob/7ecc72003a2cac2c46eac8be47b2a63ff475ce5c/";
   const solutions = "https://www.ehazan.com/oco/solutions/";
 
   // The plot and the readout come from the same gradient-descent iterates.
@@ -80,13 +80,13 @@
     const type = label.startsWith("Exercise ") ? "ex" :
       label.startsWith("Algorithm ") ? "a" :
       label.startsWith("Remark 3 after") ? "r" : "t";
-    const number = label.match(/[\d.]+/)[0];
+    const number = label.match(/\d+(?:\.(?:\d+|A))*/)[0];
     entry.id = key + "-" + type + number;
     const title = link(label, "#" + entry.id, "entry-title");
     title.title = "Permalink to " + label;
     entry.append(title, node("p", note));
     if (guide) {
-      entry.append(link("Solution (PDF)", solutions + "OCO-Solutions.pdf#page=" + guide.page, "src shared ext"));
+      entry.append(link("Solution (PDF)", (key === "optml" ? "/optml/solutions/OptML-Solutions.pdf" : solutions + "OCO-Solutions.pdf") + "#page=" + guide.page, "src shared ext"));
       if (guide.proofNote) {
         entry.append(link("Proof note", source + "docs/OCOSolutions/" + guide.proofNote, "src shared ext"));
       }
