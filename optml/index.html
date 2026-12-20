@@ -35,6 +35,8 @@
   </script>
   <style>
     #chapters .inner a {margin-right:1.5rem;padding-block:6px}
+    #solutions {scroll-margin-top:32px}
+    #solutions > div > p:first-child {margin-top:0}
   </style>
   <script defer src="/assets/learning/site.js"></script>
   
@@ -54,7 +56,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="/">Elad Hazan</a>
-<nav aria-label="Page navigation"><a href="#chapters">Chapters</a> <a href="#lectures">Lectures</a> <a href="#course">Exercises</a> <a href="/optml/tutorials/">Tutorials</a> <a href="#cite">Cite</a> <a href="/oco/">OCO</a> <a href="/LeanRegret/#optml">LeanRegret</a></nav>
+<nav aria-label="Page navigation"><a href="#chapters">Chapters</a> <a href="#lectures">Lectures</a> <a href="#course">Exercises</a> <a href="#solutions">Solutions</a> <a href="/optml/tutorials/">Tutorials</a> <a href="#cite">Cite</a> <a href="/oco/">OCO</a> <a href="/LeanRegret/#optml">LeanRegret</a></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap lead">
@@ -188,7 +190,16 @@
 
 </section>
 <div class="wash"><section class="block wrap" id="course">
-<div class="heading"><h2>Exercises and resources</h2></div><div class="split">
+<div class="heading"><h2>Exercises and resources</h2></div>
+<div class="split" id="solutions">
+<div><p class="kicker">For instructors</p><h3>Solutions guide</h3></div>
+<div>
+<p>The guide covers all 26 numbered exercises and the two proofs left to the reader. Lean&nbsp;4 verifies the mathematical results under the stated assumptions. A companion notebook reproduces the MovieLens experiment in Exercise&nbsp;9.4, including prediction errors and running times. Timings depend on the machine.</p>
+<p><a href="mailto:ehazan@princeton.edu?subject=OptML%20instructor%20solutions">Request the guide and notebook by email</a> · Instructors only</p>
+<p><a href="/LeanRegret/#optml-exercises">Explore selected exercise proofs in LeanRegret</a></p>
+</div>
+</div>
+<div class="split">
 <div><p class="kicker">COS 598D</p><h3>Assignments</h3></div>
 <div><ul>
 <li><a href="https://drive.google.com/open?id=1ZyNKlBsaUH40D7whyztelaAZ8X0Q5a9I">Exercise 1 · choose four of the first seven questions</a></li>

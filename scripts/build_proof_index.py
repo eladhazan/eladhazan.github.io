@@ -154,6 +154,20 @@ def catalog(root):
         if (len(book) != n or len(items) != count or len(set(items)) != count
                 or any(not ch["title"] or not ch["items"] for ch in book)):
             raise ValueError("Review changed book numbering or chapter boundaries")
+    # Exercise and theorem numbers overlap. Keep separate labels and URLs.
+    exercise_index = root / "docs" / "LeanOptML" / "Exercises.md"
+    seen = set()
+    for line in exercise_index.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|") or ".lean#L" not in line:
+            continue
+        number, note, links = [piece.strip() for piece in line.strip("|").split("|")]
+        chapter, _ = map(int, number.split("."))
+        if number in seen or not 1 <= chapter <= len(ml):
+            raise ValueError(f"Check exercise number {number}")
+        seen.add(number)
+        ml[chapter - 1]["items"].append([f"Exercise {number}", note, proofs(links, root)])
+    if not seen:
+        raise ValueError("No exercise proofs found")
     return {"oco": oco, "optml": ml}
 
 
