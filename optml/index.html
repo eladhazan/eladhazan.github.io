@@ -35,33 +35,38 @@
   </script>
   <style>
     #chapters .inner a {margin-right:1.5rem;padding-block:6px}
-    #solutions {scroll-margin-top:32px}
+    #solutions {scroll-margin-top:24px}
     #solutions > div > p:first-child {margin-top:0}
+    @media screen and (max-width:500px) {
+      header nav {display:grid;grid-template-columns:repeat(3,max-content);column-gap:6vw}
+    }
   </style>
   <script defer src="/assets/learning/site.js"></script>
   
   <script>
-    // Keep bookmarks to the former tutorial sections working.
-    function followTutorialBookmark() {
+    // Keep old course and tutorial bookmarks working.
+    function followBookmark() {
       const hash = window.location.hash;
-      if (['#tutorials', '#simons-2017', '#mlss-2018', '#tutorial-readings'].includes(hash)) {
+      if (hash === '#lectures') {
+        window.location.replace('#chapters');
+      } else if (['#tutorials', '#simons-2017', '#mlss-2018', '#tutorial-readings'].includes(hash)) {
         window.location.replace('/optml/tutorials/' + (hash === '#tutorials' ? '' : hash));
       }
     }
-    followTutorialBookmark();
-    window.addEventListener('hashchange', followTutorialBookmark);
+    followBookmark();
+    window.addEventListener('hashchange', followBookmark);
   </script>
 </head>
 <body id="top" class="illustrated">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="/">Elad Hazan</a>
-<nav aria-label="Page navigation"><a href="#chapters">Chapters</a> <a href="#lectures">Lectures</a> <a href="#course">Exercises</a> <a href="#solutions">Solutions</a> <a href="/optml/tutorials/">Tutorials</a> <a href="#cite">Cite</a> <a href="/oco/">OCO</a> <a href="/LeanRegret/#optml">LeanRegret</a></nav>
+<nav aria-label="Page navigation"><a href="#chapters">Chapters</a> <a href="#solutions">Solutions</a> <a href="/optml/tutorials/">Tutorials</a> <a href="#cite">Cite</a> <a href="/oco/">OCO</a> <a href="/LeanRegret/#optml">LeanRegret</a></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap lead">
 <div>
-<p class="kicker">Princeton University · COS 598D</p>
+<p class="kicker">Princeton University</p>
 <h1>Optimization for <br>Machine Learning</h1>
 <p class="by"><a href="/">Elad Hazan</a></p>
 <p class="intro">These lecture notes develop the optimization methods used to train machine learning models, from stochastic gradient descent to adaptive regularization, variance reduction and second-order methods.</p>
@@ -176,19 +181,6 @@
     </details>
   </div>
 </section>
-<section class="block wrap" id="lectures">
-<div class="heading"><h2>Lectures and scribe notes</h2></div><p>These archived materials come from Princeton COS 598D. Chapter numbers in this lecture list follow the <a href="https://drive.google.com/open?id=1GIDnw7T-NT4Do3eC0B5kYJlzwOs6nzIO">original course text</a> and may differ from the chapters above. The names link to notes written by students.</p><div class="row"><div><span class="num">01</span><div>Introduction to optimization for machine learning<p>Chapters 1–2</p></div></div></div>
-<div class="row"><div><span class="num">02</span><div>Convex analysis, gradient descent and SGD<p>Chapter 3</p></div></div><div class="links"><a href="https://drive.google.com/open?id=1MXRiEXQk5zwOUM1gQJ3vXqmZYu41Yv8R">Paula Gradu</a></div></div>
-<div class="row"><div><span class="num">03</span><div>Generalization and regret<p>Chapter 4</p></div></div><div class="links"><a href="https://drive.google.com/open?id=13UiO7ow0OEpXKD3g0SfHTN53cUUtI1pd">Lawrence Thul</a> <a href="https://drive.google.com/open?id=1InzbX1UNF2K7uIGr0Ei-nYoBTQ12PVDr">Diana Cai</a></div></div>
-<div class="row"><div><span class="num">04</span><div>Regularization and mirror descent<p>Chapter 5</p></div></div><div class="links"><a href="https://drive.google.com/open?id=1rpaaV99GWkD420_QU_jpTlznukzJlgpY">Geoffrey Roeder</a></div></div>
-<div class="row"><div><span class="num">05</span><div>Adaptive regularization<p>Chapter 6</p></div></div><div class="links"><a href="https://drive.google.com/open?id=1XNPwcogDjDS50NZLCIVQUx0g_-K_mza9">Bill Huang</a> <a href="https://drive.google.com/open?id=13qVTZ9WUCXENJMWFtMSYi02OnvmuIfrl">Fangyin Wei</a></div></div>
-<div class="row"><div><span class="num">06</span><div>Variance reduction<p>Chapter 7</p></div></div><div class="links"><a href="https://drive.google.com/open?id=1EUlofT-qufz-ueJ4OXu_eGjqdmOfTOZm">Arushi Gupta</a> <a href="https://drive.google.com/open?id=1FSrjkzDcOFgjeouluqfXNhpI4Cp3V5Ou">Sulin Liu</a></div></div>
-<div class="row"><div><span class="num">07</span><div>Projection-free optimization and Frank–Wolfe<p>Chapter 8</p></div></div><div class="links"><a href="https://drive.google.com/open?id=1ELOapx8os-O6tJ8g_eMth9hkimQ_mS-4">Pranay Manocha</a></div></div>
-<div class="row"><div><span class="num">08</span><div>Nesterov acceleration</div></div></div>
-<div class="row"><div><span class="num">09</span><div>Second-order methods for machine learning<p>Chapter 9</p></div></div><div class="links"><a href="https://drive.google.com/open?id=1Ply4jsiTP-IeVd6X_IB6B8kWZZeyYIVD">Mayee Chen</a> <a href="https://drive.google.com/open?id=1cHpldPKZ-UjsWclVUMYbUae7dtrGEgzh">Ethan Tseng</a> <a href="https://drive.google.com/open?id=14m8U8Hs4r03Oe-WkT4rKuIQF0ACozkBh">Edgar Minasyan</a></div></div>
-<div class="row"><div><span class="num">10</span><div>Hyperparameter optimization and open questions</div></div></div>
-
-</section>
 <div class="wash"><section class="block wrap" id="course">
 <div class="heading"><h2>Exercises and resources</h2></div>
 <div class="split" id="solutions">
@@ -201,14 +193,6 @@
 </div>
 </div>
 <div class="split">
-<div><p class="kicker">COS 598D</p><h3>Assignments</h3></div>
-<div><ul>
-<li><a href="https://drive.google.com/open?id=1ZyNKlBsaUH40D7whyztelaAZ8X0Q5a9I">Exercise 1 · choose four of the first seven questions</a></li>
-<li><a href="https://drive.google.com/open?id=1QuwkAAytJ2OWlhrxzuWVKTzBiOzXH5mk">Exercise 2</a></li>
-<li><a href="https://drive.google.com/open?id=1FrCq76NXUE_AdYyHlCPVS4frb1BzA5x0">Final project</a></li>
-</ul></div>
-</div>
-<div class="split">
 <div><p class="kicker">Background</p><h3>Further reading</h3></div>
 <div><ul>
 <li><a href="/oco/">Introduction to Online Convex Optimization</a></li>
@@ -217,16 +201,6 @@
 <li><a href="https://youtu.be/f0qQsz4-o68">Optimization for Machine Learning · recorded lecture</a></li>
 </ul></div>
 </div>
-<div class="split">
-<div><p class="kicker">Tools</p><h3>Python and LaTeX</h3></div>
-<div><ul>
-<li><a href="https://learnpython.org/">Interactive Python tutorial</a></li>
-<li><a href="https://docs.python.org/3/tutorial/">Python 3 tutorial</a></li>
-<li><a href="https://drive.google.com/open?id=1cvciMMwruvX6rszYfDUSv4OZ3On8hpWi">Scribe template</a></li>
-<li><a href="https://drive.google.com/open?id=1Vwx6q9Gxtzq2Gkcoek1lgxL3IqSCp642">Definitions · def.tex</a></li>
-</ul></div>
-</div>
-
 </section>
 </div><section class="block wrap" id="tutorials">
   <div class="heading"><h2>Optimization tutorials</h2></div>
