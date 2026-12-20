@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const byId = (id) => document.getElementById(id);
-  const source = "https://github.com/eladhazan/LeanRegret/blob/af14359d87ad36057126c04cc75591bba935b433/";
+  const source = "https://github.com/eladhazan/LeanRegret/blob/a165d1d77e428ce0b16655471eca1877d4b66e95/";
   const solutions = "https://www.ehazan.com/oco/solutions/";
 
   // The plot and the readout come from the same gradient-descent iterates.
@@ -122,7 +122,7 @@
       links.append(link("Chapter link", "#" + details.id));
       links.append(key === "oco"
         ? link("Chapter guide", source + "docs/LeanOCO/Chapter" + nn + ".md", "ext")
-        : link("Reading the statements", "https://github.com/eladhazan/LeanRegret/blob/af14359d87ad36057126c04cc75591bba935b433/docs/LeanOptML/Book.md#reading-the-statements", "ext"));
+        : link("Reading the statements", source + "docs/LeanOptML/Book.md#reading-the-statements", "ext"));
       const entries = items.map(item => renderEntry(key, title, item));
       details.append(summary, links, ...entries.map(row => row.entry));
       book.querySelector(".items").append(details);
