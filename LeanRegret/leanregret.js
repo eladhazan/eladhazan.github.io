@@ -113,8 +113,8 @@
       links.append(link("Read chapter", edition.url + "#page=" + edition.pages[i], "ext"));
       links.append(link("Chapter link", "#" + details.id));
       links.append(key === "oco"
-        ? link("Chapter guide", "https://github.com/eladhazan/LeanRegret/blob/main/docs/LeanOCO/Chapter" + nn + ".md", "ext")
-        : link("Reading the statements", "https://github.com/eladhazan/LeanRegret/blob/main/docs/LeanOptML/Book.md#reading-the-statements", "ext"));
+        ? link("Chapter guide", "https://github.com/eladhazan/LeanRegret/blob/160c90de0160698170b6f13f11eec8177e901432/docs/LeanOCO/Chapter" + nn + ".md", "ext")
+        : link("Reading the statements", "https://github.com/eladhazan/LeanRegret/blob/160c90de0160698170b6f13f11eec8177e901432/docs/LeanOptML/Book.md#reading-the-statements", "ext"));
       const entries = items.map(item => renderEntry(key, title, item));
       details.append(summary, links, ...entries.map(row => row.entry));
       book.querySelector(".items").append(details);
