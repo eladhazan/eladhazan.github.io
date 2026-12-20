@@ -1,8 +1,7 @@
 (() => {
   "use strict";
   const byId = (id) => document.getElementById(id);
-  const source = "https://github.com/eladhazan/LeanRegret/blob/4d47ff8d3c398e5d333c9003b3a9de0835e949b9/";
-  const exerciseSource = "https://github.com/eladhazan/LeanRegret/blob/main/";
+  const source = "https://github.com/eladhazan/LeanRegret/blob/af14359d87ad36057126c04cc75591bba935b433/";
   const solutions = "https://www.ehazan.com/oco/solutions/";
 
   // The plot and the readout come from the same gradient-descent iterates.
@@ -89,11 +88,10 @@
     if (guide) {
       entry.append(link("Solution (PDF)", solutions + "OCO-Solutions.pdf#page=" + guide.page, "src shared ext"));
       if (guide.proofNote) {
-        entry.append(link("Proof note", exerciseSource + "docs/OCOSolutions/" + guide.proofNote, "src shared ext"));
+        entry.append(link("Proof note", source + "docs/OCOSolutions/" + guide.proofNote, "src shared ext"));
       }
     }
-    const base = guide ? exerciseSource : source;
-    links.forEach(([name, url]) => entry.append(link(name, base + url, "src ext")));
+    links.forEach(([name, url]) => entry.append(link(name, source + url, "src ext")));
     const related = shared.get(entry.id);
     if (related) {
       entry.append(link("Shared proof", related.proof.href, "src shared ext"));
@@ -123,8 +121,8 @@
       links.append(link("Read chapter", edition.url + "#page=" + edition.pages[i], "ext"));
       links.append(link("Chapter link", "#" + details.id));
       links.append(key === "oco"
-        ? link("Chapter guide", "https://github.com/eladhazan/LeanRegret/blob/4d47ff8d3c398e5d333c9003b3a9de0835e949b9/docs/LeanOCO/Chapter" + nn + ".md", "ext")
-        : link("Reading the statements", "https://github.com/eladhazan/LeanRegret/blob/4d47ff8d3c398e5d333c9003b3a9de0835e949b9/docs/LeanOptML/Book.md#reading-the-statements", "ext"));
+        ? link("Chapter guide", source + "docs/LeanOCO/Chapter" + nn + ".md", "ext")
+        : link("Reading the statements", "https://github.com/eladhazan/LeanRegret/blob/af14359d87ad36057126c04cc75591bba935b433/docs/LeanOptML/Book.md#reading-the-statements", "ext"));
       const entries = items.map(item => renderEntry(key, title, item));
       details.append(summary, links, ...entries.map(row => row.entry));
       book.querySelector(".items").append(details);
