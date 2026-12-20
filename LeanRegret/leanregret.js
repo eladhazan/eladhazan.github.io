@@ -2,6 +2,8 @@
   "use strict";
   const byId = (id) => document.getElementById(id);
   const source = "https://github.com/eladhazan/LeanRegret/blob/4d47ff8d3c398e5d333c9003b3a9de0835e949b9/";
+  const exerciseSource = "https://github.com/eladhazan/LeanRegret/blob/main/";
+  const solutions = "https://www.ehazan.com/oco/solutions/";
 
   // The plot and the readout come from the same gradient-descent iterates.
   function svg(parent, tag, attributes, text = "") {
@@ -74,7 +76,7 @@
       shared.set(book.hash.slice(1), {proof, method: row.querySelector("th").textContent});
     }
   });
-  function renderEntry(key, chapter, [label, note, links]) {
+  function renderEntry(key, chapter, [label, note, links, guide]) {
     const entry = node("article", "", "entry");
     const type = label.startsWith("Exercise ") ? "ex" :
       label.startsWith("Algorithm ") ? "a" :
@@ -84,7 +86,14 @@
     const title = link(label, "#" + entry.id, "entry-title");
     title.title = "Permalink to " + label;
     entry.append(title, node("p", note));
-    links.forEach(([name, url]) => entry.append(link(name, source + url, "src ext")));
+    if (guide) {
+      entry.append(link("Solution (PDF)", solutions + "OCO-Solutions.pdf#page=" + guide.page, "src shared ext"));
+      if (guide.proofNote) {
+        entry.append(link("Proof note", exerciseSource + "docs/OCOSolutions/" + guide.proofNote, "src shared ext"));
+      }
+    }
+    const base = guide ? exerciseSource : source;
+    links.forEach(([name, url]) => entry.append(link(name, base + url, "src ext")));
     const related = shared.get(entry.id);
     if (related) {
       entry.append(link("Shared proof", related.proof.href, "src shared ext"));
@@ -176,7 +185,7 @@
     const key = id.split("-")[0];
     const target = byId(id);
     filter = Object.keys(data).includes(key) ? key : "proofs";
-    search.value = id === "optml-exercises" ? "Exercise" : "";
+    search.value = id === "oco-exercises" || id === "optml-exercises" ? "Exercise" : "";
     render(target);
     if (id) (target || byId("proofs")).scrollIntoView();
   }

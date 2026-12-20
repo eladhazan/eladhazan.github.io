@@ -90,7 +90,7 @@ details[open] summary::after { content:"−"; }
 summary:hover, details[open] summary { color: var(--green); }
 .num { font: 550 13px var(--sans); font-variant-numeric: tabular-nums; color: var(--green); }
 .description { padding: 0 28px 21px 2.35rem; font-size: 15px; }
-.links { margin-top: 12px; color: var(--green); gap: 24px; font-size: 14px; }
+.links { margin-top: 12px; color: var(--green); flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
 .plates { align-self: start; }
 @media(min-height:680px) and (min-width:861px) { .plates { position: sticky; top: 26px; } }
 .gallery-nav { margin-bottom: 13px; }
@@ -122,8 +122,10 @@ ul { padding: 0; list-style: none; }
 .resources span { display: block; font-size: 14px; color: var(--muted); }
 .courses h3 { margin: 2px 0 15px; }
 .courses ul { margin-bottom: 32px; }
-.courses .request { margin-top: 12px; }
-.courses .request a { font-weight: 600; }
+.solution-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; font-size: 15px; font-weight: 600; }
+.solution-links + p { margin-top: 16px; }
+.solution-links a { text-decoration: none; }
+.solution-links a:hover { text-decoration: underline; }
 .courses li { margin-bottom: 9px; color: var(--muted); font-size: 15px; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 19px 22px; margin: 0 0 21px; }
 dt { font: 550 14px/1.85 var(--sans); color: var(--muted); }

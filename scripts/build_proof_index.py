@@ -108,7 +108,7 @@ def proofs(line, root):
         if not p.is_relative_to(root) or int(number) <= 0:
             raise ValueError(url)
         decl = p.read_text(encoding="utf-8").splitlines()[int(number)-1]
-        if not re.search(r'\b(?:def|theorem|lemma|structure|abbrev|class) ', decl):
+        if not re.search(r'\b(?:def|theorem|lemma|structure|abbrev|class|alias) ', decl):
             raise ValueError(f"Missing declaration at {url}")
         found.append([name, url])
     if not found:
@@ -168,6 +168,33 @@ def catalog(root):
         ml[chapter - 1]["items"].append([f"Exercise {number}", note, proofs(links, root)])
     if not seen:
         raise ValueError("No exercise proofs found")
+    # Keep the guide's page numbers, experiment labels and additional proof notes.
+    solutions = root / "docs" / "OCOSolutions"
+    seen, experiments = set(), set()
+    for line in (solutions / "README.md").read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|") or ".lean#L" not in line:
+            continue
+        exercise, status, notes = [s.strip() for s in line.strip("|").split("|", 2)]
+        match = re.fullmatch(r'\[(\d+\.\d+)\]\([^)]+#page=(\d+)\) (.+)', exercise)
+        if not match or status not in {"Proved", "Experiment"}:
+            raise ValueError(exercise)
+        number, page, title = match.groups()
+        chapter = int(number.split(".")[0])
+        if number in seen or not 1 <= chapter <= len(oco):
+            raise ValueError(f"Check OCO exercise {number}")
+        seen.add(number)
+        guide = {"page": int(page)}
+        if status == "Experiment":
+            experiments.add(number)
+            guide["experiment"] = True
+            title = "Numerical experiment · " + title
+        if note := re.search(r'\[Proof note\]\((\w+\.md)\)', notes):
+            if not (solutions / note[1]).is_file():
+                raise ValueError(note[1])
+            guide["proofNote"] = note[1]
+        oco[chapter - 1]["items"].append([f"Exercise {number}", title, proofs(notes, root), guide])
+    if len(seen) != 75 or experiments != {"3.4", "4.4", "7.5", "10.8", "11.2"}:
+        raise ValueError("Review changed OCO exercise coverage")
     return {"oco": oco, "optml": ml}
 
 
