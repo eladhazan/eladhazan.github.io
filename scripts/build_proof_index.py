@@ -152,7 +152,7 @@ def catalog(root):
             kind, note = OPTML[num-1][1][pos-1]
             label = f"{kind} {label}"
         ml[num-1]["items"].append([label, note, links])
-    for book, n, count in [(oco, 14, 146), (ml, 11, 68)]:
+    for book, n, count in [(oco, 14, 147), (ml, 11, 68)]:
         items = [it[0] for chapter in book for it in chapter["items"]]
         if (len(book) != n or len(items) != count or len(set(items)) != count
                 or any(not ch["title"] or not ch["items"] for ch in book)):
