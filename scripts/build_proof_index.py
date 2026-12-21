@@ -215,7 +215,7 @@ def catalog(root):
                 raise ValueError(note[1])
             guide["proofNote"] = note[1]
         oco[chapter - 1]["items"].append([f"Exercise {number}", title, proofs(notes, root), guide])
-    if len(seen) != 78 or experiments != {"3.4", "4.4", "7.5", "10.8", "11.2"}:
+    if len(seen) != 79 or experiments != {"3.4", "4.4", "7.5", "10.8", "11.2"}:
         raise ValueError("Review changed OCO exercise coverage")
     return {"oco": oco, "optml": ml}
 

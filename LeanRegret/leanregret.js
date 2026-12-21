@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const byId = (id) => document.getElementById(id);
-  const source = "https://github.com/eladhazan/LeanRegret/blob/0368f2f7c8b959c1ef797bcb235592be4443fa77/";
+  const source = "https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/";
   const solutions = "https://www.ehazan.com/oco/solutions/";
 
   // The plot and the readout come from the same gradient-descent iterates.
