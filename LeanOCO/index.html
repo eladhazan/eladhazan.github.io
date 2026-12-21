@@ -15,8 +15,11 @@
       ['mirror', 'a14'],
       ['perturbed', 't5.8']
     ]);
+    const lastChapter = 14;
+    const chapter = /^chapter-([1-9]\d*)$/.exec(id);
+    const knownChapter = chapter && Number(chapter[1]) <= lastChapter;
     const suffix = highlights.get(id) ||
-      (/^(?:chapter-(?:[1-9]|1[0-4])|t\d+\.\d+|a\d+)$/.test(id) ? id : '');
+      (knownChapter || /^(?:t\d+\.\d+|a\d+)$/.test(id) ? id : '');
     const target = id === 'verify' ? 'contribute' : 'oco' + (suffix ? '-' + suffix : '');
     location.replace('/LeanRegret/#' + target);
   </script>
