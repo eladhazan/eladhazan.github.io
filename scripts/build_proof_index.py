@@ -121,8 +121,10 @@ def rows(root, name):
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("## Chapter "):
             yield ("chapter", int(line.split()[-1]), None)
-        if title := re.match(r'^\[([^\]]+)\]\(Chapter\d+\.md\)', line):
-            yield ("title", title[1], None)
+        if title := re.match(r'^\[([^\]]+)\]\(((?:Chapter\d+|OracleRegret)\.md)\)', line):
+            if not (path.parent / title[2]).is_file():
+                raise ValueError(f"Missing chapter guide {title[2]}")
+            yield ("title", title[1], title[2])
         if line.startswith("|") and ".lean#L" in line:
             num, links, note = [s.strip() for s in line.strip("|").split("|")]
             # Some OCO rows also link to other proofs in the description.
@@ -138,6 +140,7 @@ def catalog(root):
             oco.append({"title": None, "items": []})
         elif label == "title":
             oco[-1]["title"] = links
+            oco[-1]["guide"] = note
         else:
             oco[-1]["items"].append([label, note, links])
     ml = [{"title": title, "items": []} for title, _ in OPTML]
@@ -149,7 +152,7 @@ def catalog(root):
             kind, note = OPTML[num-1][1][pos-1]
             label = f"{kind} {label}"
         ml[num-1]["items"].append([label, note, links])
-    for book, n, count in [(oco, 13, 141), (ml, 11, 68)]:
+    for book, n, count in [(oco, 14, 146), (ml, 11, 68)]:
         items = [it[0] for chapter in book for it in chapter["items"]]
         if (len(book) != n or len(items) != count or len(set(items)) != count
                 or any(not ch["title"] or not ch["items"] for ch in book)):
@@ -212,7 +215,7 @@ def catalog(root):
                 raise ValueError(note[1])
             guide["proofNote"] = note[1]
         oco[chapter - 1]["items"].append([f"Exercise {number}", title, proofs(notes, root), guide])
-    if len(seen) != 75 or experiments != {"3.4", "4.4", "7.5", "10.8", "11.2"}:
+    if len(seen) != 78 or experiments != {"3.4", "4.4", "7.5", "10.8", "11.2"}:
         raise ValueError("Review changed OCO exercise coverage")
     return {"oco": oco, "optml": ml}
 

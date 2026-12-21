@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Introduction to Online Convex Optimization · Elad Hazan</title>
-  <meta name="description" content="Read Elad Hazan’s graduate textbook for free, explore the 13 chapters and their Lean proofs, and find lectures, teaching materials, solutions to all 75 exercises and corrections.">
+  <meta name="description" content="Read Elad Hazan’s graduate textbook for free, explore the 14 chapters and their Lean proofs, and find lectures, teaching materials, solutions to all 78 exercises and corrections.">
   <meta name="theme-color" content="#f8f7f1">
   <link rel="canonical" href="https://www.ehazan.com/oco/">
   <meta property="og:title" content="Introduction to Online Convex Optimization">
-  <meta property="og:description" content="Read Version 3.0 for free, explore the proofs in Lean and find solutions to all 75 exercises.">
+  <meta property="og:description" content="Read Version 3.0 for free, explore the proofs in Lean and find solutions to all 78 exercises.">
   <meta property="og:type" content="book">
   <meta property="og:image" content="https://www.ehazan.com/oco/art/cover-art.webp">
   <meta property="og:url" content="https://www.ehazan.com/oco/">
@@ -213,6 +213,17 @@
             </div>
           </div>
         </details>
+        <details id="chapter-14">
+          <summary><span class="num">14</span><span>Regret Minimization with an Oracle</span></summary>
+          <div class="description">
+            <p>Can we compete efficiently with exponentially many experts using an offline optimization oracle? See how a linear perturbation changes the answer.</p>
+            <div class="links">
+              <a class="out" href="/oco/OCO-v3.0.pdf#page=239" aria-label="Read chapter 14 in the PDF">Read chapter</a>
+              <a class="out" href="/LeanRegret/#oco-chapter-14" aria-label="Lean proofs for chapter 14">Lean proofs</a>
+              <a class="out" href="/oco/solutions/OCO-Solutions.pdf#page=47" aria-label="Solutions for chapter 14">Solutions</a>
+            </div>
+          </div>
+        </details>
       </div>
       <aside class="plates" aria-label="Illustrations from the book">
         <div class="gallery-nav">
@@ -258,7 +269,7 @@
       <div>
         <p class="eyebrow">LeanRegret</p>
         <h2>From theorem to proof</h2>
-        <p>Lean&nbsp;4 has verified proofs of all 83 numbered results in Chapters 1–13. Find a result by number or topic and see how its proof connects to <em>Optimization for Machine Learning</em>.</p>
+        <p>Lean&nbsp;4 has verified proofs of all 87 numbered results in Chapters 1–14. Find a result by number or topic and see how its proof connects to <em>Optimization for Machine Learning</em>.</p>
         <a class="out" href="/LeanRegret/#oco">Explore the proof index</a>
       </div>
       <div class="examples">
@@ -271,7 +282,7 @@
   <section id="solutions" class="wrap section split" aria-labelledby="solutions-title">
     <div>
       <h2 id="solutions-title">Exercise solutions</h2>
-      <p>The guide includes a hint and a worked solution for each of the 75 exercises in Chapters 1–13. Click the number above a solution to open its Lean proof.</p>
+      <p>The guide includes a hint and a worked solution for each of the 78 exercises in Chapters 1–14. Click the number above a solution to open its Lean proof.</p>
       <div class="solution-links">
         <a class="out" href="/oco/solutions/OCO-Solutions.pdf">Solutions (PDF)</a>
         <a class="out" href="/LeanRegret/#oco-exercises">Browse exercise proofs</a>
@@ -279,7 +290,7 @@
     </div>
     <div class="verification">
       <h3>What Lean verifies</h3>
-      <p>Lean verifies 70 mathematical results under the <a href="https://github.com/eladhazan/LeanRegret/blob/af14359d87ad36057126c04cc75591bba935b433/docs/OCOSolutions/README.md">listed assumptions</a>. For the five experiments, Lean checks the underlying mathematics. The PDF reports the numerical results.</p>
+      <p>Lean verifies 73 mathematical results under the <a href="https://github.com/eladhazan/LeanRegret/blob/be86a1972c9c96bc973614f593f85a08aa89db5c/docs/OCOSolutions/README.md">listed assumptions</a>. For the five experiments, Lean checks the underlying mathematics. The PDF reports the numerical results.</p>
     </div>
   </section>
   <section id="teaching" class="wrap section split" aria-labelledby="teach-title">
@@ -299,7 +310,7 @@
       <section id="editions" aria-labelledby="editions-title">
         <h2 id="editions-title">Editions &amp; corrections</h2>
         <dl>
-          <dt>2026</dt><dd><a href="/oco/OCO-v3.0.pdf">Version 3.0 · Free PDF</a><p>Click a teal result or algorithm heading to open its Lean source.</p></dd>
+          <dt>2026</dt><dd><a href="/oco/OCO-v3.0.pdf">Version 3.0 · Free PDF</a><p>The new <a href="#chapter-14">Chapter 14</a> covers regret minimization with an oracle. Click a teal result or algorithm heading in the PDF to open its Lean source.</p></dd>
           <dt>2023</dt><dd><a href="https://arxiv.org/abs/1909.05207v3">Earlier online edition · arXiv v3</a></dd>
           <dt>2022</dt><dd><a href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/">Second edition · MIT Press</a><p>New chapters cover adaptive regret, boosting, online boosting and Blackwell approachability.</p></dd>
           <dt>2016</dt><dd><a href="https://doi.org/10.1561/2400000013">Original survey</a><p>Foundations and Trends in Optimization, 2 (3–4), 157–325.</p></dd>

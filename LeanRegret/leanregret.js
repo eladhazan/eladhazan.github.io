@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const byId = (id) => document.getElementById(id);
-  const source = "https://github.com/eladhazan/LeanRegret/blob/7ecc72003a2cac2c46eac8be47b2a63ff475ce5c/";
+  const source = "https://github.com/eladhazan/LeanRegret/blob/be86a1972c9c96bc973614f593f85a08aa89db5c/";
   const solutions = "https://www.ehazan.com/oco/solutions/";
 
   // The plot and the readout come from the same gradient-descent iterates.
@@ -104,13 +104,13 @@
 
   // Absolute PDF page numbers include front matter.
   const editions = {
-    oco: {url: "/oco/OCO-v3.0.pdf", pages: [25, 41, 65, 77, 93, 123, 143, 159, 171, 189, 205, 215, 227]},
+    oco: {url: "/oco/OCO-v3.0.pdf", pages: [25, 41, 65, 77, 93, 123, 143, 159, 171, 189, 205, 215, 227, 239]},
     optml: {url: "/optml/OptML-v1.0.pdf", pages: [11, 19, 31, 39, 51, 67, 77, 83, 87, 97, 107]}
   };
   const chapters = [];
   for (const [key, list] of Object.entries(data)) {
     const book = document.querySelector('[data-book="' + key + '"]');
-    list.forEach(({title, items}, i) => {
+    list.forEach(({title, items, guide}, i) => {
       const n = i + 1, nn = String(n).padStart(2, "0");
       const details = node("details");
       details.id = key + "-chapter-" + n;
@@ -121,7 +121,7 @@
       links.append(link("Read chapter", edition.url + "#page=" + edition.pages[i], "ext"));
       links.append(link("Chapter link", "#" + details.id));
       links.append(key === "oco"
-        ? link("Chapter guide", source + "docs/LeanOCO/Chapter" + nn + ".md", "ext")
+        ? link("Chapter guide", source + "docs/LeanOCO/" + guide, "ext")
         : link("Reading the statements", source + "docs/LeanOptML/Book.md#reading-the-statements", "ext"));
       const entries = items.map(item => renderEntry(key, title, item));
       details.append(summary, links, ...entries.map(row => row.entry));
