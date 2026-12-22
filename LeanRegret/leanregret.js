@@ -70,9 +70,9 @@
   // Reuse the cross-book mapping in the table for related results and searches.
   const shared = new Map();
   document.querySelectorAll(".library tbody tr").forEach(row => {
-    const [oco, ml, proof] = row.querySelectorAll("td a");
-    for (const book of [oco, ml]) {
-      shared.set(book.hash.slice(1), {proof, method: row.querySelector("th").textContent});
+    const proof = row.querySelector("td:last-child a");
+    for (const book of row.querySelectorAll('a[href^="#"]')) {
+      shared.set(book.hash.slice(1), {proof, method: row.querySelector("th").firstChild.textContent});
     }
   });
   function renderEntry(key, chapter, [label, note, links, guide]) {

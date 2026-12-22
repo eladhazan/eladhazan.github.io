@@ -110,8 +110,13 @@ def proofs(line, root):
         if not p.is_relative_to(root) or int(number) <= 0:
             raise ValueError(url)
         decl = p.read_text(encoding="utf-8").splitlines()[int(number)-1]
-        if not re.search(r'\b(?:def|theorem|lemma|structure|abbrev|class|alias) ', decl):
+        match = re.match(r'(?:noncomputable )?(?:def|theorem|lemma|structure|abbrev|class|alias) (\S+)', decl)
+        if not match:
             raise ValueError(f"Missing declaration at {url}")
+        # A few OCO notes use descriptive labels. Check all identifier labels.
+        actual = match[1]
+        if ' ' not in name and not (name == actual or name.endswith("." + actual) or actual.endswith("." + name)):
+            raise ValueError(f"Expected {name} at {url}, found {actual}")
         found.append([name, url])
     if not found:
         raise ValueError(line)
@@ -282,7 +287,7 @@ def release_pages(root, index, revision, js, data):
     def anchor(match):
         path, label = match.groups()
         name = "gradientDescent_bound" if label == "Gradient descent" else label
-        declaration = re.compile(r"\b(?:theorem|lemma|def|alias) (?:\w+\.)*" + re.escape(name) + r"\b")
+        declaration = re.compile(r"^(?:noncomputable )?(?:theorem|lemma|def|alias|abbrev|structure) (?:\w+\.)*" + re.escape(name) + r"\b")
         lines = (root / path).read_text(encoding="utf-8").splitlines()
         hits = [i for i, line in enumerate(lines, 1) if declaration.search(line)]
         if len(hits) != 1:
@@ -296,8 +301,20 @@ def release_pages(root, index, revision, js, data):
         html = re.sub(r"(?<=LeanRegret/blob/)[a-f0-9]{40}|(?<=LeanRegret/tree/)[a-f0-9]{40}", revision, html)
         if path.parent == index:
             html = re.sub(r'data-revision="[a-f0-9]{40}"', f'data-revision="{revision}"', html)
-            html = re.sub(r'v\d+\.\d+\.\d+', "v" + version, html)
+            # Link the badge to release notes. Pin the proof index to the exact commit.
+            badge = (f'<a class="version" href="https://github.com/eladhazan/LeanRegret/releases/tag/v{version}" '
+                     f'aria-label="LeanRegret release v{version}">v{version}</a>')
+            html, count = re.subn(r'<a class="version"[^>]*>[^<]+</a>', badge, html)
+            if count != 1:
+                raise ValueError("Expected one LeanRegret release badge")
+            html = re.sub(r'(?<=LeanRegret v)\d+\.\d+\.\d+(?=</a>)', version, html)
             html = re.sub(r'/blob/[a-f0-9]{40}/([\w/]+\.lean)#L\d+"[^>]*>(?:<code>)?([\w ]+)', anchor, html)
+            for file, module in re.findall(r'/blob/[a-f0-9]{40}/(\w+)\.lean"><code>import (\w+)</code>', html):
+                if file != module or not (root / f"{file}.lean").is_file():
+                    raise ValueError(f"Check import {module}")
+            for note in re.findall(r'/blob/[a-f0-9]{40}/([\w/]+\.(?:lean|md))"', html):
+                if not (root / note).is_file():
+                    raise ValueError(f"Missing file {note}")
             for filename, content in assets.items():
                 digest = hashlib.sha256(content).hexdigest()[:10]
                 html = re.sub(re.escape(filename) + r"\?v=[a-f0-9]+", f"{filename}?v={digest}", html)
