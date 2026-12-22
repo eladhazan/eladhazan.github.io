@@ -122,7 +122,7 @@
 
   // Absolute PDF page numbers include front matter.
   const editions = {
-    control: {url: "/control/Online-Control-v1.2-beta.pdf", pages: [19, 31, 43, 59, 69, 81, 89, 99, 109, 123, 133, 147, 159, 173, 183, 191]},
+    control: {url: "/control/Online-Control-v1.3.pdf", pages: [19, 31, 43, 59, 69, 81, 89, 99, 109, 123, 133, 147, 159, 173, 183, 191]},
     oco: {url: "/oco/OCO-v3.0.pdf", pages: [25, 41, 65, 77, 93, 123, 143, 159, 171, 189, 205, 215, 227, 239]},
     optml: {url: "/optml/OptML-v1.0.pdf", pages: [11, 19, 31, 39, 51, 67, 77, 83, 87, 97, 107]}
   };
