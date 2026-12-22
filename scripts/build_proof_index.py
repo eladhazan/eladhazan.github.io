@@ -329,7 +329,7 @@ def release_pages(root, index, revision, js, data, index_only=False):
     assets["proofs.js"] = js.encode()
     pages = [index / "index.html"]
     if not index_only:
-        pages.extend([index.parent / "oco/index.html", index.parent / "optml/index.html"])
+        pages.extend(index.parent / book / "index.html" for book in ("oco", "optml", "control"))
     for path in pages:
         html = path.read_text(encoding="utf-8")
         html = re.sub(r"(?<=LeanRegret/blob/)[a-f0-9]{40}|(?<=LeanRegret/tree/)[a-f0-9]{40}", revision, html)
@@ -341,6 +341,9 @@ def release_pages(root, index, revision, js, data, index_only=False):
             html, count = re.subn(r'<a class="version"[^>]*>[^<]+</a>', badge, html)
             if count != 1:
                 raise ValueError("Expected one LeanRegret release badge")
+            html, pins = re.subn(r'rev = "v[0-9.]+"', f'rev = "v{version}"', html)
+            if pins != 1:
+                raise ValueError("Expected one Lake dependency pin")
             html = re.sub(r'(?<=revision )[a-f0-9]{7}(?=</a>)', revision[:7], html)
             html = re.sub(r'/blob/[a-f0-9]{40}/([\w/]+\.lean)#L\d+"[^>]*>(?:<code>)?([\w ]+)', anchor, html)
             for file, module in re.findall(r'/blob/[a-f0-9]{40}/(\w+)\.lean"><code>import (\w+)</code>', html):
