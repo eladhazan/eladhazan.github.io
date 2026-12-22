@@ -8,17 +8,73 @@
   <meta name="theme-color" content="#f8f7f1">
   <link rel="canonical" href="https://www.ehazan.com/control/">
   <meta property="og:title" content="Introduction to Online Control">
-  <meta property="og:description" content="How can a controller learn when both the costs and the disturbances can change adversarially? Learn online nonstochastic control through regret minimization. The illustrated edition links 59 results to Lean proofs and includes a separate guide to all 67 exercises.">
+  <meta property="og:description" content="Read the illustrated textbook by Elad Hazan and Karan Singh, with proofs in Lean and solutions for all 67 exercises.">
+  <meta property="og:type" content="book">
   <meta property="og:url" content="https://www.ehazan.com/control/">
-  <link rel="stylesheet" href="/assets/learning/site.css">
-  <script defer src="/assets/learning/site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Introduction to Online Control", "author": [{"@type": "Person", "name": "Elad Hazan"}, {"@type": "Person", "name": "Karan Singh"}], "isbn": "9781009499668", "datePublished": "2026", "publisher": {"@type": "Organization", "name": "Cambridge University Press"}, "url": "https://www.ehazan.com/control/", "bookEdition": "1.3"}</script>
+  <meta property="og:image" content="https://www.ehazan.com/control/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Introduction to Online Control by Elad Hazan and Karan Singh, with a plot of the effect of feedback.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Introduction to Online Control">
+  <meta name="twitter:description" content="Read the illustrated textbook by Elad Hazan and Karan Singh, with proofs in Lean and solutions for all 67 exercises.">
+  <meta name="twitter:image" content="https://www.ehazan.com/control/preview.png">
+  <meta name="twitter:image:alt" content="Introduction to Online Control by Elad Hazan and Karan Singh, with a plot of the effect of feedback.">
+  <link rel="stylesheet" href="/assets/learning/site.css?v=748a078e59">
+  <link rel="stylesheet" href="/assets/learning/book-nav.css?v=62f061b952">
+  <script defer src="/assets/learning/site.js?v=0a616a6e91"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Book",
+      "name": "Introduction to Online Control",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Elad Hazan"
+        },
+        {
+          "@type": "Person",
+          "name": "Karan Singh"
+        }
+      ],
+      "url": "https://www.ehazan.com/control/",
+      "inLanguage": "en",
+      "bookEdition": "1.3",
+      "datePublished": "2026",
+      "bookFormat": "https://schema.org/EBook",
+      "isAccessibleForFree": true,
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://www.ehazan.com/control/Online-Control-v1.3.pdf",
+        "encodingFormat": "application/pdf"
+      },
+      "exampleOfWork": {
+        "@type": "Book",
+        "name": "Introduction to Online Control",
+        "workExample": {
+          "isbn": "9781009499668",
+          "datePublished": "2026",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Cambridge University Press"
+          },
+          "@type": "Book",
+          "url": "https://doi.org/10.1017/9781009499705"
+        }
+      }
+    }
+  </script>
 </head>
-<body id="top" class="illustrated">
+<body id="top" class="illustrated control-book">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="/">Elad Hazan</a>
-<nav aria-label="Page navigation"><a href="#chapters">Chapters</a> <a href="#solutions">Solutions</a> <a href="#teaching">Teaching</a> <a href="#cite">Cite</a> <a href="/oco/">OCO</a></nav>
+<div class="book-nav">
+  <nav aria-label="On this page"><a href="#chapters">Chapters</a> <a href="#solutions">Solutions</a> <a href="#teaching">Teaching</a> <a href="#cite">Cite</a></nav>
+  <nav aria-label="Books and Lean proofs"><a href="/oco/">OCO</a> <a href="/optml/">OptML</a> <a href="/control/" aria-current="page">Control</a> <a href="/LeanRegret/#control">LeanRegret</a></nav>
+</div>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap lead">
@@ -32,7 +88,10 @@
 <a href="/control/solutions/Control-Solutions.pdf">Solutions (PDF)</a>
 <a href="/LeanRegret/#control">Lean proofs</a>
 </div>
-<p><a href="https://doi.org/10.1017/9781009499705">Cambridge edition</a> · <a href="https://arxiv.org/abs/2211.09619">Earlier arXiv edition</a></p>
+<div class="editions">
+<a href="https://doi.org/10.1017/9781009499705">Cambridge edition</a>
+<a href="https://arxiv.org/abs/2211.09619">Earlier arXiv edition</a>
+</div>
 </div>
 <figure class="plot" data-demo="control">
 <p class="kicker">Feedback in a linear system</p><div class="legend"><span>With feedback</span><span>Free response</span></div>
@@ -164,13 +223,27 @@
 </div>
 
 </section>
-<section class="wrap block" id="cite"><div class="heading"><h2>Citation</h2><button hidden id="copy" aria-live="polite">Copy BibTeX</button></div><pre>@book{hazan2026control,
+<section class="wrap block" id="cite"><div class="heading"><h2>Citation</h2><button hidden id="copy" aria-live="polite">Copy BibTeX</button></div>
+<p>Elad Hazan and Karan Singh. <cite>Introduction to Online Control.</cite> <a href="/control/Online-Control-v1.3.pdf">Version 1.3</a>, 2026.</p>
+<pre>@misc{hazanSingh2026control,
+  author = {Hazan, Elad and Singh, Karan},
+  title = {Introduction to Online Control},
+  year = {2026},
+  note = {Version 1.3},
+  url = {https://www.ehazan.com/control/Online-Control-v1.3.pdf}
+}</pre>
+<details class="print-citation">
+<summary>Cambridge University Press edition (2026)</summary>
+<button hidden data-copy="publisher-bibtex" aria-live="polite">Copy BibTeX</button>
+<pre id="publisher-bibtex">@book{hazan2026control,
   author = {Elad Hazan and Karan Singh},
   title = {Introduction to Online Control},
   publisher = {Cambridge University Press},
   year = {2026},
   doi = {10.1017/9781009499705}
-}</pre></section>
+}</pre>
+</details>
+</section>
 </main>
 <footer class="wrap"><a href="/">Elad Hazan</a> <a href="/#books-and-surveys">Books and surveys</a> <a href="/teaching/">Teaching</a> <a href="#top">Back to top</a></footer>
 </body></html>

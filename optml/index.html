@@ -8,9 +8,21 @@
   <meta name="theme-color" content="#f8f7f1">
   <link rel="canonical" href="https://www.ehazan.com/optml/">
   <meta property="og:title" content="Optimization for Machine Learning">
-  <meta property="og:description" content="These lecture notes develop the optimization methods used to train machine learning models, from stochastic gradient descent to adaptive regularization, variance reduction and second-order methods.">
+  <meta property="og:description" content="Read Elad Hazan’s textbook, explore the Lean proofs and find exercise solutions, lectures and tutorials.">
+  <meta property="og:type" content="book">
   <meta property="og:url" content="https://www.ehazan.com/optml/">
-  <link rel="stylesheet" href="/assets/learning/site.css">
+  <meta property="og:image" content="https://www.ehazan.com/optml/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Optimization for Machine Learning by Elad Hazan, with a gradient descent trajectory.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Optimization for Machine Learning">
+  <meta name="twitter:description" content="Read Elad Hazan’s textbook, explore the Lean proofs and find exercise solutions, lectures and tutorials.">
+  <meta name="twitter:image" content="https://www.ehazan.com/optml/preview.png">
+  <meta name="twitter:image:alt" content="Optimization for Machine Learning by Elad Hazan, with a gradient descent trajectory.">
+  <link rel="stylesheet" href="/assets/learning/site.css?v=748a078e59">
+  <link rel="stylesheet" href="/assets/learning/book-nav.css?v=62f061b952">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -41,11 +53,8 @@
     #chapters .inner a {margin-right:1.5rem;padding-block:6px}
     #solutions {scroll-margin-top:24px}
     #solutions > div > p:first-child {margin-top:0}
-    @media screen and (max-width:500px) {
-      header nav {display:grid;grid-template-columns:repeat(3,max-content);column-gap:6vw}
-    }
   </style>
-  <script defer src="/assets/learning/site.js"></script>
+  <script defer src="/assets/learning/site.js?v=0a616a6e91"></script>
   
   <script>
     // Keep old course and tutorial bookmarks working.
@@ -65,7 +74,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="/">Elad Hazan</a>
-<nav aria-label="Page navigation"><a href="#chapters">Chapters</a> <a href="#solutions">Solutions</a> <a href="/optml/tutorials/">Tutorials</a> <a href="#cite">Cite</a> <a href="/oco/">OCO</a> <a href="/LeanRegret/#optml">LeanRegret</a></nav>
+<div class="book-nav">
+  <nav aria-label="On this page"><a href="#chapters">Chapters</a> <a href="#solutions">Solutions</a> <a href="/optml/tutorials/">Tutorials</a> <a href="#cite">Cite</a></nav>
+  <nav aria-label="Books and Lean proofs"><a href="/oco/">OCO</a> <a href="/optml/" aria-current="page">OptML</a> <a href="/control/">Control</a> <a href="/LeanRegret/#optml">LeanRegret</a></nav>
+</div>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap lead">

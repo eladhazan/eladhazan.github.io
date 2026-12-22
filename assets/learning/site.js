@@ -8,12 +8,13 @@ for (const toggle of document.querySelectorAll('[aria-controls]')) {
   };
   for (const item of entries) item.addEventListener('toggle', update);
 }
-const copy = document.getElementById('copy');
-if (copy && navigator.clipboard) {
+for (const copy of document.querySelectorAll('#copy, #cite [data-copy]')) {
+  if (!navigator.clipboard) continue;
+  const source = copy.dataset.copy ? document.getElementById(copy.dataset.copy) : document.querySelector('pre');
   copy.hidden = false;
   copy.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(document.querySelector('pre').textContent);
+      await navigator.clipboard.writeText(source.textContent);
       copy.textContent = 'Copied';
     } catch {
       copy.textContent = 'Select the citation below to copy';

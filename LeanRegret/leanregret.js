@@ -52,6 +52,25 @@
   byId("step").addEventListener("input", draw);
   draw();
 
+  for (const button of document.querySelectorAll("[data-copy]")) {
+    const code = byId(button.dataset.copy);
+    const label = button.textContent;
+    let reset;
+    button.hidden = false;
+    button.setAttribute("aria-live", "polite");
+    button.addEventListener("click", async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = "Copied";
+      } catch {
+        window.getSelection().selectAllChildren(code);
+        button.textContent = "Text selected · copy manually";
+      }
+      reset = setTimeout(() => { button.textContent = label; }, 2300);
+    });
+  }
+
   const data = window.LEANREGRET_BOOKS;
   if (!data) return;
   const search = byId("search");
@@ -59,6 +78,29 @@
   if (window.innerWidth >= 390 && (window.innerWidth <= 745 || window.innerWidth >= 1000)) search.placeholder = "Search by topic, number or Lean name";
   const normalize = (text) => text.toLowerCase().normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").replace(/[\s–—-]+/g, " ").trim();
+  // Index alternate names once, so aliases also work with chapter and book filters.
+  const aliases = [
+    ["rftl", "ftrl", "regularized follow the leader", "follow the regularized leader"],
+    ["hedge", "mw", "mwu", "multiplicative weights", "multiplicative weights update"],
+    ["ons", "online newton", "online newton step"],
+    ["ogd", "online gradient descent"],
+    ["pgd", "projected gradient descent"],
+    ["sgd", "stochastic gradient descent"],
+    ["ftpl", "follow the perturbed leader", "perturbed leader"]
+  ];
+  const wholeWords = new Set([
+    ...aliases.flat().filter(name => !name.includes(" ")),
+    "ftl", "omd", "gd", "eg", "mdp", "gpc", "grc", "lqg", "lp", "pac", "oco"
+  ]);
+  function searchIndex(raw) {
+    // Preserve full Lean names while splitting IsONSRun, portfolio_ONS and rftlRun.
+    const split = raw.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2");
+    let words = " " + normalize(split).replace(/[^a-z0-9]+/g, " ") + " ";
+    for (const group of aliases) {
+      if (group.some(name => words.includes(" " + name + " "))) words += group.join(" ") + " ";
+    }
+    return {text: normalize(raw) + words, words};
+  }
   const node = (tag, text = "", className = "") => {
     const el = document.createElement(tag);
     el.className = className;
@@ -116,8 +158,7 @@
     }
     const terms = [key, chapter, label, note, ...links.map(pair => pair[0]),
       related?.method, related?.proof.textContent];
-    const text = normalize(terms.join(" "));
-    return {entry, number, text: text + " " + text.replaceAll("_", " ")};
+    return {entry, number, ...searchIndex(terms.join(" "))};
   }
 
   // Absolute PDF page numbers include front matter.
@@ -174,9 +215,12 @@
     for (const {key, n, book, details, count, entries} of chapters) {
       let hits = 0;
       const inBook = (filter === "proofs" || filter === key) && (!chapter || n === Number(chapter[1]));
-      entries.forEach(({entry, number, text}) => {
-        entry.hidden = !inBook || !terms.every(term => /^\d+(?:\.\d+)*$/.test(term)
-          ? number === term : text.includes(term));
+      entries.forEach(({entry, number, text, words}) => {
+        entry.hidden = !inBook || !terms.every(term => {
+          if (/^\d+(?:\.\d+)*$/.test(term)) return number === term;
+          if (wholeWords.has(term)) return words.includes(" " + term + " ");
+          return text.includes(term);
+        });
         if (!entry.hidden) hits++;
       });
       details.hidden = hits === 0;

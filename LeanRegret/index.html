@@ -6,7 +6,22 @@
   <meta name="theme-color" content="#f9f8f3">
   <title>LeanRegret · Optimization and online learning in Lean 4</title>
   <meta name="description" content="Search Lean 4 proofs for Introduction to Online Convex Optimization, Optimization for Machine Learning and Introduction to Online Control. Browse exercise solutions for all three books.">
-  <link rel="stylesheet" href="leanregret.css?v=0add7009ce">
+  <link rel="canonical" href="https://www.ehazan.com/LeanRegret/">
+  <meta property="og:title" content="LeanRegret · Optimization and online learning in Lean 4">
+  <meta property="og:description" content="Explore machine-checked proofs and exercise solutions for three textbooks on online convex optimization, machine learning and control.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ehazan.com/LeanRegret/">
+  <meta property="og:image" content="https://www.ehazan.com/LeanRegret/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LeanRegret and the steps of gradient descent on a convex quadratic.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LeanRegret · Optimization and online learning in Lean 4">
+  <meta name="twitter:description" content="Explore machine-checked proofs and exercise solutions for three textbooks on online convex optimization, machine learning and control.">
+  <meta name="twitter:image" content="https://www.ehazan.com/LeanRegret/preview.png">
+  <meta name="twitter:image:alt" content="LeanRegret and the steps of gradient descent on a convex quadratic.">
+  <link rel="stylesheet" href="leanregret.css?v=88a5421768">
   <style>
     .book-head .arxiv {padding:3px 10px;border:1px solid currentColor;border-radius:4px}
     .book-head .arxiv:hover {background:var(--green);border-color:var(--green);color:white;text-decoration:none}
@@ -16,7 +31,7 @@
     .hero { display: block }
   </style></noscript>
   <script defer src="proofs.js?v=6f324d069b"></script>
-  <script defer src="leanregret.js?v=271d88fe12"></script>
+  <script defer src="leanregret.js?v=cf1bdfbb83"></script>
 </head>
 <body id="top" data-revision="61da0b614ee9f66ba99f53947f661a48e53d1c4e">
   <a class="skip" href="#proofs">Skip to the proof index</a>
@@ -27,6 +42,7 @@
       <div class="navlinks">
         <a href="#proofs">Proof index</a>
         <a href="#library">Library</a>
+        <a href="#cite">Cite</a>
         <a href="#contribute">Contribute</a>
       </div>
       <a class="github" href="https://github.com/eladhazan/LeanRegret">GitHub <span aria-hidden="true">↗</span></a>
@@ -40,7 +56,7 @@
         <p class="lead">Explore machine-checked proofs across 40 chapters of three textbooks and the library they share.</p>
         <div class="actions">
           <a class="primary" href="#proofs">Browse proofs <span aria-hidden="true">↓</span></a>
-          <a class="under" href="#library">Use the library</a>
+          <a class="under" href="#theorem">See a theorem</a>
         </div>
       </div>
       <figure id="demo">
@@ -110,6 +126,7 @@
               <p class="imports"><a href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOCO.lean"><code>import LeanOCO</code></a></p>
               <a class="ext" href="https://www.ehazan.com/oco/">Book</a>
               <a class="ext" href="/oco/OCO-v3.0.pdf">PDF</a>
+              <a class="ext" href="/oco/#cite" aria-label="Cite Introduction to Online Convex Optimization">Cite</a>
               <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/docs/LeanOCO/Book.md">Proof index by chapter</a>
               <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/main/docs/LeanOCO/Corrections.md">Corrections</a>
               <p class="exercises">
@@ -147,6 +164,7 @@
               <p class="imports"><a href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanControl.lean"><code>import LeanControl</code></a> <a href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/ControlSolutions.lean"><code>import ControlSolutions</code></a></p>
               <a class="ext" href="/control/">Book</a>
               <a class="ext" href="/control/Online-Control-v1.3.pdf">PDF</a>
+              <a class="ext" href="/control/#cite" aria-label="Cite Introduction to Online Control">Cite</a>
               <a class="ext" href="https://arxiv.org/abs/2211.09619">arXiv</a>
               <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/docs/OnlineControl.md">Proof index by chapter</a>
               <p class="authors">Elad Hazan and Karan Singh</p>
@@ -174,41 +192,87 @@
         <h2 id="shared-title">Shared library</h2>
         <a href="https://github.com/eladhazan/LeanRegret/tree/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization" class="ext">All modules</a>
       </div>
-      <p class="intro">The three books use the same proof of projected gradient descent. Follow a result number to its statement or a Lean name to the shared argument.</p>
+      <article id="theorem" aria-labelledby="example-title">
+        <h3 id="example-title">Online gradient descent</h3>
+        <p>Suppose the losses are convex on a convex set of diameter <i>D</i> and the subgradients have norm at most <i>G</i>. At each round <i>t</i> ≥ 1, use step size <span class="formula">η<sub>t</sub> = D / (G√t)</span>.</p>
+        <div class="comparison">
+          <div>
+            <a class="eyebrow ext" href="/oco/OCO-v3.0.pdf#page=67">OCO · Theorem 3.1</a>
+            <p class="bound"><span>Regret<sub><i>T</i></sub> ≤ <span class="frac"><span>3</span><span>2</span></span> <i>G D</i> √<i>T</i></span></p>
+            <p>The bound compares the algorithm’s total loss after <i>T</i> rounds with the loss of the best fixed decision in hindsight.</p>
+          </div>
+          <div>
+            <a class="eyebrow" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/FirstOrder/Convex.lean#L100"><code>IsProjectedRun.convex_regret</code></a>
+            <p class="bound"><code>regret f x T u ≤ 3 / 2 * G * D * Real.sqrt T</code></p>
+            <p>Lean first proves the bound for every fixed decision <code>u</code>. Taking the infimum over all such decisions gives <a href="#oco-t3.1">the book statement</a>.</p>
+          </div>
+        </div>
+        <details class="example-code">
+          <summary>Full Lean statement and proof</summary>
+          <div class="copy-heading"><a href="#install">Install LeanRegret</a><button type="button" data-copy="example-source" hidden>Copy Lean code</button></div>
+          <pre><code id="example-source"><b>import</b> LeanRegret
+<b>open</b> LeanOptimization
+
+<b>example</b> {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {K : Set E} {T : ℕ} {D G : ℝ} {u : E}
+    {x g : ℕ → E} {f : ℕ → E → ℝ}
+    (run : IsProjectedRun K T (convexRate D G) x g)
+    (hK : Convex ℝ K) (hD : 0 &lt; D) (hG : 0 &lt; G) (hu : u ∈ K)
+    (hd : ∀ t &lt; T, ‖x t - u‖ ≤ D) (hg : ∀ t &lt; T, ‖g t‖ ≤ G)
+    (hsub : ∀ t &lt; T, f t (x t) + inner ℝ (g t) (u - x t) ≤ f t u) :
+    regret f x T u ≤ 3 / 2 * G * D * Real.sqrt T :=
+  run.convex_regret hK hD hG hu hd hg hsub</code></pre>
+        </details>
+      </article>
+      <p class="intro">The three books use the same proof of projected gradient descent. Follow a result number to the book’s statement or a Lean name to the shared proof.</p>
       <table>
-        <thead><tr><th scope="col">Method</th><th scope="col">OCO</th><th scope="col">OptML</th><th scope="col">Shared proof</th></tr></thead>
+        <thead><tr><th scope="col">Method</th><th scope="col">OCO</th><th scope="col">OptML</th><th scope="col">Control</th><th scope="col">Shared proof</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Projected gradient descent <a class="related" href="#control-ChapterSix.ogd_worst_case">Control 6.1</a></th><td><a href="#oco-t3.1">3.1</a></td><td><a href="#optml-t4.2">4.2</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/FirstOrder/Convex.lean#L100"><code>convex_regret</code></a></td></tr>
-          <tr><th scope="row">Strongly convex losses</th><td><a href="#oco-t3.3">3.3</a></td><td><a href="#optml-t4.4">4.4</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/FirstOrder/Strong.lean#L55"><code>strong_observed</code></a></td></tr>
-          <tr><th scope="row">Mirror descent</th><td><a href="#oco-t5.6">5.6</a></td><td><a href="#optml-t5.7">5.7</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/Regularization/Mirror.lean#L118"><code>regret_reverse</code></a></td></tr>
-          <tr><th scope="row">Full-matrix AdaGrad</th><td><a href="#oco-t5.12">5.12</a></td><td><a href="#optml-t6.3">6.3</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/Adaptive/Metric.lean#L154"><code>regret_le_drift</code></a></td></tr>
-          <tr><th scope="row">Frank–Wolfe</th><td><a href="#oco-t7.1">7.1</a></td><td><a href="#optml-t9.1">9.1</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/FrankWolfe/ConditionalGradient.lean#L160"><code>rate_on</code></a></td></tr>
-          <tr><th scope="row">Optimal trace budget</th><td><a href="#oco-ex5.11">Ex. 5.11</a></td><td><a href="#optml-ex6.2">Ex. 6.2</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/Adaptive/Benchmark.lean#L75"><code>trace_budget</code></a></td></tr>
-          <tr><th scope="row">Nuclear norm</th><td><a href="#oco-ex7.2">Ex. 7.2</a></td><td><a href="#optml-ex9.2">Ex. 9.2</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/Matrix/NuclearTrace.lean#L63"><code>nuclear_trace</code></a></td></tr>
+          <tr><th scope="row">Projected gradient descent</th><td><a href="#oco-t3.1">3.1</a></td><td><a href="#optml-t4.2">4.2</a></td><td><a href="#control-ChapterSix.ogd_worst_case">6.1</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/FirstOrder/Convex.lean#L100"><code>convex_regret</code></a></td></tr>
+          <tr><th scope="row">Strongly convex losses</th><td><a href="#oco-t3.3">3.3</a></td><td><a href="#optml-t4.4">4.4</a></td><td class="na"><span aria-hidden="true">—</span><span class="sr-only">No result listed</span></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/FirstOrder/Strong.lean#L55"><code>strong_observed</code></a></td></tr>
+          <tr><th scope="row">Mirror descent</th><td><a href="#oco-t5.6">5.6</a></td><td><a href="#optml-t5.7">5.7</a></td><td class="na"><span aria-hidden="true">—</span><span class="sr-only">No result listed</span></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/Regularization/Mirror.lean#L118"><code>regret_reverse</code></a></td></tr>
+          <tr><th scope="row">Full-matrix AdaGrad</th><td><a href="#oco-t5.12">5.12</a></td><td><a href="#optml-t6.3">6.3</a></td><td class="na"><span aria-hidden="true">—</span><span class="sr-only">No result listed</span></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/Adaptive/Metric.lean#L154"><code>regret_le_drift</code></a></td></tr>
+          <tr><th scope="row">Frank–Wolfe</th><td><a href="#oco-t7.1">7.1</a></td><td><a href="#optml-t9.1">9.1</a></td><td class="na"><span aria-hidden="true">—</span><span class="sr-only">No result listed</span></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/FrankWolfe/ConditionalGradient.lean#L160"><code>rate_on</code></a></td></tr>
+          <tr><th scope="row">Optimal trace budget</th><td><a href="#oco-ex5.11">Ex. 5.11</a></td><td><a href="#optml-ex6.2">Ex. 6.2</a></td><td class="na"><span aria-hidden="true">—</span><span class="sr-only">No result listed</span></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/Adaptive/Benchmark.lean#L75"><code>trace_budget</code></a></td></tr>
+          <tr><th scope="row">Nuclear norm</th><td><a href="#oco-ex7.2">Ex. 7.2</a></td><td><a href="#optml-ex9.2">Ex. 9.2</a></td><td class="na"><span aria-hidden="true">—</span><span class="sr-only">No result listed</span></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/Matrix/NuclearTrace.lean#L63"><code>nuclear_trace</code></a></td></tr>
         </tbody>
       </table>
       <div class="proof-notes">
         <p><a href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/docs/Potential.md">One potential estimate</a> underlies the proofs for online gradient descent, AdaGrad, online Newton and two square-loss bounds.</p>
         <p>The <a href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/LeanOptimization/FirstOrder/Conditional.lean">projected SGD theorem</a> uses conditionally unbiased gradients. Each sampled direction may depend on the current iterate and a fresh observation. In a <a href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/examples/LeastSquares.lean">least-squares example</a> with binary responses, the average iterate has expected excess risk at most 9/√<i>T</i>.</p>
       </div>
-      <div class="code-block">
+      <section class="code-block" id="install" aria-labelledby="install-title">
         <div>
-          <h3>Use a result in Lean</h3>
-          <p>With Lean 4.35.0, add LeanRegret to <code>lakefile.toml</code> with <code>rev = "v1.4.0"</code> and run <code>lake update LeanRegret</code>.</p>
-          <p>Import <code>ControlSolutions</code> for the 67 control exercises or <code>LeanRegret.All</code> for all three books and their exercises.</p>
-          <p>This index follows <a href="https://github.com/eladhazan/LeanRegret/tree/61da0b614ee9f66ba99f53947f661a48e53d1c4e">LeanRegret revision 61da0b6</a>. The PDFs link to the proof snapshots used for their editions.</p>
+          <h3 id="install-title">Use LeanRegret</h3>
+          <p>With Lean 4.35.0, add this dependency to <code>lakefile.toml</code>. Run <code>lake update LeanRegret</code>, then add <code>import LeanRegret</code> to your Lean file.</p>
+          <p>Use <code>import LeanRegret.All</code> for all three books and their exercises.</p>
           <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/61da0b614ee9f66ba99f53947f661a48e53d1c4e/README.md#use-leanregret">Installation and build</a>
         </div>
-        <pre><code><b>import</b> LeanRegret
-<b>open</b> LeanOptimization
-
-<b>#check</b> regret
-<b>#check</b> potential_bound
-<b>#check</b> uniformAverage_conditional_bound
-<b>#check</b> IsProjectedRun.stronglyMeasurable_of_step
-<b>#check</b> IsProjectedRun.fixed_regret
-<b>#check</b> MatrixAzuma.matrix_azuma_martingale</code></pre>
-      </div>
+        <div>
+          <div class="copy-heading"><code>lakefile.toml</code><button type="button" data-copy="lake-dependency" hidden>Copy dependency</button></div>
+          <pre><code id="lake-dependency">[[require]]
+name = "LeanRegret"
+git = "https://github.com/eladhazan/LeanRegret.git"
+rev = "v1.4.0"</code></pre>
+        </div>
+      </section>
+      <section class="code-block" id="cite" aria-labelledby="cite-title">
+        <div>
+          <h3 id="cite-title">Cite LeanRegret</h3>
+          <p>Elad Hazan. <i>LeanRegret</i>. Version <span id="cite-version">1.4.0</span>, <span id="cite-year">2026</span>.</p>
+          <p>This index follows <a href="https://github.com/eladhazan/LeanRegret/tree/61da0b614ee9f66ba99f53947f661a48e53d1c4e">LeanRegret revision 61da0b6</a>. The PDFs link to the proof snapshots used for their editions.</p>
+        </div>
+        <div>
+          <div class="copy-heading"><span>BibTeX</span><button type="button" data-copy="leanregret-bib" hidden>Copy BibTeX</button></div>
+          <pre><code id="leanregret-bib">@misc{hazanLeanRegret,
+  author = {Hazan, Elad},
+  title = {{LeanRegret}},
+  year = {2026},
+  note = {Version 1.4.0},
+  url = {https://github.com/eladhazan/LeanRegret/releases/tag/v1.4.0}
+}</code></pre>
+        </div>
+      </section>
     </section>
   </main>
   <footer id="contribute">

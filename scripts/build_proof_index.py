@@ -317,7 +317,7 @@ def release_pages(root, index, revision, js, data, index_only=False):
 
     def anchor(match):
         path, label = match.groups()
-        name = "gradientDescent_bound" if label == "Gradient descent" else label
+        name = "gradientDescent_bound" if label == "Gradient descent" else label.rsplit(".", 1)[-1]
         declaration = re.compile(r"^(?:noncomputable )?(?:theorem|lemma|def|alias|abbrev|structure) (?:\w+\.)*" + re.escape(name) + r"\b")
         lines = (root / path).read_text(encoding="utf-8").splitlines()
         hits = [i for i, line in enumerate(lines, 1) if declaration.search(line)]
@@ -344,8 +344,22 @@ def release_pages(root, index, revision, js, data, index_only=False):
             html, pins = re.subn(r'rev = "v[0-9.]+"', f'rev = "v{version}"', html)
             if pins != 1:
                 raise ValueError("Expected one Lake dependency pin")
+            # Keep BibTeX and the human-readable citation aligned with the Lake pin.
+            old_version = re.search(r'<span id="cite-version">([0-9.]+)</span>', html)[1]
+            year = re.search(r'<span id="cite-year">(\d{4})</span>', html)[1]
+            if version != old_version:
+                year = subprocess.check_output(
+                    ["git", "-C", str(root), "show", "-s", "--format=%cs", revision],
+                    text=True).strip()[:4]
+            html = html.replace(f'id="cite-version">{old_version}', f'id="cite-version">{version}')
+            html = re.sub(r'(?<=id="cite-year">)\d{4}', year, html)
+            start = html.index('<code id="leanregret-bib">')
+            end = html.index('</code>', start)
+            citation = re.sub(r'(?<=year = \{)\d{4}', year, html[start:end])
+            citation = re.sub(r'(?<=Version )[0-9.]+|(?<=releases/tag/v)[0-9.]+', version, citation)
+            html = html[:start] + citation + html[end:]
             html = re.sub(r'(?<=revision )[a-f0-9]{7}(?=</a>)', revision[:7], html)
-            html = re.sub(r'/blob/[a-f0-9]{40}/([\w/]+\.lean)#L\d+"[^>]*>(?:<code>)?([\w ]+)', anchor, html)
+            html = re.sub(r'/blob/[a-f0-9]{40}/([\w/]+\.lean)#L\d+"[^>]*>(?:<code>)?([\w. ]+)', anchor, html)
             for file, module in re.findall(r'/blob/[a-f0-9]{40}/(\w+)\.lean"><code>import (\w+)</code>', html):
                 if file != module or not (root / f"{file}.lean").is_file():
                     raise ValueError(f"Check import {module}")

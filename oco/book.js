@@ -47,26 +47,28 @@
     });
   }
 
-  const copy = document.getElementById('copy');
-  const message = document.getElementById('message');
-  const citation = document.querySelector('#cite code');
-  if (navigator.clipboard) copy.hidden = false;
-  let reset;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(citation.textContent);
-      copy.textContent = 'Copied ✓';
-      message.textContent = 'BibTeX copied';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(citation);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      copy.textContent = 'Selected · copy manually';
-      message.textContent = 'The citation is selected. Use the copy command.';
-    }
-    clearTimeout(reset);
-    reset = setTimeout(() => { copy.textContent = 'Copy BibTeX'; message.textContent = ''; }, 3000);
-  });
+  for (const block of document.querySelectorAll('#cite .citation')) {
+    const copy = block.querySelector('button');
+    const message = block.querySelector('[role="status"]');
+    const citation = block.querySelector('code');
+    if (navigator.clipboard) copy.hidden = false;
+    let reset;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(citation.textContent);
+        copy.textContent = 'Copied ✓';
+        message.textContent = 'BibTeX copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(citation);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copy.textContent = 'Selected · copy manually';
+        message.textContent = 'The citation is selected. Use the copy command.';
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => { copy.textContent = 'Copy BibTeX'; message.textContent = ''; }, 3000);
+    });
+  }
 })();

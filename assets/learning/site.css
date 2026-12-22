@@ -39,6 +39,11 @@ nav a:last-child {color:var(--teal)}
 .by span {font-style:italic;color:var(--muted);font-size:18px}
 .intro {font-size:18px;line-height:1.63;max-width:59ch}
 .actions {margin-top:28px;gap:14px 22px}
+.control-book .editions {display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-size:15px}
+.control-book .print-citation {margin-top:22px}
+.control-book .print-citation summary {font-size:15px;color:var(--teal)}
+.control-book .print-citation button {margin-bottom:8px}
+.control-book .print-citation pre {margin-bottom:16px}
 .primary {display:inline-block;border-radius:5px;background:var(--teal);color:white;padding:13px 21px;text-decoration:none}
 .primary:hover {background:var(--ink);color:white}
 .primary::after {content:""; display:inline-block; width:.84em; height:.84em; margin-left:9px; background:linear-gradient(currentColor,currentColor) top right/86% 1.6px no-repeat,linear-gradient(currentColor,currentColor) top right/1.6px 86% no-repeat,linear-gradient(135deg,transparent 44%,currentColor 46% 54%,transparent 56%)}

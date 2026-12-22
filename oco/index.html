@@ -12,10 +12,46 @@
   <meta property="og:type" content="book">
   <meta property="og:image" content="https://www.ehazan.com/oco/art/cover-art.webp">
   <meta property="og:url" content="https://www.ehazan.com/oco/">
-  <link rel="stylesheet" href="book.css?v=810449329">
-  <script src="book.js" defer></script>
+  <link rel="stylesheet" href="book.css?v=e97dc26f6f">
+  <link rel="stylesheet" href="/assets/learning/book-nav.css?v=62f061b952">
+  <script src="book.js?v=1362e5540b" defer></script>
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Book","name":"Introduction to Online Convex Optimization","author":{"@type":"Person","name":"Elad Hazan","url":"https://www.ehazan.com/"},"url":"https://www.ehazan.com/oco/","isbn":"9780262046985","publisher":{"@type":"Organization","name":"The MIT Press"},"datePublished":"2022-09-06","bookEdition":"Second edition","inLanguage":"en","workExample":{"@type":"Book","url":"https://www.ehazan.com/oco/OCO-v3.0.pdf","bookEdition":"3.0","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true}}
+    {
+      "@context": "https://schema.org",
+      "@type": "Book",
+      "name": "Introduction to Online Convex Optimization",
+      "author": {
+        "@type": "Person",
+        "name": "Elad Hazan",
+        "url": "https://www.ehazan.com/"
+      },
+      "url": "https://www.ehazan.com/oco/",
+      "inLanguage": "en",
+      "bookEdition": "3.0",
+      "datePublished": "2026",
+      "bookFormat": "https://schema.org/EBook",
+      "isAccessibleForFree": true,
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://www.ehazan.com/oco/OCO-v3.0.pdf",
+        "encodingFormat": "application/pdf"
+      },
+      "exampleOfWork": {
+        "@type": "Book",
+        "name": "Introduction to Online Convex Optimization",
+        "workExample": {
+          "isbn": "9780262046985",
+          "datePublished": "2022-09-06",
+          "publisher": {
+            "@type": "Organization",
+            "name": "The MIT Press"
+          },
+          "@type": "Book",
+          "url": "https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/",
+          "bookEdition": "Second edition"
+        }
+      }
+    }
   </script>
 </head>
 <body id="top">
@@ -23,14 +59,10 @@
 <header>
   <div class="wrap mast">
     <a class="identity" href="/" aria-label="Elad Hazan’s homepage">Elad Hazan</a>
-    <nav aria-label="Book">
-      <a href="#chapters">Chapters</a>
-      <a href="#solutions">Solutions</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#editions">Editions</a>
-      <a href="#cite">Cite</a>
-      <a class="out sibling" href="/LeanRegret/#oco">LeanRegret</a>
-    </nav>
+    <div class="book-nav">
+      <nav aria-label="On this page"><a href="#chapters">Chapters</a> <a href="#solutions">Solutions</a> <a href="#teaching">Teaching</a> <a href="#editions">Editions</a> <a href="#cite">Cite</a></nav>
+      <nav aria-label="Books and Lean proofs"><a href="/oco/" aria-current="page">OCO</a> <a href="/optml/">OptML</a> <a href="/control/">Control</a> <a href="/LeanRegret/#oco">LeanRegret</a></nav>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -319,10 +351,23 @@
       </section>
       <section id="cite" aria-labelledby="cite-title">
         <h2 id="cite-title">Cite the book</h2>
-        <p>Elad Hazan. <cite>Introduction to Online Convex Optimization.</cite> Second edition. MIT Press, 2022.</p>
+        <p>Elad Hazan. <cite>Introduction to Online Convex Optimization.</cite> <a href="/oco/OCO-v3.0.pdf">Version 3.0</a>, 2026.</p>
         <div class="citation">
           <div><span class="eyebrow">BibTeX</span><button id="copy" hidden>Copy BibTeX</button></div>
-          <pre><code>@book{hazan2022oco,
+          <pre><code>@misc{hazan2026oco,
+  author = {Hazan, Elad},
+  title = {Introduction to Online Convex Optimization},
+  year = {2026},
+  note = {Version 3.0},
+  url = {https://www.ehazan.com/oco/OCO-v3.0.pdf}
+}</code></pre>
+          <span class="sr" role="status" id="message"></span>
+        </div>
+        <details class="print-citation">
+          <summary>MIT Press, second edition (2022)</summary>
+          <div class="citation">
+            <div><span class="eyebrow">BibTeX</span><button hidden>Copy BibTeX</button></div>
+            <pre><code>@book{hazan2022oco,
   author    = {Hazan, Elad},
   title     = {Introduction to Online Convex Optimization},
   edition   = {2},
@@ -330,8 +375,9 @@
   year      = {2022},
   isbn      = {9780262046985}
 }</code></pre>
-          <span class="sr" role="status" id="message"></span>
-        </div>
+            <span class="sr" role="status"></span>
+          </div>
+        </details>
       </section>
     </div>
   </div>

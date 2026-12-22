@@ -140,22 +140,50 @@ details[open] summary strong { color: var(--green); font-weight: 600 }
 #empty { text-align: center; padding: 40px 5px }
 #empty p { margin: 12px auto; color: var(--muted) }
 
+/* From the textbook to Lean */
+#theorem, #cite, #install { scroll-margin-top: 28px }
+#theorem { margin: 32px 0 44px; padding-block: 28px 0; border-block: 1px solid #b2cac2 }
+#theorem > p { margin: 12px 0 23px; max-width: 54em; color: var(--muted) }
+#theorem .formula { white-space: nowrap; font-style: italic }
+.comparison { display: grid; grid-template-columns: .9fr 1.1fr; gap: 6%; margin-bottom: 26px }
+.comparison > div { min-width: 0 }
+.comparison p { color: var(--muted) }
+.comparison a { text-decoration: underline; text-decoration-color: #98b3ad }
+.comparison .eyebrow { font-size: 13px; letter-spacing: .055em; text-decoration: none }
+.comparison .eyebrow:hover { text-decoration: underline }
+.comparison .eyebrow code { text-transform: none; font-size: 14px; letter-spacing: 0; overflow-wrap: anywhere }
+.comparison .bound { display: flex; align-items: center; min-height: 74px; margin: 10px 0 13px;
+  padding: 12px 20px; background: #e5eee9; color: var(--ink); border-radius: 5px }
+.bound > span { font: 25px var(--display) }
+.bound code { font-size: clamp(14px, 1.26vw, 17px) }
+.bound .frac { font-size: .72em; display: inline-grid; text-align: center; vertical-align: middle; line-height: 1.1 }
+.frac span:first-child { border-bottom: 1px solid }
+.example-code summary { font-size: 15px; font-weight: 550; color: var(--green) }
+.example-code .copy-heading { margin-top: 8px }
+.example-code pre { margin: 0 0 25px }
+.copy-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  color: var(--muted); font-size: 14px; margin-bottom: 9px }
+.copy-heading button { font-weight: 600; min-height: 28px }
+.copy-heading button::before { content: ""; display: inline-block; border: 1px solid currentColor;
+  box-shadow: -3px 3px var(--paper), -4px 4px 0 -0.1px currentColor; width: 8px; height: 10px; margin: 0 7px 0 4px }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
 /* Shared results */
 .library { padding-block: clamp(52px, 5vw, 72px) 76px }
 .intro { font-size: 18px; max-width: 43em; color: var(--muted); margin: 18px 0 27px }
 table { width: 100%; border-collapse: collapse; text-align: left; border-bottom: 1px solid var(--line) }
 th, td { font-weight: 400; padding: 13px 16px 13px 0; border-top: 1px solid var(--line) }
-th:first-child { width: 41% }
-td:last-child, th:last-child { padding-right: 0; width: 31% }
+th:first-child { width: 34% }
+td:last-child, th:last-child { padding-right: 0; width: 29% }
 thead th { font-weight: 600; font-size: 13px; color: var(--muted); border-top-color: var(--green) }
 td a { text-decoration: underline; text-decoration-color: #98b3ad }
 td a:hover { text-decoration-color: currentColor }
-.library .related { display: inline-block; margin-left: .4em; font-size: .9em; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px }
+td.na { color: #718584 }
 .proof-notes { margin-top: 26px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 14px 8%; color: var(--muted) }
 .proof-notes a { text-decoration: underline; text-underline-offset: 3px }
-.code-block { margin-top: 42px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 8%; align-items: center }
+.code-block { margin-top: 42px; border-top: 1px solid var(--line); padding-top: 32px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 6%; align-items: start }
 .code-block p { margin: 13px 0; color: var(--muted) }
-pre { padding: clamp(16px, 3vw, 42px); font-size: clamp(14px, 1.32vw, 17px); background: #e5eee9; color: #163e38; border-radius: 5px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
+pre { padding: clamp(16px, 2vw, 27px); font-size: clamp(14px, 1.22vw, 16px); background: #e5eee9; color: #163e38; border-radius: 5px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
 pre b { color: #963c1a; font-weight: 500 }
 footer { background: var(--ink); color: white; padding-block: 69px }
 footer .wrap { display: flex; justify-content: space-between; gap: 6%; align-items: end }
@@ -214,9 +242,13 @@ footer a:hover { text-decoration-color: #fff }
   .chapter-links { padding-left: 0 }
   .library { padding-block: 46px 54px }
   .intro { font-size: 16px }
-  .proof-notes { grid-template-columns: 1fr }
+  .proof-notes, .comparison { grid-template-columns: minmax(0, 1fr); gap: 22px }
+  .comparison .bound { min-height: 65px; padding: 10px 14px }
+  .comparison .eyebrow code { font-size: 13px }
+  #theorem { margin-block: 22px 35px; padding-top: 22px }
+  .copy-heading { margin-top: 20px }
   .code-block { display: block; margin-top: 43px }
-  pre { margin-top: 20px }
+  .code-block pre { margin-top: 0 }
   table, thead, tbody { display: block }
   tr { display: grid; grid-template-columns: auto auto 1fr; column-gap: 14px; align-items: baseline; border-top: 1px solid var(--line); padding: 13px 0 }
   td, th, th:first-child, td:last-child, th:last-child { display: block; padding: 0; width: auto; border: 0 }
@@ -225,7 +257,9 @@ footer a:hover { text-decoration-color: #fff }
   td { font-size: 14px }
   td:nth-child(2)::before { content: "OCO "; font-size: 12px }
   td:nth-child(3)::before { content: "OptML "; font-size: 12px }
-  td:last-child { justify-self: end; font-size: 13px }
+  td:nth-child(4)::before { content: "Control "; font-size: 12px }
+  td.na { display: none }
+  td:last-child { grid-column: 1/-1; font-size: 14px; margin-top: 6px }
   footer { padding-block: 44px }
   footer .wrap { display: block }
   footer .ext { font-size: 15px; margin-right: 12px }
@@ -240,7 +274,7 @@ footer a:hover { text-decoration-color: #fff }
   .primary { padding-inline: 12px }
   .figmeta { flex-wrap: wrap }
   tr { column-gap: 9px }
-  td:last-child { font-size: 12px }
+  td { font-size: 13px }
   pre { font-size: 13px }
   footer .ext { font-size: 14px }
 }

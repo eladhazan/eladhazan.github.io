@@ -1,0 +1,30 @@
+/* Each book keeps its own sections alongside the same set of companions. */
+.book-nav, .book-nav nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px clamp(14px, 1.7vw, 24px);
+}
+.book-nav nav + nav {
+  padding-left: clamp(14px, 1.7vw, 24px);
+  border-left: 1px solid #c6d0cd;
+}
+.book-nav [aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+.book-nav nav a:last-child { color: inherit; }
+.book-nav nav + nav a:last-child { color: #006860; }
+@media (max-width: 1050px) {
+  .book-nav nav { font-size: 14px; }
+}
+@media (max-width: 940px) {
+  header .bar, header .mast { flex-wrap: wrap; gap: 12px; padding-block: 15px; }
+  .book-nav { width: 100%; justify-content: space-between; }
+  .book-nav nav + nav { padding-left: 0; border-left: none; }
+}
+@media (max-width: 790px) {
+  .book-nav nav { width: 100%; justify-content: space-between; column-gap: 5px; }
+  .book-nav nav + nav { border-top: 1px solid #10313e1a; padding-top: 9px; }
+}
+@media (max-width: 380px) {
+  .book-nav nav { font-size: 13px; }
+}
+@media print { .book-nav { display: none; } }

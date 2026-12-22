@@ -39,7 +39,6 @@ header, .hero, .paper { background: var(--paper); }
 .mast a, .byline a, .actions a, footer a, .links a { color: inherit; text-decoration: none; }
 .identity { font: bold 24px/1.1 var(--serif); letter-spacing: -.04em; }
 nav, .actions, .links, footer { column-gap: 29px; font-size: 15px; font-weight: 560; }
-nav .sibling { border-left: 1px solid #c6d0cd; padding-left: 26px; color: var(--green); }
 .mast a:hover, .byline a:hover, footer a:hover, .links a:hover, .actions .solutions-link:hover { color: var(--green); text-decoration: underline; }
 .hero { overflow: hidden; }
 .lead { display: grid; grid-template-columns: 58% 42%; align-items: center; padding-block: clamp(54px,5.15vw,85px) clamp(58px,5.75vw,96px); }
@@ -137,6 +136,9 @@ dt { font: 550 14px/1.85 var(--sans); color: var(--muted); }
 .notes, dd p { font-size: 15px; }
 .citation { margin-top: 21px; background: white; border: 1px solid var(--rule); border-radius: 5px; padding: 12px 20px 20px; }
 .citation>div { border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 13px; }
+.print-citation { margin-top: 22px; }
+.print-citation summary { grid-template-columns: 1fr 1rem; font: 600 15px/1.5 var(--sans); color: var(--green); letter-spacing: normal; }
+.print-citation .citation { margin: 0 0 16px; }
 pre { font: 13px/1.58 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 footer { padding-block: 25px; color: var(--green); }
 @media (max-width:1120px) {
@@ -150,8 +152,6 @@ footer { padding-block: 25px; color: var(--green); }
 }
 @media (max-width:960px) {
   .actions .solutions-link { margin-left: 0; width: 100%; padding-top: 4px; }
-  nav { gap: 19px; }
-  nav .sibling { padding-left: 19px; }
 }
 @media (max-width:860px) {
   .quote .wrap { display: block; padding-block: 30px; }
@@ -170,8 +170,6 @@ footer { padding-block: 25px; color: var(--green); }
 @media (max-width:720px) {
   .mast { min-height: 0; flex-wrap: wrap; padding: 15px 0; row-gap: 12px; }
   .identity { font-size: 21px; }
-  nav { font-size: 14px; gap: 14px; }
-  nav .sibling { padding-left: 14px; }
   .lead { display: block; padding-block: 42px 51px; }
   h1 { font-size: min(12.65vw,73px); margin-bottom: 18px; }
   .intro { width: 100%; max-width: 515px; margin-top: 16px; }
@@ -188,9 +186,6 @@ footer { padding-block: 25px; color: var(--green); }
   .paper h2 { margin-bottom: 20px; }
 }
 @media (max-width:610px) {
-  .mast { position: relative; }
-  nav { justify-content: space-between; width: 100%; column-gap: 6px; flex-wrap: wrap; }
-  nav .sibling { position: absolute; top: 19px; right: 0; border: 0; }
   .actions { gap: 11px; }
   .actions .primary, .actions .secondary { min-height: 46px; }
   .plates figcaption { margin-top: 15px; }
