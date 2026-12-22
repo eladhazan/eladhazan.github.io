@@ -24,6 +24,7 @@
       "url": "https://www.ehazan.com/optml/",
       "inLanguage": "en",
       "bookEdition": "1.0",
+      "sameAs": "https://arxiv.org/abs/1909.03550",
       "bookFormat": "https://schema.org/EBook",
       "isAccessibleForFree": true,
       "encoding": {
@@ -34,6 +35,9 @@
     }
   </script>
   <style>
+    .hero .arxiv {background:transparent;color:var(--teal);box-shadow:inset 0 0 0 1px currentColor}
+    .hero .arxiv:hover {background:var(--teal);color:white}
+    .hero .actions + .actions {margin-top:16px}
     #chapters .inner a {margin-right:1.5rem;padding-block:6px}
     #solutions {scroll-margin-top:24px}
     #solutions > div > p:first-child {margin-top:0}
@@ -72,6 +76,9 @@
 <p class="intro">These lecture notes develop the optimization methods used to train machine learning models, from stochastic gradient descent to adaptive regularization, variance reduction and second-order methods.</p>
 <div class="actions">
   <a href="/optml/OptML-v1.0.pdf" class="primary">Read Version 1.0</a>
+  <a href="https://arxiv.org/abs/1909.03550" class="primary arxiv" aria-label="Optimization for Machine Learning on arXiv">arXiv</a>
+</div>
+<div class="actions">
   <a href="/LeanRegret/#optml">Lean proofs · Version 1.0</a>
   <a href="https://youtu.be/f0qQsz4-o68">Recorded lecture</a>
 </div>
@@ -215,13 +222,15 @@
   <div class="actions"><a href="/optml/tutorials/">Both tutorials</a> <a id="tutorial-readings" href="/optml/tutorials/#tutorial-readings">Bibliography</a></div>
 </section>
 <section class="wrap block" id="cite"><div class="heading"><h2>Citation</h2><button hidden id="copy" aria-live="polite">Copy BibTeX</button></div>
-<p>The citation below refers to the <a href="https://arxiv.org/abs/1909.03550v1">original 2019 notes</a>. The <a href="/optml/OptML-v1.0.pdf">Version 1.0 PDF</a> includes revisions and links to Lean proofs.</p>
-<pre>@misc{hazan2019optimization,
+<p>Elad Hazan. <em>Lecture Notes: Optimization for Machine Learning</em>. <a href="https://arxiv.org/abs/1909.03550">arXiv:1909.03550</a>. First posted in 2019, revised in 2026.</p>
+<pre>@misc{hazan2026optimization,
   author = {Elad Hazan},
   title = {Lecture Notes: Optimization for Machine Learning},
-  year = {2019},
+  year = {2026},
   eprint = {1909.03550},
-  archivePrefix = {arXiv}
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/1909.03550}
 }</pre></section>
 </main>
 <footer class="wrap"><a href="/">Elad Hazan</a> <a href="/#books-and-surveys">Books and surveys</a> <a href="/teaching/">Teaching</a> <a href="#top">Back to top</a></footer>
