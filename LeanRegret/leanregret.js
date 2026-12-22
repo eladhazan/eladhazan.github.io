@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const byId = (id) => document.getElementById(id);
-  const source = "https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/";
+  const source = "https://github.com/eladhazan/LeanRegret/blob/" + document.body.dataset.revision + "/";
   const solutions = "https://www.ehazan.com/oco/solutions/";
 
   // The plot and the readout come from the same gradient-descent iterates.
@@ -52,7 +52,7 @@
   if (!data) return;
   const search = byId("search");
   const expand = byId("expand");
-  if (window.innerWidth >= 390) search.placeholder = "Search by topic, number or Lean name";
+  if (window.innerWidth >= 390 && (window.innerWidth <= 745 || window.innerWidth >= 1000)) search.placeholder = "Search by topic, number or Lean name";
   const normalize = (text) => text.toLowerCase().normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").replace(/[\s–—-]+/g, " ").trim();
   const node = (tag, text = "", className = "") => {
@@ -80,8 +80,9 @@
     const type = label.startsWith("Exercise ") ? "ex" :
       label.startsWith("Algorithm ") ? "a" :
       label.startsWith("Remark 3 after") ? "r" : "t";
-    const number = label.match(/\d+(?:\.(?:\d+|A))*/)[0];
-    entry.id = key + "-" + type + number;
+    const number = label.match(/(?:\d+|A(?=\.))(?:\.(?:\d+|A))*/)?.[0] || "";
+    // Some control results share a section number. Use the first declaration as the permalink.
+    entry.id = key + "-" + (key === "control" ? links[0][0] : type + number);
     const title = link(label, "#" + entry.id, "entry-title");
     title.title = "Permalink to " + label;
     entry.append(title, node("p", note));
@@ -111,16 +112,20 @@
   for (const [key, list] of Object.entries(data)) {
     const book = document.querySelector('[data-book="' + key + '"]');
     list.forEach(({title, items, guide}, i) => {
-      const n = i + 1, nn = String(n).padStart(2, "0");
+      const n = key === "control" && i === 15 ? "A" : i + 1;
+      const nn = typeof n === "number" ? String(n).padStart(2, "0") : n;
       const details = node("details");
       details.id = key + "-chapter-" + n;
       const summary = node("summary"), count = node("small");
       summary.append(node("b", nn), node("strong", title), count);
       const links = node("div", "", "chapter-links");
       const edition = editions[key];
-      links.append(link("Read chapter", edition.url + "#page=" + edition.pages[i], "ext"));
+      if (edition) links.append(link("Read chapter", edition.url + "#page=" + edition.pages[i], "ext"));
       links.append(link("Chapter link", "#" + details.id));
-      links.append(key === "oco"
+      if (key === "control") {
+        const notes = i < 5 ? "OnlineControlFoundations.md" : "OnlineControl.md";
+        links.append(link("Proofs and scope", source + "docs/" + notes, "ext"));
+      } else links.append(key === "oco"
         ? link("Chapter guide", source + "docs/LeanOCO/" + guide, "ext")
         : link("Reading the statements", source + "docs/LeanOptML/Book.md#reading-the-statements", "ext"));
       const entries = items.map(item => renderEntry(key, title, item));
@@ -165,9 +170,11 @@
     }
     document.querySelectorAll("[data-book]").forEach(book => { book.hidden = !books.has(book); });
     document.querySelector(".books").classList.toggle("single", books.size === 1);
-    const n = shown().length;
+    const visible = shown(), appendix = visible.some(ch => ch.n === "A");
+    const n = visible.length - Number(appendix);
     byId("matches").value = matches + (matches === 1 ? " entry" : " entries") +
-      (n ? " across " + n + (n === 1 ? " chapter" : " chapters") : "");
+      (n ? " across " + n + (n === 1 ? " chapter" : " chapters") : "") +
+      (appendix ? (n ? " and Appendix A" : " in Appendix A") : "");
     byId("empty").hidden = matches > 0;
     expand.hidden = matches === 0;
     updateExpand();

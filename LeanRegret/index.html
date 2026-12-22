@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f8f3">
   <title>LeanRegret · Optimization and online learning in Lean 4</title>
-  <meta name="description" content="Search Lean 4 proofs for Introduction to Online Convex Optimization and Optimization for Machine Learning. Browse all OCO and OptML exercise solutions.">
-  <link rel="stylesheet" href="leanregret.css?v=b8b054011f">
+  <meta name="description" content="Search Lean 4 proofs for Introduction to Online Convex Optimization, Optimization for Machine Learning and Introduction to Online Control. Browse all OCO and OptML exercise solutions.">
+  <link rel="stylesheet" href="leanregret.css?v=ba63b8e5b1">
   <style>
-    .book-head .ext::after {font-family:"Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
     .book-head .arxiv {padding:3px 10px;border:1px solid currentColor;border-radius:4px}
     .book-head .arxiv:hover {background:var(--green);border-color:var(--green);color:white;text-decoration:none}
   </style>
@@ -16,15 +15,15 @@
     #demo, .controls, .summary { display: none }
     .hero { display: block }
   </style></noscript>
-  <script defer src="proofs.js?v=9c97644822"></script>
-  <script defer src="leanregret.js?v=c48dbaef20"></script>
+  <script defer src="proofs.js?v=a92f27ac23"></script>
+  <script defer src="leanregret.js?v=bc8bfdfba8"></script>
 </head>
-<body id="top">
+<body id="top" data-revision="2ace72a7961316e9eecbe2d99ed59297f9598f16">
   <a class="skip" href="#proofs">Skip to the proof index</a>
   <header>
     <nav class="wrap" aria-label="Main">
       <a class="wordmark" href="#top">Lean<i>Regret</i></a>
-      <a class="version" href="https://github.com/eladhazan/LeanRegret/tree/af14359d87ad36057126c04cc75591bba935b433" aria-label="LeanRegret release v1.1.0">v1.1.0</a>
+      <a class="version" href="https://github.com/eladhazan/LeanRegret/tree/2ace72a7961316e9eecbe2d99ed59297f9598f16" aria-label="LeanRegret release v1.2.0">v1.2.0</a>
       <div class="navlinks">
         <a href="#proofs">Proof index</a>
         <a href="#library">Library</a>
@@ -38,7 +37,7 @@
       <div>
         <p class="byline"><a href="https://www.ehazan.com/">Elad Hazan</a> <span>·</span> Princeton University</p>
         <h1 id="intro">Optimization and<br>online learning<br><i>in Lean 4</i></h1>
-        <p class="lead">Explore machine-checked proofs across 25 chapters of two textbooks and the library they share.</p>
+        <p class="lead">Explore machine-checked proofs across 40 chapters of three textbooks and the library they share.</p>
         <div class="actions">
           <a class="primary" href="#proofs">Browse proofs <span aria-hidden="true">↓</span></a>
           <a class="under" href="#library">Use the library</a>
@@ -61,7 +60,7 @@
         </svg>
         <figcaption>
           <div class="figmeta">
-            <a href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/LeanOCO/Chapter02/Gradient.lean#L46" class="ext">Gradient descent</a>
+            <a href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/LeanOCO/Chapter02/Gradient.lean#L46" class="ext">Gradient descent</a>
             <span class="formula"><i>f</i> = (u² + 6v²) / 2 &nbsp;·&nbsp; η = 0.29</span>
           </div>
           <div class="timeline">
@@ -77,29 +76,30 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="index-title">Proof index</h2>
-          <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/docs/Verification.md">How verification works</a>
+          <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/docs/Verification.md">How verification works</a>
         </div>
         <p class="verification">
           <span>Lean 4.35.0</span>
           <span>No <code>sorry</code> dependencies</span>
           <span>Standard axioms only</span>
           <span>Kernel replay passed</span>
-          <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/docs/Verification.md#running-the-checks">Reproduce this build</a>
+          <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/docs/Verification.md#running-the-checks">Reproduce this build</a>
         </p>
         <div class="controls">
           <div class="search">
             <svg width="21" height="21" viewBox="0 0 22 22" aria-hidden="true"><circle cx="9" cy="9" r="6.6"/><path d="m14 14 6 6"/></svg>
-            <input id="search" type="search" autocomplete="off" spellcheck="false" aria-label="Search proofs by topic, number or Lean name" placeholder="Search topic, number or name">
+            <input id="search" type="search" autocomplete="off" spellcheck="false" aria-label="Search proofs by topic, number or Lean name" placeholder="Topic, number or name">
             <kbd aria-hidden="true">/</kbd>
           </div>
           <nav aria-label="Filter by textbook" id="filters">
-            <a href="#proofs" aria-current="true">Both books</a>
+            <a href="#proofs" aria-current="true">All books</a>
             <a href="#oco">OCO</a>
             <a href="#optml">OptML</a>
+            <a href="#control">Control</a>
           </nav>
         </div>
         <div class="summary">
-          <output id="matches" aria-live="polite">322 entries across 25 chapters</output>
+          <output id="matches" aria-live="polite">410 entries across 40 chapters and Appendix A</output>
           <button id="expand">Expand all</button>
         </div>
         <div class="books">
@@ -109,12 +109,12 @@
               <h3 id="oco-title">Introduction to Online Convex Optimization</h3>
               <a class="ext" href="https://www.ehazan.com/oco/">Book</a>
               <a class="ext" href="/oco/OCO-v3.0.pdf">PDF</a>
-              <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/docs/LeanOCO/Book.md">Proof index by chapter</a>
+              <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/docs/LeanOCO/Book.md">Proof index by chapter</a>
               <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/main/docs/LeanOCO/Corrections.md">Corrections</a>
               <p class="exercises">
                 <a href="#oco-exercises">All 79 exercises</a>
                 <a class="ext" href="https://www.ehazan.com/oco/solutions/OCO-Solutions.pdf">Solutions (PDF)</a>
-                <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/docs/OCOSolutions/README.md">Proofs and assumptions</a>
+                <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/docs/OCOSolutions/README.md">Proofs and assumptions</a>
               </p>
               <p>Lean verifies 74 mathematical results under the stated assumptions. For the five experiments, the PDF reports the numerical results and Lean checks the underlying mathematics.</p>
             </div>
@@ -128,13 +128,25 @@
               <a class="ext" href="/optml/OptML-v1.0.pdf">PDF</a>
               <a class="ext arxiv" href="https://arxiv.org/abs/1909.03550" aria-label="Optimization for Machine Learning on arXiv">arXiv</a>
               <a class="ext" href="/optml/#cite" aria-label="Cite Optimization for Machine Learning">Cite</a>
-              <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/docs/LeanOptML/Book.md">Proof index by chapter</a>
+              <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/docs/LeanOptML/Book.md">Proof index by chapter</a>
               <p class="exercises">
                 <a href="#optml-exercises">All 26 exercises and two in-text proofs</a>
                 <a class="ext" href="/optml/solutions/OptML-Solutions.pdf">Solutions (PDF)</a>
-                <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/docs/OptMLSolutions/README.md">Proofs and assumptions</a>
+                <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/docs/OptMLSolutions/README.md">Proofs and assumptions</a>
               </p>
               <p>For MovieLens, Lean verifies the mathematics of the updates. The PDF reports the experimental results.</p>
+            </div>
+            <div class="items"></div>
+          </section>
+          <section data-book="control" aria-labelledby="control-title">
+            <div class="book-head">
+              <p class="eyebrow">Control <span>·</span> Revised chapters</p>
+              <h3 id="control-title">Introduction to Online Control</h3>
+              <a class="ext" href="/control/">Book</a>
+              <a class="ext" href="https://arxiv.org/abs/2211.09619">arXiv</a>
+              <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/docs/OnlineControl.md">Proof index by chapter</a>
+              <p class="authors">Elad Hazan and Karan Singh</p>
+              <p>The proofs cover selected results and exercises in Chapters 1–15 and Appendix A of the revised manuscript. Numbering and assumptions may differ from the published editions.</p>
             </div>
             <div class="items"></div>
           </section>
@@ -151,26 +163,26 @@
     <section class="library wrap" id="library" aria-labelledby="shared-title">
       <div class="section-heading">
         <h2 id="shared-title">Shared library</h2>
-        <a href="https://github.com/eladhazan/LeanRegret/tree/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/LeanOptimization" class="ext">All modules</a>
+        <a href="https://github.com/eladhazan/LeanRegret/tree/2ace72a7961316e9eecbe2d99ed59297f9598f16/LeanOptimization" class="ext">All modules</a>
       </div>
-      <p class="intro">Each row pairs results from the two books with the Lean proof they share.</p>
+      <p class="intro">Each row pairs results from OCO and OptML with the Lean proof they share.</p>
       <table>
         <thead><tr><th scope="col">Method</th><th scope="col">OCO</th><th scope="col">OptML</th><th scope="col">Shared proof</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Projected gradient descent</th><td><a href="#oco-t3.1">3.1</a></td><td><a href="#optml-t4.2">4.2</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/LeanOptimization/FirstOrder/Convex.lean#L83"><code>convex_regret</code></a></td></tr>
-          <tr><th scope="row">Strongly convex losses</th><td><a href="#oco-t3.3">3.3</a></td><td><a href="#optml-t4.4">4.4</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/LeanOptimization/FirstOrder/Strong.lean#L55"><code>strong_observed</code></a></td></tr>
-          <tr><th scope="row">Mirror descent</th><td><a href="#oco-t5.6">5.6</a></td><td><a href="#optml-t5.7">5.7</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/LeanOptimization/Regularization/Mirror.lean#L116"><code>regret_reverse</code></a></td></tr>
-          <tr><th scope="row">Full-matrix AdaGrad</th><td><a href="#oco-t5.12">5.12</a></td><td><a href="#optml-t6.3">6.3</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/LeanOptimization/Adaptive/Metric.lean#L138"><code>regret_le_drift</code></a></td></tr>
-          <tr><th scope="row">Frank–Wolfe</th><td><a href="#oco-t7.1">7.1</a></td><td><a href="#optml-t9.1">9.1</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/LeanOptimization/FrankWolfe/ConditionalGradient.lean#L163"><code>rate_on</code></a></td></tr>
-          <tr><th scope="row">Optimal trace budget</th><td><a href="#oco-ex5.11">Ex. 5.11</a></td><td><a href="#optml-ex6.2">Ex. 6.2</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/LeanOptimization/Adaptive/Benchmark.lean#L75"><code>trace_budget</code></a></td></tr>
-          <tr><th scope="row">Nuclear norm</th><td><a href="#oco-ex7.2">Ex. 7.2</a></td><td><a href="#optml-ex9.2">Ex. 9.2</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/LeanOptimization/Matrix/NuclearTrace.lean#L64"><code>nuclear_trace</code></a></td></tr>
+          <tr><th scope="row">Projected gradient descent</th><td><a href="#oco-t3.1">3.1</a></td><td><a href="#optml-t4.2">4.2</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/LeanOptimization/FirstOrder/Convex.lean#L83"><code>convex_regret</code></a></td></tr>
+          <tr><th scope="row">Strongly convex losses</th><td><a href="#oco-t3.3">3.3</a></td><td><a href="#optml-t4.4">4.4</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/LeanOptimization/FirstOrder/Strong.lean#L55"><code>strong_observed</code></a></td></tr>
+          <tr><th scope="row">Mirror descent</th><td><a href="#oco-t5.6">5.6</a></td><td><a href="#optml-t5.7">5.7</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/LeanOptimization/Regularization/Mirror.lean#L116"><code>regret_reverse</code></a></td></tr>
+          <tr><th scope="row">Full-matrix AdaGrad</th><td><a href="#oco-t5.12">5.12</a></td><td><a href="#optml-t6.3">6.3</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/LeanOptimization/Adaptive/Metric.lean#L138"><code>regret_le_drift</code></a></td></tr>
+          <tr><th scope="row">Frank–Wolfe</th><td><a href="#oco-t7.1">7.1</a></td><td><a href="#optml-t9.1">9.1</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/LeanOptimization/FrankWolfe/ConditionalGradient.lean#L163"><code>rate_on</code></a></td></tr>
+          <tr><th scope="row">Optimal trace budget</th><td><a href="#oco-ex5.11">Ex. 5.11</a></td><td><a href="#optml-ex6.2">Ex. 6.2</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/LeanOptimization/Adaptive/Benchmark.lean#L75"><code>trace_budget</code></a></td></tr>
+          <tr><th scope="row">Nuclear norm</th><td><a href="#oco-ex7.2">Ex. 7.2</a></td><td><a href="#optml-ex9.2">Ex. 9.2</a></td><td><a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/LeanOptimization/Matrix/NuclearTrace.lean#L64"><code>nuclear_trace</code></a></td></tr>
         </tbody>
       </table>
       <div class="code-block">
         <div>
           <h3>Use a result in Lean</h3>
-          <p>This index and the OCO solutions PDF link to the proofs at commit <a href="https://github.com/eladhazan/LeanRegret/tree/ba1459f1ee41aca2188e018dbcaabd44580dbfe3"><code>ba1459f</code></a>. To load both books and both exercise collections, import <code>LeanRegret.All</code>.</p>
-          <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/ba1459f1ee41aca2188e018dbcaabd44580dbfe3/README.md#use-leanregret">Installation and build</a>
+          <p>This index follows <a href="https://github.com/eladhazan/LeanRegret/tree/2ace72a7961316e9eecbe2d99ed59297f9598f16">LeanRegret v1.2.0</a>. Import <code>LeanRegret.All</code> to load all three books and both exercise collections. The PDFs link to the proof snapshots used for their editions.</p>
+          <a class="ext" href="https://github.com/eladhazan/LeanRegret/blob/2ace72a7961316e9eecbe2d99ed59297f9598f16/README.md#use-leanregret">Installation and build</a>
         </div>
         <pre><code><b>import</b> LeanRegret
 <b>open</b> LeanOptimization
@@ -192,7 +204,7 @@
       <div class="credits">
         <p><a href="https://www.ehazan.com/">Elad Hazan</a> · Princeton University</p>
         <p>Built with Lean 4 and Mathlib. The Frank–Wolfe proofs build on <a href="https://github.com/ZIB-IOL/lemmata">Lemmata</a>.</p>
-        <p>Elad Hazan’s Lean code, including both textbook formalizations, is licensed under <a href="https://github.com/eladhazan/LeanRegret/blob/main/LICENSE">Apache 2.0</a>. The books and third-party materials have separate terms.</p>
+        <p>Elad Hazan’s Lean code, including all three textbook formalizations, is licensed under <a href="https://github.com/eladhazan/LeanRegret/blob/main/LICENSE">Apache 2.0</a>. The books and third-party materials have separate terms.</p>
         <p><a href="https://github.com/eladhazan/LeanRegret/blob/main/NOTICE.md">Source credits and license scope</a></p>
       </div>
     </div>

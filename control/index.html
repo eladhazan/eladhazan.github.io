@@ -27,7 +27,7 @@
 <h1><em>Introduction to</em> Online Control</h1>
 <p class="by"><a href="/">Elad Hazan</a> <span>and</span> <a href="https://i-am-karan-singh.github.io/">Karan Singh</a></p>
 <p class="intro">How can a controller learn when both the costs and the disturbances can change adversarially? This book develops online nonstochastic control through the lens of regret minimization.</p>
-<div class="actions"><a href="https://arxiv.org/pdf/2211.09619" class="primary">Read for free</a> <a href="https://doi.org/10.1017/9781009499705">Cambridge edition</a> <a href="https://arxiv.org/abs/2211.09619">arXiv</a></div>
+<div class="actions"><a href="https://arxiv.org/pdf/2211.09619" class="primary">Read for free</a> <a href="https://doi.org/10.1017/9781009499705">Cambridge edition</a> <a href="https://arxiv.org/abs/2211.09619">arXiv</a> <a href="/LeanRegret/#control">Lean proofs</a></div>
 </div>
 <figure class="plot" data-demo="control">
 <p class="kicker">Feedback in a linear system</p><div class="legend"><span>With feedback</span><span>Free response</span></div>
@@ -38,27 +38,28 @@
 </figure>
 </div></section>
 <section class="block wrap" id="chapters">
-<div class="heading"><h2>Inside the book</h2><button hidden aria-controls="chapters">Expand all</button></div><p>Chapter links open the expanded April 2026 edition on arXiv. It adds chapters on Luenberger observers and nonlinear dynamics, as well as an appendix on online least squares. Chapters 14 and 15 correspond to Chapters 12 and 13 in the Cambridge edition.</p><div class="split">
+<div class="heading"><h2>Inside the book</h2><button hidden aria-controls="chapters">Expand all</button></div><p>Chapter links open the expanded April 2026 edition on arXiv. It adds chapters on Luenberger observers and nonlinear dynamics, as well as an appendix on online least squares. Chapters 14 and 15 correspond to Chapters 12 and 13 in the Cambridge edition.</p>
+<p><a href="/LeanRegret/#control">LeanRegret</a> verifies selected results and exercises from the revised manuscript. Numbering and assumptions may differ from the arXiv edition.</p><div class="split">
 <div><p class="kicker">Part I</p><h3>Background in control and reinforcement learning</h3></div>
 <div><details>
 <summary><span class="num">01</span>Introduction</summary>
-<div class="inner"><p>What is This Book About? · The Origins of Control · Formalization and Examples of a Control Problem · Simple Control Algorithms · Classical Theory: Optimal and Robust Control · The Need for a New Theory</p><a href="https://arxiv.org/pdf/2211.09619v8#page=21">Open PDF at page 3</a></div>
+<div class="inner"><p>What is This Book About? · The Origins of Control · Formalization and Examples of a Control Problem · Simple Control Algorithms · Classical Theory: Optimal and Robust Control · The Need for a New Theory</p><a href="https://arxiv.org/pdf/2211.09619v8#page=21">Open PDF at page 3</a> · <a href="/LeanRegret/#control-chapter-1">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">02</span>Dynamical Systems</summary>
-<div class="inner"><p>Examples of Dynamical Systems · Solution Concepts for Dynamical Systems · Complexity of Dynamical Systems and Hardness of Stabilizability</p><a href="https://arxiv.org/pdf/2211.09619v8#page=33">Open PDF at page 15</a></div>
+<div class="inner"><p>Examples of Dynamical Systems · Solution Concepts for Dynamical Systems · Complexity of Dynamical Systems and Hardness of Stabilizability</p><a href="https://arxiv.org/pdf/2211.09619v8#page=33">Open PDF at page 15</a> · <a href="/LeanRegret/#control-chapter-2">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">03</span>Markov Decision Processes</summary>
-<div class="inner"><p>Reinforcement Learning · Markov Decision Processes · The Bellman Equation · The Value Iteration Algorithm</p><a href="https://arxiv.org/pdf/2211.09619v8#page=47">Open PDF at page 29</a></div>
+<div class="inner"><p>Reinforcement Learning · Markov Decision Processes · The Bellman Equation · The Value Iteration Algorithm</p><a href="https://arxiv.org/pdf/2211.09619v8#page=47">Open PDF at page 29</a> · <a href="/LeanRegret/#control-chapter-3">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">04</span>Linear Dynamical Systems</summary>
-<div class="inner"><p>Approximating General Dynamics via LTV Systems · Stabilizability of Linear Systems · Controllability of Linear Dynamical Systems · Quantitative Definitions</p><a href="https://arxiv.org/pdf/2211.09619v8#page=65">Open PDF at page 47</a></div>
+<div class="inner"><p>Approximating General Dynamics via LTV Systems · Stabilizability of Linear Systems · Controllability of Linear Dynamical Systems · Quantitative Definitions</p><a href="https://arxiv.org/pdf/2211.09619v8#page=65">Open PDF at page 47</a> · <a href="/LeanRegret/#control-chapter-4">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">05</span>Optimal Control of Linear Dynamical Systems</summary>
-<div class="inner"><p>The Linear Quadratic Regulator · Optimal Solution of the LQR · Infinite Horizon LQR · Robust Control</p><a href="https://arxiv.org/pdf/2211.09619v8#page=75">Open PDF at page 57</a></div>
+<div class="inner"><p>The Linear Quadratic Regulator · Optimal Solution of the LQR · Infinite Horizon LQR · Robust Control</p><a href="https://arxiv.org/pdf/2211.09619v8#page=75">Open PDF at page 57</a> · <a href="/LeanRegret/#control-chapter-5">Lean proofs</a></div>
 </details>
 </div>
 </div>
@@ -66,15 +67,15 @@
 <div><p class="kicker">Part II</p><h3>Basics of online control</h3></div>
 <div><details>
 <summary><span class="num">06</span>Regret in Control</summary>
-<div class="inner"><p>Online Convex Optimization · Regret for Control · Expressivity of Control Policy Classes</p><a href="https://arxiv.org/pdf/2211.09619v8#page=87">Open PDF at page 69</a></div>
+<div class="inner"><p>Online Convex Optimization · Regret for Control · Expressivity of Control Policy Classes</p><a href="https://arxiv.org/pdf/2211.09619v8#page=87">Open PDF at page 69</a> · <a href="/LeanRegret/#control-chapter-6">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">07</span>Online Nonstochastic Control</summary>
-<div class="inner"><p>From Optimal and Robust to Online Control · The Online Nonstochastic Control Problem · The Gradient Perturbation Controller</p><a href="https://arxiv.org/pdf/2211.09619v8#page=101">Open PDF at page 83</a></div>
+<div class="inner"><p>From Optimal and Robust to Online Control · The Online Nonstochastic Control Problem · The Gradient Perturbation Controller</p><a href="https://arxiv.org/pdf/2211.09619v8#page=101">Open PDF at page 83</a> · <a href="/LeanRegret/#control-chapter-7">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">08</span>Online Nonstochastic System Identification</summary>
-<div class="inner"><p>The Role of System Identification in Online Control · A Nonstochastic Approach to System Identification · Nonstochastic System Identification · From Indentification to Nonstochastic Control</p><a href="https://arxiv.org/pdf/2211.09619v8#page=113">Open PDF at page 95</a></div>
+<div class="inner"><p>The Role of System Identification in Online Control · A Nonstochastic Approach to System Identification · Nonstochastic System Identification · From Indentification to Nonstochastic Control</p><a href="https://arxiv.org/pdf/2211.09619v8#page=113">Open PDF at page 95</a> · <a href="/LeanRegret/#control-chapter-8">Lean proofs</a></div>
 </details>
 </div>
 </div>
@@ -82,23 +83,23 @@
 <div><p class="kicker">Part III</p><h3>Learning and filtering</h3></div>
 <div><details>
 <summary><span class="num">09</span>Learning in Unknown Linear Dynamical Systems</summary>
-<div class="inner"><p>Learning in Dynamical Systems · Online Learning of Dynamical Systems · Classes of Prediction Rules · Convex Relaxations of Linear Dynamical Predictors · Efficient Learning of Linear Predictors</p><a href="https://arxiv.org/pdf/2211.09619v8#page=125">Open PDF at page 107</a></div>
+<div class="inner"><p>Learning in Dynamical Systems · Online Learning of Dynamical Systems · Classes of Prediction Rules · Convex Relaxations of Linear Dynamical Predictors · Efficient Learning of Linear Predictors</p><a href="https://arxiv.org/pdf/2211.09619v8#page=125">Open PDF at page 107</a> · <a href="/LeanRegret/#control-chapter-9">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">10</span>Kalman Filtering</summary>
-<div class="inner"><p>Observable Systems · The Kalman Filter · Bayes-Optimality under Gaussian Noise</p><a href="https://arxiv.org/pdf/2211.09619v8#page=139">Open PDF at page 121</a></div>
+<div class="inner"><p>Observable Systems · The Kalman Filter · Bayes-Optimality under Gaussian Noise</p><a href="https://arxiv.org/pdf/2211.09619v8#page=139">Open PDF at page 121</a> · <a href="/LeanRegret/#control-chapter-10">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">11</span>Spectral Filtering</summary>
-<div class="inner"><p>Spectral filtering in One Dimension · Spectral Predictors · Online Spectral Filtering</p><a href="https://arxiv.org/pdf/2211.09619v8#page=151">Open PDF at page 133</a></div>
+<div class="inner"><p>Spectral filtering in One Dimension · Spectral Predictors · Online Spectral Filtering</p><a href="https://arxiv.org/pdf/2211.09619v8#page=151">Open PDF at page 133</a> · <a href="/LeanRegret/#control-chapter-11">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">12</span>Luenberger Observers</summary>
-<div class="inner"><p>Lower Bounds for Learning Asymmetric LDS · Pole Placement · The Luenberger Observer · Reduction to Stable Learning</p><a href="https://arxiv.org/pdf/2211.09619v8#page=165">Open PDF at page 147</a></div>
+<div class="inner"><p>Lower Bounds for Learning Asymmetric LDS · Pole Placement · The Luenberger Observer · Reduction to Stable Learning</p><a href="https://arxiv.org/pdf/2211.09619v8#page=165">Open PDF at page 147</a> · <a href="/LeanRegret/#control-chapter-12">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">13</span>Learning in Nonlinear Dynamical Systems</summary>
-<div class="inner"><p>Global Linear Approximation via Discretization · The Koopman Operator · Improper Learning of Nonlinear Dynamics</p><a href="https://arxiv.org/pdf/2211.09619v8#page=179">Open PDF at page 161</a></div>
+<div class="inner"><p>Global Linear Approximation via Discretization · The Koopman Operator · Improper Learning of Nonlinear Dynamics</p><a href="https://arxiv.org/pdf/2211.09619v8#page=179">Open PDF at page 161</a> · <a href="/LeanRegret/#control-chapter-13">Lean proofs</a></div>
 </details>
 </div>
 </div>
@@ -106,11 +107,11 @@
 <div><p class="kicker">Part IV</p><h3>Online control with partial observation</h3></div>
 <div><details>
 <summary><span class="num">14</span>Policy Classes for Partially Observed Systems</summary>
-<div class="inner"><p>Linear Observation Action Controllers · Linear Dynamic Controllers · Disturbance Response Controllers</p><a href="https://arxiv.org/pdf/2211.09619v8#page=195">Open PDF at page 177</a></div>
+<div class="inner"><p>Linear Observation Action Controllers · Linear Dynamic Controllers · Disturbance Response Controllers</p><a href="https://arxiv.org/pdf/2211.09619v8#page=195">Open PDF at page 177</a> · <a href="/LeanRegret/#control-chapter-14">Lean proofs</a></div>
 </details>
 <details>
 <summary><span class="num">15</span>Online Nonstochastic Control with Partial Observation</summary>
-<div class="inner"><p>The Gradient Response Controller · Extension to Time Varying Systems</p><a href="https://arxiv.org/pdf/2211.09619v8#page=207">Open PDF at page 189</a></div>
+<div class="inner"><p>The Gradient Response Controller · Extension to Time Varying Systems</p><a href="https://arxiv.org/pdf/2211.09619v8#page=207">Open PDF at page 189</a> · <a href="/LeanRegret/#control-chapter-15">Lean proofs</a></div>
 </details>
 </div>
 </div>
@@ -118,7 +119,7 @@
 <div><p class="kicker">Appendix</p><h3>Online learning</h3></div>
 <div><details>
 <summary><span class="num">A</span>Second Order Online Learning with the Square Loss</summary>
-<div class="inner"><p>Setting · Algorithm: ONS for Square Loss · Regret Bound · The VAW Algorithm for Online Least Squares</p><a href="https://arxiv.org/pdf/2211.09619v8#page=217">Open PDF at page 199</a></div>
+<div class="inner"><p>Setting · Algorithm: ONS for Square Loss · Regret Bound · The VAW Algorithm for Online Least Squares</p><a href="https://arxiv.org/pdf/2211.09619v8#page=217">Open PDF at page 199</a> · <a href="/LeanRegret/#control-chapter-A">Lean proofs</a></div>
 </details>
 </div>
 </div>

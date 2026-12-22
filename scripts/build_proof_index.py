@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build the browser index from the book indexes in a LeanRegret checkout."""
 import argparse
+import hashlib
+import subprocess
 from pathlib import Path
 import json
 import re
@@ -96,7 +98,7 @@ ALGORITHMS = [
     (10, "Robust Newton’s method"), (10, "Preconditioned gradient descent"),
 ]
 
-LINK = re.compile(r'\[([^\]]+)\]\(\.\./\.\./([\w/.]+\.lean#L[0-9]+)\)')
+LINK = re.compile(r'\[([^\]]+)\]\(\.\./(?:\.\./)?([\w/.]+\.lean#L[0-9]+)\)')
 
 
 def proofs(line, root):
@@ -129,6 +131,54 @@ def rows(root, name):
             num, links, note = [s.strip() for s in line.strip("|").split("|")]
             # Some OCO rows also link to other proofs in the description.
             yield num, proofs(links + " " + note, root), LINK.sub(r'\1', note)
+
+
+CONTROL = [
+    "Introduction",
+    "Dynamical systems",
+    "Markov decision processes",
+    "Linear dynamical systems",
+    "Optimal control of linear dynamical systems",
+    "Regret in control",
+    "Online nonstochastic control",
+    "Online nonstochastic system identification",
+    "Learning in unknown linear dynamical systems",
+    "Kalman filtering",
+    "Spectral filtering",
+    "Luenberger observers",
+    "Learning in nonlinear dynamical systems",
+    "Policy classes for partially observed systems",
+    "Online nonstochastic control with partial observation",
+    "Second-order online learning with square loss",
+]
+
+
+def control_catalog(root):
+    # Chapters 1–5 have a separate index, with an additional page column.
+    chapters = [{"title": title, "items": []} for title in CONTROL]
+    anchors = set()
+    for filename in ("OnlineControlFoundations.md", "OnlineControl.md"):
+        path = root / "docs" / filename
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("|") or ".lean#L" not in line:
+                continue
+            label, note, links = [s.strip() for s in line.strip("|").split("|")][-3:]
+            label = label.replace("Ex. ", "Exercise ")
+            note = note.replace(r"$\pi P=\pi$", "πP = π")
+            if label == "Grid example":
+                chapter = 13
+            elif label.startswith("A."):
+                chapter = len(chapters)
+            else:
+                chapter = int(re.search(r"\d+", label)[0])
+            refs = proofs(links, root)
+            if refs[0][0] in anchors:
+                raise ValueError(f"Duplicate Control permalink for {label}")
+            anchors.add(refs[0][0])
+            chapters[chapter-1]["items"].append([label, note, refs])
+    if any(not ch["items"] for ch in chapters) or len(anchors) != 88:
+        raise ValueError("Review changed Control coverage or chapter boundaries")
+    return chapters
 
 
 def catalog(root):
@@ -217,24 +267,66 @@ def catalog(root):
         oco[chapter - 1]["items"].append([f"Exercise {number}", title, proofs(notes, root), guide])
     if len(seen) != 79 or experiments != {"3.4", "4.4", "7.5", "10.8", "11.2"}:
         raise ValueError("Review changed OCO exercise coverage")
-    return {"oco": oco, "optml": ml}
+    return {"oco": oco, "optml": ml, "control": control_catalog(root)}
+
+
+def release_pages(root, index, revision, js, data):
+    """Pin the live index, book-page pointers and static Lean anchors together."""
+    if revision == "HEAD":
+        revision = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    if not re.fullmatch("[a-f0-9]{40}", revision):
+        raise ValueError("Use the full release commit SHA")
+    version = re.search(r'^version = "([0-9.]+)"', (root / "lakefile.toml").read_text(), re.M)[1]
+
+    def anchor(match):
+        path, label = match.groups()
+        name = "gradientDescent_bound" if label == "Gradient descent" else label
+        declaration = re.compile(r"\b(?:theorem|lemma|def|alias) (?:\w+\.)*" + re.escape(name) + r"\b")
+        lines = (root / path).read_text(encoding="utf-8").splitlines()
+        hits = [i for i, line in enumerate(lines, 1) if declaration.search(line)]
+        if len(hits) != 1:
+            raise ValueError(f"Check {name} in {path}")
+        return re.sub(r"#L\d+", f"#L{hits[0]}", match[0])
+
+    assets = {p.name: p.read_bytes() for p in (index / "leanregret.css", index / "leanregret.js")}
+    assets["proofs.js"] = js.encode()
+    for path in (index / "index.html", index.parent / "oco/index.html", index.parent / "optml/index.html"):
+        html = path.read_text(encoding="utf-8")
+        html = re.sub(r"(?<=LeanRegret/blob/)[a-f0-9]{40}|(?<=LeanRegret/tree/)[a-f0-9]{40}", revision, html)
+        if path.parent == index:
+            html = re.sub(r'data-revision="[a-f0-9]{40}"', f'data-revision="{revision}"', html)
+            html = re.sub(r'v\d+\.\d+\.\d+', "v" + version, html)
+            html = re.sub(r'/blob/[a-f0-9]{40}/([\w/]+\.lean)#L\d+"[^>]*>(?:<code>)?([\w ]+)', anchor, html)
+            for filename, content in assets.items():
+                digest = hashlib.sha256(content).hexdigest()[:10]
+                html = re.sub(re.escape(filename) + r"\?v=[a-f0-9]+", f"{filename}?v={digest}", html)
+            count = sum(len(ch["items"]) for book in data.values() for ch in book)
+            html = re.sub(r'(?<=aria-live="polite">)\d+ entries', f"{count} entries", html)
+        yield path, html
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--output", type=Path, help="defaults to docs/proofs.js")
+    parser.add_argument("--root", type=Path, required=True, help="LeanRegret source checkout")
+    parser.add_argument("--output", type=Path, help="defaults to LeanRegret/proofs.js in the website checkout")
     parser.add_argument("--check", action="store_true", help="fail if the site data is stale")
+    parser.add_argument("--revision", nargs="?", const="HEAD",
+                        help="refresh site pins and anchors from the source checkout at HEAD or a supplied commit SHA")
     args = parser.parse_args()
     data = catalog(args.root.resolve())
     text = "// Generated by scripts/build_proof_index.py\nwindow.LEANREGRET_BOOKS = "
     text += json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    dest = args.output or args.root / "docs" / "proofs.js"
-    if args.check:
-        if dest.read_text(encoding="utf-8") != text:
-            raise SystemExit(f"Run scripts/build_proof_index.py to refresh {dest}")
-    else:
-        dest.write_text(text, encoding="utf-8")
+    dest = args.output or Path(__file__).resolve().parents[1] / "LeanRegret" / "proofs.js"
+    files = [(dest, text)]
+    if args.revision:
+        files.extend(release_pages(args.root.resolve(), dest.parent, args.revision, text, data))
+    for path, content in files:
+        if args.check:
+            if path.read_text(encoding="utf-8") != content:
+                raise SystemExit(f"Run scripts/build_proof_index.py to refresh {path}")
+        else:
+            path.write_text(content, encoding="utf-8")
     for key, chapters in data.items():
         items = [it for ch in chapters for it in ch["items"]]
         print(key, len(chapters), "chapters,", len(items), "entries,",
