@@ -162,6 +162,7 @@ def control_catalog(root):
     # Chapters 1–5 have a separate index, with an additional page column.
     chapters = [{"title": title, "items": []} for title in CONTROL]
     anchors = set()
+    exercises = {}
     for filename in ("OnlineControlFoundations.md", "OnlineControl.md"):
         path = root / "docs" / filename
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -180,9 +181,39 @@ def control_catalog(root):
             if refs[0][0] in anchors:
                 raise ValueError(f"Duplicate Control permalink for {label}")
             anchors.add(refs[0][0])
-            chapters[chapter-1]["items"].append([label, note, refs])
+            if label.startswith("Exercise "):
+                exercises[label] = refs
+            else:
+                # Joint theorem/exercise notes stay with their theorem.
+                chapters[chapter-1]["items"].append([label.split(" and Exercise ")[0], note, refs])
     if any(not ch["items"] for ch in chapters) or len(anchors) != 88:
         raise ValueError("Review changed Control coverage or chapter boundaries")
+
+    # The complete guide supersedes the exercise selections above. Keep the old
+    # permalinks and any useful proofs that appear only in the selections.
+    guide = (root / "docs" / "ControlSolutions.md").read_text(encoding="utf-8")
+    seen = set()
+    for section in re.split(r'(?m)^<a name="ex-', guide)[1:]:
+        heading = re.match(r'(\d+\.\d+)"></a>\s+### \1 · ([^\n]+)', section)
+        page = re.search(r'\[Written solution\]\(https://www\.ehazan\.com/control/solutions/Control-Solutions\.pdf#page=([1-9]\d*)\)', section)
+        if not heading or not page:
+            raise ValueError(f"Check Control solution {section[:30]}")
+        number, title = heading.groups()
+        chapter = int(number.split(".")[0])
+        label = f"Exercise {number}"
+        if label in seen or not 2 <= chapter <= 15:
+            raise ValueError(label)
+        seen.add(label)
+        refs = proofs(section, root)
+        meta = {"page": int(page[1])}
+        if label in exercises:
+            previous = exercises[label]
+            meta["alias"] = previous[0][0]
+            urls = {url for _, url in refs}
+            refs.extend(pair for pair in previous if pair[1] not in urls)
+        chapters[chapter-1]["items"].append([label, title, refs, meta])
+    if len(seen) != 67 or not exercises.keys() <= seen:
+        raise ValueError("Review changed Control exercise coverage")
     return chapters
 
 
@@ -275,7 +306,7 @@ def catalog(root):
     return {"oco": oco, "optml": ml, "control": control_catalog(root)}
 
 
-def release_pages(root, index, revision, js, data):
+def release_pages(root, index, revision, js, data, index_only=False):
     """Pin the live index, book-page pointers and static Lean anchors together."""
     if revision == "HEAD":
         revision = subprocess.check_output(
@@ -296,7 +327,10 @@ def release_pages(root, index, revision, js, data):
 
     assets = {p.name: p.read_bytes() for p in (index / "leanregret.css", index / "leanregret.js")}
     assets["proofs.js"] = js.encode()
-    for path in (index / "index.html", index.parent / "oco/index.html", index.parent / "optml/index.html"):
+    pages = [index / "index.html"]
+    if not index_only:
+        pages.extend([index.parent / "oco/index.html", index.parent / "optml/index.html"])
+    for path in pages:
         html = path.read_text(encoding="utf-8")
         html = re.sub(r"(?<=LeanRegret/blob/)[a-f0-9]{40}|(?<=LeanRegret/tree/)[a-f0-9]{40}", revision, html)
         if path.parent == index:
@@ -307,7 +341,7 @@ def release_pages(root, index, revision, js, data):
             html, count = re.subn(r'<a class="version"[^>]*>[^<]+</a>', badge, html)
             if count != 1:
                 raise ValueError("Expected one LeanRegret release badge")
-            html = re.sub(r'(?<=LeanRegret v)\d+\.\d+\.\d+(?=</a>)', version, html)
+            html = re.sub(r'(?<=revision )[a-f0-9]{7}(?=</a>)', revision[:7], html)
             html = re.sub(r'/blob/[a-f0-9]{40}/([\w/]+\.lean)#L\d+"[^>]*>(?:<code>)?([\w ]+)', anchor, html)
             for file, module in re.findall(r'/blob/[a-f0-9]{40}/(\w+)\.lean"><code>import (\w+)</code>', html):
                 if file != module or not (root / f"{file}.lean").is_file():
@@ -328,6 +362,7 @@ def main():
     parser.add_argument("--root", type=Path, required=True, help="LeanRegret source checkout")
     parser.add_argument("--output", type=Path, help="defaults to LeanRegret/proofs.js in the website checkout")
     parser.add_argument("--check", action="store_true", help="fail if the site data is stale")
+    parser.add_argument("--index-only", action="store_true", help="leave the book pages at their own revisions")
     parser.add_argument("--revision", nargs="?", const="HEAD",
                         help="refresh site pins and anchors from the source checkout at HEAD or a supplied commit SHA")
     args = parser.parse_args()
@@ -337,7 +372,7 @@ def main():
     dest = args.output or Path(__file__).resolve().parents[1] / "LeanRegret" / "proofs.js"
     files = [(dest, text)]
     if args.revision:
-        files.extend(release_pages(args.root.resolve(), dest.parent, args.revision, text, data))
+        files.extend(release_pages(args.root.resolve(), dest.parent, args.revision, text, data, args.index_only))
     for path, content in files:
         if args.check:
             if path.read_text(encoding="utf-8") != content:

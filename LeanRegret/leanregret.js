@@ -2,7 +2,11 @@
   "use strict";
   const byId = (id) => document.getElementById(id);
   const source = "https://github.com/eladhazan/LeanRegret/blob/" + document.body.dataset.revision + "/";
-  const solutions = "https://www.ehazan.com/oco/solutions/";
+  const solutions = {
+    oco: "/oco/solutions/OCO-Solutions.pdf",
+    optml: "/optml/solutions/OptML-Solutions.pdf",
+    control: "/control/solutions/Control-Solutions.pdf"
+  };
 
   // The plot and the readout come from the same gradient-descent iterates.
   function svg(parent, tag, attributes, text = "") {
@@ -69,6 +73,7 @@
 
   // Reuse the cross-book mapping in the table for related results and searches.
   const shared = new Map();
+  const controlDeclarations = new Map();
   document.querySelectorAll(".library tbody tr").forEach(row => {
     const proof = row.querySelector("td:last-child a");
     for (const book of row.querySelectorAll('a[href^="#"]')) {
@@ -82,12 +87,24 @@
       label.startsWith("Remark 3 after") ? "r" : "t";
     const number = label.match(/(?:\d+|A(?=\.))(?:\.(?:\d+|A))*/)?.[0] || "";
     // Some control results share a section number. Use the first declaration as the permalink.
-    entry.id = key + "-" + (key === "control" ? links[0][0] : type + number);
+    entry.id = key + "-" + (key === "control" && type !== "ex" ? links[0][0] : type + number);
+    // Older editions sometimes list a different declaration first for the same result.
+    if (key === "control" && type !== "ex") {
+      for (const [name] of links) controlDeclarations.set("control-" + name, entry);
+    }
+    if (guide?.alias) {
+      const alias = node("span");
+      alias.id = key + "-" + guide.alias;
+      entry.append(alias);
+    }
     const title = link(label, "#" + entry.id, "entry-title");
     title.title = "Permalink to " + label;
     entry.append(title, node("p", note));
     if (guide) {
-      entry.append(link("Solution (PDF)", (key === "optml" ? "/optml/solutions/OptML-Solutions.pdf" : solutions + "OCO-Solutions.pdf") + "#page=" + guide.page, "src shared ext"));
+      entry.append(link("Solution (PDF)", solutions[key] + "#page=" + guide.page, "src shared ext"));
+      if (key === "control") {
+        entry.append(link("Proof guide", source + "docs/ControlSolutions.md#ex-" + number, "src shared ext"));
+      }
       if (guide.proofNote) {
         entry.append(link("Proof note", source + "docs/OCOSolutions/" + guide.proofNote, "src shared ext"));
       }
@@ -105,6 +122,7 @@
 
   // Absolute PDF page numbers include front matter.
   const editions = {
+    control: {url: "/control/Online-Control-v1.2-beta.pdf", pages: [19, 31, 43, 59, 69, 81, 89, 99, 109, 123, 133, 147, 159, 173, 183, 191]},
     oco: {url: "/oco/OCO-v3.0.pdf", pages: [25, 41, 65, 77, 93, 123, 143, 159, 171, 189, 205, 215, 227, 239]},
     optml: {url: "/optml/OptML-v1.0.pdf", pages: [11, 19, 31, 39, 51, 67, 77, 83, 87, 97, 107]}
   };
@@ -188,9 +206,10 @@
   function route() {
     const id = location.hash.slice(1);
     const key = id.split("-")[0];
-    const target = byId(id);
+    const anchor = byId(id) || controlDeclarations.get(id);
+    const target = anchor?.closest(".entry") || anchor;
     filter = Object.keys(data).includes(key) ? key : "proofs";
-    search.value = id === "oco-exercises" || id === "optml-exercises" ? "Exercise" : "";
+    search.value = filter !== "proofs" && id === filter + "-exercises" ? "Exercise" : "";
     render(target);
     if (id) (target || byId("proofs")).scrollIntoView();
   }
