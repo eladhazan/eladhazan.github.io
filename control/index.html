@@ -66,6 +66,28 @@
       }
     }
   </script>
+  <style>
+    .control-praise { background: var(--ink); color: white; }
+    .control-praise .wrap { padding-block: 32px 38px; }
+    .control-praise .kicker { color: #95e1d4; margin-bottom: 24px; }
+    .control-praise .kicker a { color: inherit; }
+    .control-praise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+    .control-praise figure { display: flex; flex-direction: column; gap: 17px; }
+    .control-praise blockquote { margin: 0; font: 400 clamp(21px,1.85vw,26px)/1.36 var(--serif); letter-spacing: -.012em; text-wrap: pretty; }
+    .control-praise figcaption { margin-top: auto; font-size: 15px; color: #95e1d4; }
+    .control-praise figcaption strong { font-weight: 550; }
+    .control-praise figcaption strong::before { content: ''; display: inline-block; width: 32px; height: 1px; background: #eaaa78; vertical-align: middle; margin-right: 14px; }
+    .control-praise figcaption span { display: block; padding-left: 46px; color: #d2e4e5; font-size: 13px; }
+    @media (max-width: 700px) {
+      .control-praise .wrap { padding-block: 28px; }
+      .control-praise-grid { grid-template-columns: 1fr; gap: 26px; }
+    }
+    @media print {
+      .control-praise { background: white; color: var(--ink); }
+      .control-praise .kicker, .control-praise figcaption, .control-praise figcaption span { color: var(--ink); }
+      .control-praise figure { break-inside: avoid; }
+    }
+  </style>
 </head>
 <body id="top" class="illustrated control-book">
 <a class="skip" href="#main">Skip to content</a>
@@ -101,6 +123,21 @@
 <figcaption>A spring starts at rest, one unit from equilibrium. Vary the damping to see how quickly the position settles.</figcaption>
 </figure>
 </div></section>
+<section class="control-praise" aria-labelledby="praise-title">
+  <div class="wrap">
+    <h2 class="kicker" id="praise-title" style="font-family:var(--sans);line-height:1.6">Praise for the <a href="https://www.cambridge.org/core/books/introduction-to-online-control/4EAE3F32A195899D073E496D2EDBD730#reviews">Cambridge edition</a></h2>
+    <div class="control-praise-grid">
+      <figure>
+        <blockquote>“Hazan and Singh have written the definitive book on the New Control Theory…”</blockquote>
+        <figcaption><strong>Drew Bagnell</strong><span>Carnegie Mellon University and Aurora</span></figcaption>
+      </figure>
+      <figure>
+        <blockquote>“…a novel and exciting paradigm that bridges learning theory and control…”</blockquote>
+        <figcaption><strong>Shai Shalev-Shwartz</strong><span>Hebrew University of Jerusalem</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 <section class="block wrap" id="chapters">
 <div class="heading"><h2>Inside the book</h2><button hidden aria-controls="chapters">Expand all</button></div><p>Chapter links open the illustrated edition. Select any of the 59 blue result headings in the PDF to read its Lean proof. Chapters 14 and 15 correspond to Chapters 12 and 13 in the Cambridge edition.</p>
 <div class="split">
