@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.ehazan.com/</loc></url>
-  <url><loc>https://www.ehazan.com/oco/</loc></url>
-  <url><loc>https://www.ehazan.com/optml/</loc></url>
-  <url><loc>https://www.ehazan.com/control/</loc></url>
-  <url><loc>https://www.ehazan.com/LeanRegret/</loc></url>
-  <url><loc>https://www.ehazan.com/teaching/</loc></url>
+  <url><loc>https://www.ehazan.com/bio/</loc></url>
   <url><loc>https://www.ehazan.com/research/</loc></url>
+  <url><loc>https://www.ehazan.com/students/</loc></url>
+  <url><loc>https://www.ehazan.com/teaching/</loc></url>
+  <url><loc>https://www.ehazan.com/positions/</loc></url>
+  <url><loc>https://www.ehazan.com/separank/</loc></url>
+  <url><loc>https://www.ehazan.com/usp/</loc></url>
+  <url><loc>https://www.ehazan.com/oco/</loc></url>
+  <url><loc>https://www.ehazan.com/oco/tutorials/</loc></url>
+  <url><loc>https://www.ehazan.com/optml/</loc></url>
+  <url><loc>https://www.ehazan.com/optml/tutorials/</loc></url>
+  <url><loc>https://www.ehazan.com/control/</loc></url>
+  <url><loc>https://www.ehazan.com/control/tutorials/</loc></url>
+  <url><loc>https://www.ehazan.com/control/course/</loc></url>
+  <url><loc>https://www.ehazan.com/LeanRegret/</loc></url>
+  <url><loc>https://www.ehazan.com/cos460/spring2027/</loc></url>
+  <url><loc>https://www.ehazan.com/cos511/</loc></url>
+  <url><loc>https://www.ehazan.com/cos511/2020/</loc></url>
+  <url><loc>https://www.ehazan.com/cos511/2022/</loc></url>
+  <url><loc>https://www.ehazan.com/cos511/fall2024/</loc></url>
+  <url><loc>https://www.ehazan.com/cos597q/fall2023/</loc></url>
 </urlset>
