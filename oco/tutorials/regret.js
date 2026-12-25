@@ -1,51 +1,63 @@
-// Repeat the first two deterministic orderings in online-gradient-descent.ipynb.
-// A decision pays its cost before the update. The comparator is fixed on each prefix.
+// The same experiment as blocked_costs() in online-gradient-descent.ipynb.
 (() => {
   const figure = document.getElementById("routing");
-  const slider = figure.querySelector("input");
-  const marker = figure.querySelector("#marker");
-  const toX = t => 52 + 356 * t / 400;
-  const toY = regret => 40 - 0.9 * regret;
+  const slider = figure.querySelector("#block-length");
+  if (!slider) return; // A cached copy of the old tutorial has a different control.
+  const buttons = figure.querySelectorAll("[data-block]");
+  const units = 80; // One unit supplies three cheap A rounds and two cheap B rounds.
+  const toX = t => 52 + 356 * t / (5 * units);
+  const toY = regret => 45 - 0.94 * regret;
+  function line(values) {
+    return "M" + values.map((v, t) => toX(t).toFixed(2) + " " + toY(v).toFixed(3)).join(" L");
+  }
 
-  function simulate(freeA) {
-    let share = 0.5, paid = 0, costA = 0;
+  function regrets(length) {
+    let x = 0.5, paid = 0, costA = 0, t = 0;
     const curve = [0];
-    for (let t = 1; t <= 400; t++) {
-      const a = freeA(t) ? 0 : 1;
-      const b = 1 - a;
-      paid += a * share + b * (1 - share);
-      costA += a;
-      curve.push(paid - Math.min(costA, t - costA));
-      share = Math.min(1, Math.max(0, share - (a - b) / Math.sqrt(t)));
+    for (let left = units; left > 0; left -= length) {
+      const size = Math.min(length, left);
+      for (let i = 0; i < 5 * size; ++i) {
+        const a = i < 3 * size ? 0 : 1;
+        const b = 1 - a;
+        t++;
+        // Pay before updating. The fixed comparator is optimized on this prefix.
+        paid += x * a + (1 - x) * b;
+        costA += a;
+        curve.push(paid - Math.min(costA, t - costA));
+        x = Math.max(0, Math.min(1, x - (a - b) / Math.sqrt(t)));
+      }
     }
     return curve;
   }
 
-  const orders = {
-    paired: simulate(t => t % 2 === 1 || t > 320),
-    clustered: simulate(t => t <= 240)
-  };
-  for (const [name, values] of Object.entries(orders)) {
-    const points = values.map((v, t) => toX(t) + " " + toY(v));
-    figure.querySelector("#path-" + name).setAttribute("d", "M" + points.join(" L"));
+  function redraw() {
+    const length = Number(slider.value);
+    const curve = regrets(length);
+    const last = curve[curve.length - 1];
+    const score = (last < 0 ? "−" : "+") + Math.abs(last).toFixed(2);
+    figure.querySelector("#path-regret").setAttribute("d", line(curve));
+    figure.querySelector("#endpoint").setAttribute("cy", toY(last));
+    figure.querySelector("#value-regret").textContent = score;
+    figure.querySelector("output").value = length;
+    const pattern = "A is free for " + 3 * length + " rounds, then B for " + 2 * length + ".";
+    const desc = pattern + " Final regret " + last.toFixed(2) + ". The upper bound is 30.";
+    figure.querySelector("#pattern").textContent = pattern;
+    figure.querySelector("#plot-desc").textContent = desc;
+    slider.setAttribute("aria-valuetext", "Block length " + length + ". " + desc);
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", button.dataset.block === slider.value);
+    }
   }
 
-  function showRound() {
-    const t = Number(slider.value);
-    marker.setAttribute("transform", "translate(" + toX(t) + " 0)");
-    for (const [name, values] of Object.entries(orders)) {
-      const v = values[t];
-      figure.querySelector("#point-" + name).setAttribute("cy", toY(v));
-      figure.querySelector("#value-" + name).textContent =
-        (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
-    }
-    figure.querySelector("output").value = t;
-    slider.setAttribute("aria-valuetext",
-      "Round " + t + ". Paired regret " + orders.paired[t].toFixed(2) +
-      ". Clustered regret " + orders.clustered[t].toFixed(2) + ".");
+  const bound = Array.from({length: 5 * units + 1}, (_, t) => 1.5 * Math.sqrt(t));
+  figure.querySelector("#path-bound").setAttribute("d", line(bound));
+  slider.addEventListener("input", redraw);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      slider.value = button.dataset.block;
+      redraw();
+    });
   }
-  slider.addEventListener("input", showRound);
-  showRound();
-  marker.removeAttribute("visibility");
-  slider.parentElement.hidden = false;
+  redraw();
+  figure.querySelector(".controls").hidden = false;
 })();

@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Online Convex Optimization Tutorials · Elad Hazan</title>
-  <meta name="description" content="Learn online convex optimization with Elad Hazan, Karan Singh and Satyen Kale. Explore six interactive notebooks, ICML slides, Lean proofs and readings for all 14 chapters.">
+  <meta name="description" content="Learn online convex optimization with Elad Hazan, Karan Singh and Satyen Kale. Explore seven interactive notebooks, ICML slides, Lean proofs and readings for all 14 chapters.">
   <meta name="theme-color" content="#f8f7f1">
   <link rel="canonical" href="https://www.ehazan.com/oco/tutorials/">
   <meta property="og:title" content="Online Convex Optimization Tutorials · Elad Hazan">
-  <meta property="og:description" content="Learn online convex optimization with Elad Hazan, Karan Singh and Satyen Kale. Explore six interactive notebooks, ICML slides, Lean proofs and readings for all 14 chapters.">
+  <meta property="og:description" content="Learn online convex optimization with Elad Hazan, Karan Singh and Satyen Kale. Explore seven interactive notebooks, ICML slides, Lean proofs and readings for all 14 chapters.">
   <meta property="og:url" content="https://www.ehazan.com/oco/tutorials/">
   <link rel="stylesheet" href="/assets/learning/site.css">
   <script defer src="/assets/learning/site.js"></script>
-  <script defer src="/oco/tutorials/regret.js"></script>
+  <script defer src="/oco/tutorials/regret.js?v=998215c2d"></script>
   <style>
     .edition .heading {align-items:baseline;gap:10px 24px}
     .edition .heading>div:first-child {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
@@ -52,7 +52,15 @@
     .demo .plot {padding:22px 24px}
     .demo .plot figcaption {font-weight:600;margin:0}
     .demo .plot svg {margin:8px 0 0}
-    .demo input:focus-visible {outline-color:#ffba84}
+    .demo :focus-visible {outline-color:#ffba84}
+    .demo .options {display:flex;gap:8px;align-items:center;color:#d2e4e5;font-size:13px;margin-top:5px;flex-wrap:wrap}
+    .demo .options button {border:1px solid #72939c;border-radius:4px;color:#fff;min-width:36px;padding:6px}
+    .demo .options button:hover,.demo .options button[aria-pressed=true] {color:#10313e;background:#89e8cc;border-color:#89e8cc}
+    .demo #pattern {color:#d2e4e5;font-size:14px;font-variant-numeric:tabular-nums;margin:8px 0 0}
+    .demo .adjust output {min-width:1.6em}
+    .demo .plot {width:100%;min-width:0}
+    .demo .legend b {font-weight:650}
+    .demo #value-regret {color:#89e8cc}
     #courses li {font-size:15px}
     @media (max-width:800px) {
       .demo {grid-template-columns:1fr;gap:20px}
@@ -95,7 +103,7 @@
     <h1>Online Convex Optimization</h1>
     <p class="intro">How should you combine conflicting forecasts if you only learn who was right at the end of each day? In online convex optimization, you choose first and see the loss afterward. Regret compares your total loss with that of the best fixed decision in hindsight.</p>
     <div class="actions">
-      <a href="#experiments">Try six notebooks</a>
+      <a href="#experiments">Try seven notebooks</a>
       <a href="/oco/">Read the book</a>
       <a href="/LeanRegret/#oco">Explore Lean proofs</a>
     </div>
@@ -134,7 +142,7 @@
       </div>
       <div class="row">
         <div><span class="num">Part 2</span><div>Beyond gradient descent
-          <p>When does curvature give logarithmic regret? We study the online Newton step, regularization, perturbations and AdaGrad, then consider bandit feedback and projection-free methods.</p>
+          <p>When does curvature give <a href="#logarithmic-regret">logarithmic regret</a>? We study the online Newton step, regularization, perturbations and AdaGrad, then consider bandit feedback and projection-free methods.</p>
         </div></div>
         <div class="links"><a href="/oco/tutorials/OCO-tutorial-part2.pdf" aria-label="ICML 2016 Part 2 slides (PDF)">Slides (PDF)</a></div>
       </div>
@@ -142,47 +150,53 @@
   </div>
   <section class="block wrap" id="experiments">
     <div class="heading"><h2>Code and experiments</h2></div>
-    <p>Open a notebook in Colab, run all cells, then change a setting in the first code cell and run again. Each example generates its own data with NumPy and plots the results with Matplotlib. The Lean links cover the mathematics. The notebooks check the numerical results.</p>
+    <p>View the plots on GitHub or open a notebook in Colab to experiment. Run all cells, change a setting in the first code cell and run again. Each notebook generates its own data and checks its results. The Lean links lead to proofs of the related theorems.</p>
     <div class="demo">
       <div>
         <p class="kicker">Try it here · Chapter 3</p>
         <h3>Can regret be negative?</h3>
         <p>Split traffic between two servers. Each round, one is free and the other costs one. A is free 240 times and B is free 160 times. The best fixed split sends everything to A and pays 160.</p>
-        <p>Online gradient descent sees the same costs in two orders. In the paired order, A and B alternate for 320 rounds before A takes over. In the clustered order, A is free for 240 rounds before B takes over. Following long runs can beat every fixed split.</p>
+        <p>Change the order of those same costs. At block length 1, repeat AAABB. At 5, repeat 15 rounds of A and 10 of B. At 80, there’s only one switch. A shorter final block keeps the same 3:2 ratio.</p>
+        <p>Can online gradient descent follow the cheaper server fast enough to beat 160? The dashed line is the upper bound 1.5√<i>t</i> from <a href="/LeanRegret/#oco-t3.1">Theorem 3.1</a>.</p>
         <p><a href="#online-gradient-descent">Explore the gradient descent notebook</a></p>
       </div>
       <figure id="routing" class="plot">
         <figcaption>Cumulative regret against the best fixed split so far</figcaption>
         <div class="legend">
-          <span>Paired <b id="value-paired">+18.79</b></span>
-          <span>Clustered <b id="value-clustered">−151.16</b></span>
+          <span>Regret <b id="value-regret">−48.43</b></span>
+          <span>Upper bound <b>30</b></span>
         </div>
-        <svg viewBox="0 0 424 208" role="img" aria-labelledby="plot-title plot-desc">
+        <svg viewBox="0 0 424 224" role="img" aria-labelledby="plot-title plot-desc">
           <title id="plot-title">Regret over 400 rounds of online routing</title>
-          <desc id="plot-desc">At round 400, regret reaches 18.79 for paired costs and minus 151.16 for clustered costs. The orders differ only in timing.</desc>
+          <desc id="plot-desc">A is free for 30 rounds, then B for 20. Final regret −48.43. The upper bound is 30.</desc>
           <g stroke="#44636b" stroke-width="1" fill="none">
-            <path d="M52 40H408 M52 85H408 M52 130H408 M52 175H408"/>
-            <path d="M52 40H408" stroke="#96b0b6"/>
+            <path d="M52 16.8H408 M52 92H408 M52 139H408 M52 186H408"/>
+            <path d="M52 45H408" stroke="#96b0b6"/>
           </g>
           <g fill="#d2e4e5" font-size="14" font-family="system-ui,sans-serif">
-            <g text-anchor="end"><text x="44" y="45">0</text><text x="44" y="90">−50</text><text x="44" y="135">−100</text><text x="44" y="180">−150</text></g>
-            <g text-anchor="middle"><text x="52" y="203">0</text><text x="141" y="203">100</text><text x="230" y="203">200</text><text x="319" y="203">300</text><text x="408" y="203">400</text></g>
+            <g text-anchor="end"><text x="44" y="22">30</text><text x="44" y="50">0</text><text x="44" y="97">−50</text><text x="44" y="144">−100</text><text x="44" y="191">−150</text></g>
+            <g text-anchor="middle"><text x="52" y="216">0</text><text x="141" y="216">100</text><text x="230" y="216">200</text><text x="319" y="216">300</text><text x="408" y="216">400</text></g>
           </g>
           <g stroke-width="2.7" fill="none" stroke-linejoin="round">
-            <path id="path-paired" stroke="#89e8cc" d="M52 40 L52.89 39.55 L53.78 39.55 L54.67 38.91 L55.56 39.03 L56.45 38.46 L57.34 38.63 L58.23 38.10 L59.12 38.29 L60.90 37.99 L69.80 36.81 L78.70 35.91 L87.60 35.14 L96.50 34.47 L105.40 33.86 L114.30 33.30 L123.20 32.79 L132.10 32.30 L141.00 31.83 L149.90 31.40 L158.80 30.98 L167.70 30.57 L176.60 30.19 L185.50 29.81 L194.40 29.45 L203.30 29.10 L212.20 28.76 L221.10 28.43 L230.00 28.11 L238.90 27.79 L247.80 27.49 L256.70 27.19 L262.04 27.01 L262.93 26.62 L263.82 26.95 L264.71 26.57 L265.60 26.89 L266.49 26.51 L267.38 26.83 L268.27 26.45 L269.16 26.78 L270.05 26.39 L270.94 26.72 L271.83 26.33 L272.72 26.66 L273.61 26.28 L274.50 26.60 L275.39 26.22 L276.28 26.55 L277.17 26.16 L278.06 26.49 L278.95 26.11 L279.84 26.43 L280.73 26.05 L281.62 26.38 L282.51 26.00 L283.40 26.32 L284.29 25.94 L285.18 26.27 L292.30 26.05 L301.20 25.78 L310.10 25.51 L319.00 25.25 L327.90 24.99 L335.02 24.79 L335.91 24.40 L336.80 24.74 L337.69 24.35 L338.58 24.02 L339.47 23.74 L340.36 23.51 L341.25 23.33 L342.14 23.20 L343.03 23.12 L343.92 23.09 L344.81 23.09 L345.70 23.09 L346.59 23.09 L347.48 23.09 L348.37 23.09 L349.26 23.09 L350.15 23.09 L351.04 23.09 L351.93 23.09 L352.82 23.09 L353.71 23.09 L354.60 23.09 L355.49 23.09 L356.38 23.09 L357.27 23.09 L363.50 23.09 L372.40 23.09 L381.30 23.09 L390.20 23.09 L399.10 23.09 L408.00 23.09"/>
-            <path id="path-clustered" stroke="#ffba84" stroke-dasharray="7 4" d="M52 40 L52.89 39.55 L53.78 39.55 L54.67 39.55 L55.56 39.55 L56.45 39.55 L57.34 39.55 L58.23 39.55 L59.12 39.55 L60.90 39.55 L69.80 39.55 L78.70 39.55 L87.60 39.55 L96.50 39.55 L105.40 39.55 L114.30 39.55 L123.20 39.55 L132.10 39.55 L141.00 39.55 L149.90 39.55 L158.80 39.55 L167.70 39.55 L176.60 39.55 L185.50 39.55 L194.40 39.55 L203.30 39.55 L212.20 39.55 L221.10 39.55 L230.00 39.55 L238.90 39.55 L247.80 39.55 L256.70 39.55 L262.04 39.55 L262.93 39.55 L263.82 39.55 L264.71 39.55 L265.60 39.55 L266.49 39.55 L267.38 39.61 L268.27 39.72 L269.16 39.90 L270.05 40.13 L270.94 40.42 L271.83 40.76 L272.72 41.17 L273.61 41.63 L274.50 42.14 L275.39 42.72 L276.28 43.35 L277.17 44.04 L278.06 44.78 L278.95 45.58 L279.84 46.44 L280.73 47.34 L281.62 48.24 L282.51 49.14 L283.40 50.04 L284.29 50.94 L285.18 51.84 L292.30 59.04 L301.20 68.04 L310.10 77.04 L319.00 86.04 L327.90 95.04 L335.02 102.24 L335.91 103.14 L336.80 104.04 L337.69 104.94 L338.58 105.84 L339.47 106.74 L340.36 107.64 L341.25 108.54 L342.14 109.44 L343.03 110.34 L343.92 111.24 L344.81 112.14 L345.70 113.04 L346.59 113.94 L347.48 114.84 L348.37 115.74 L349.26 116.64 L350.15 117.54 L351.04 118.44 L351.93 119.34 L352.82 120.24 L353.71 121.14 L354.60 122.04 L355.49 122.94 L356.38 123.84 L357.27 124.74 L363.50 131.04 L372.40 140.04 L381.30 149.04 L390.20 158.04 L399.10 167.04 L408.00 176.04"/>
+            <path id="path-regret" stroke="#89e8cc" d="M52.00 45.00 L55.56 44.53 L59.12 44.53 L62.68 44.53 L66.24 44.53 L69.80 44.53 L73.36 44.53 L76.92 44.53 L80.48 44.70 L84.04 47.01 L87.60 50.77 L91.16 54.53 L94.72 58.29 L98.28 58.42 L101.84 56.48 L105.40 56.27 L108.96 56.27 L112.52 56.27 L116.08 56.27 L119.64 56.27 L123.20 56.27 L126.76 56.89 L130.32 59.16 L133.88 62.77 L137.44 66.53 L141.00 70.29 L144.56 67.09 L148.12 65.37 L151.68 65.02 L155.24 65.02 L158.80 65.02 L162.36 65.02 L165.92 65.02 L169.48 65.11 L173.04 66.25 L176.60 68.68 L180.16 72.26 L183.72 76.02 L187.28 76.09 L190.84 73.40 L194.40 71.91 L197.96 71.57 L201.52 71.57 L205.08 71.57 L208.64 71.57 L212.20 71.57 L215.76 71.99 L219.32 73.52 L222.88 76.14 L226.44 79.74 L230.00 83.50 L233.56 80.14 L237.12 77.83 L240.68 76.56 L244.24 76.29 L247.80 76.29 L251.36 76.29 L254.92 76.29 L258.48 76.35 L262.04 77.22 L265.60 79.06 L269.16 81.87 L272.72 85.52 L276.28 85.58 L279.84 82.65 L283.40 80.66 L286.96 79.60 L290.52 79.41 L294.08 79.41 L297.64 79.41 L301.20 79.41 L304.76 79.75 L308.32 80.98 L311.88 83.09 L315.44 86.09 L319.00 89.79 L322.56 86.36 L326.12 83.78 L329.68 82.07 L333.24 81.20 L336.80 81.09 L340.36 81.09 L343.92 81.09 L347.48 81.14 L351.04 81.86 L354.60 83.40 L358.16 85.76 L361.72 88.93 L365.28 88.96 L368.84 85.90 L372.40 83.64 L375.96 82.17 L379.52 81.49 L383.08 81.44 L386.64 81.44 L390.20 81.44 L393.76 81.73 L397.32 82.79 L400.88 84.61 L404.44 87.19 L408.00 90.52"/>
+            <path id="path-bound" stroke="#ffba84" stroke-dasharray="7 4" d="M52.00 45.00 L52.89 43.59 L54.67 42.56 L57.34 41.55 L60.90 40.54 L65.35 39.54 L69.80 38.69 L78.70 37.28 L87.60 36.08 L96.50 35.03 L105.40 34.08 L123.20 32.39 L141.00 30.90 L163.25 29.24 L185.50 27.73 L207.75 26.35 L230.00 25.06 L274.50 22.71 L319.00 20.58 L363.50 18.62 L408.00 16.80"/>
           </g>
-          <g id="marker" visibility="hidden">
-            <path d="M0 12V184" stroke="#d2e4e5" stroke-width="1" stroke-dasharray="3 3"/>
-            <circle id="point-paired" r="4" fill="#89e8cc" stroke="#10313e"/>
-            <circle id="point-clustered" r="4" fill="#ffba84" stroke="#10313e"/>
-          </g>
+          <circle id="endpoint" cx="408" cy="90.521" r="4" fill="#89e8cc" stroke="#10313e"/>
         </svg>
-        <div class="adjust" hidden>
-          <label for="round">Round</label>
-          <input id="round" type="range" min="1" max="400" value="400" step="1">
-          <output for="round">400</output>
+        <div class="controls" hidden>
+          <div class="adjust">
+            <label for="block-length">Block length</label>
+            <input id="block-length" type="range" min="1" max="80" value="10" step="1">
+            <output for="block-length">10</output>
+          </div>
+          <div class="options">
+            Try a length
+            <button type="button" data-block="1">1</button>
+            <button type="button" data-block="5">5</button>
+            <button type="button" data-block="80">80</button>
+          </div>
         </div>
+        <p id="pattern">A is free for 30 rounds, then B for 20.</p>
       </figure>
     </div>
     <article class="row notebook" id="multiplicative-weights">
@@ -190,7 +204,7 @@
         <span class="num">01</span>
         <div>
           <h3>Multiplicative weights</h3>
-          <p>Three experts predict rain. Can Hedge keep up with the best fixed forecaster when the seasons change?</p>
+          <p>When the best forecaster changes with the season, should you restart Hedge? Compare it with Fixed Share, then test how fast to learn when experts alternate mistakes.</p>
           <div class="study-links">
             <a href="https://arxiv.org/pdf/1909.05207v4#page=25" aria-label="Read Chapter 1 in the OCO book">Chapter 1</a>
             <a href="/LeanRegret/#oco-t1.5" aria-label="Lean proof of Theorem 1.5 for Multiplicative weights">Lean · Theorem 1.5</a>
@@ -207,7 +221,7 @@
         <span class="num">02</span>
         <div>
           <h3>Online gradient descent</h3>
-          <p>Split traffic between two servers. Compare three orderings of the same costs and see when a projection changes the next decision.</p>
+          <p>Route traffic between two servers. Compare shuffled costs, repeated blocks and a single switch. How long does it take to change course?</p>
           <div class="study-links">
             <a href="https://arxiv.org/pdf/1909.05207v4#page=65" aria-label="Read Chapter 3 in the OCO book">Chapter 3</a>
             <a href="/LeanRegret/#oco-t3.1" aria-label="Lean proof of Theorem 3.1 for Online gradient descent">Lean · Theorem 3.1</a>
@@ -219,12 +233,33 @@
         <a href="https://github.com/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/online-gradient-descent.ipynb" aria-label="View Online gradient descent on GitHub">GitHub</a>
       </div>
     </article>
-    <article class="row notebook" id="adagrad">
+    <article class="row notebook" id="logarithmic-regret">
       <div>
         <span class="num">03</span>
         <div>
+          <h3>When does regret become logarithmic?</h3>
+          <p>Predict the next coin flip. Under squared loss, see why the running mean works. Switch to log loss and discover why it helps to start with one extra head and one extra tail.</p>
+          <div class="study-links">
+            <a href="https://arxiv.org/pdf/1909.05207v4#page=70" aria-label="Read Section 3.3.1 in the OCO book">Chapter 3 · §3.3.1</a>
+            <a href="/LeanRegret/#oco-t3.3" aria-label="Lean proof of Theorem 3.3">Lean · Theorem 3.3</a>
+          </div>
+          <div class="study-links">
+            <a href="https://arxiv.org/pdf/1909.05207v4#page=82" aria-label="Read Section 4.3 in the OCO book">Chapter 4 · §4.3</a>
+            <a href="/LeanRegret/#oco-t4.4" aria-label="Lean proof of Theorem 4.4">Lean · Theorem 4.4</a>
+          </div>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://colab.research.google.com/github/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/logarithmic-regret.ipynb" aria-label="Open Logarithmic regret in Colab">Open in Colab</a>
+        <a href="https://github.com/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/logarithmic-regret.ipynb" aria-label="View Logarithmic regret on GitHub">GitHub</a>
+      </div>
+    </article>
+    <article class="row notebook" id="adagrad">
+      <div>
+        <span class="num">04</span>
+        <div>
           <h3>AdaGrad</h3>
-          <p>One prediction counts 40 times as much as the other. Compare a shared step size with a separate step for each coordinate.</p>
+          <p>Rescale one of two signals, then try 100 coordinates that appear at different rates. Can a single step size keep up with rare signals?</p>
           <div class="study-links">
             <a href="https://arxiv.org/pdf/1909.05207v4#page=93" aria-label="Read Chapter 5 in the OCO book">Chapter 5</a>
             <a href="/LeanRegret/#oco-t5.12" aria-label="Lean proof of Theorem 5.12 for AdaGrad">Lean · Theorem 5.12</a>
@@ -238,10 +273,10 @@
     </article>
     <article class="row notebook" id="bandits">
       <div>
-        <span class="num">04</span>
+        <span class="num">05</span>
         <div>
           <h3>Bandit feedback</h3>
-          <p>What if you see only the chosen server’s response? Compare EXP3 with Hedge and measure the cost of missing feedback.</p>
+          <p>What if you see only the chosen server’s response? Run EXP3 and Hedge at both learning rates to separate the effects of feedback and step size.</p>
           <div class="study-links">
             <a href="https://arxiv.org/pdf/1909.05207v4#page=123" aria-label="Read Chapter 6 in the OCO book">Chapter 6</a>
             <a href="/LeanRegret/#oco-t6.3" aria-label="Lean proof of Lemma 6.3 for Bandit feedback">Lean · Lemma 6.3</a>
@@ -255,7 +290,7 @@
     </article>
     <article class="row notebook" id="games">
       <div>
-        <span class="num">05</span>
+        <span class="num">06</span>
         <div>
           <h3>Learning in zero-sum games</h3>
           <p>Two players tie in expectation at every round of weighted rock–paper–scissors. Can either gain by changing strategy?</p>
@@ -272,7 +307,7 @@
     </article>
     <article class="row notebook" id="fpl">
       <div>
-        <span class="num">06</span>
+        <span class="num">07</span>
         <div>
           <h3>Follow the Perturbed Leader</h3>
           <p>Choose six of 24 items with a sorting oracle. Can random perturbations stop the learner from chasing yesterday’s winner?</p>
@@ -300,6 +335,7 @@
         </div>
         <ul>
           <li><a href="/oco/">Introduction to Online Convex Optimization</a><small>Elad Hazan · Version 3.0, 2026</small></li>
+          <li><a href="https://mwarmuth.bitbucket.io/pubs/J24.pdf">The Weighted Majority Algorithm</a><small>Nick Littlestone and Manfred K. Warmuth · Information and Computation 108, 1994</small></li>
           <li><a href="https://theoryofcomputing.org/articles/v008a006/">The Multiplicative Weights Update Method: a Meta-Algorithm and Applications</a><small>S. Arora, E. Hazan and S. Kale</small></li>
           <li><a href="https://ece.iisc.ac.in/~aditya/E1245_Online_Prediction_Learning_F2015/Shalev-Shwartz-OLsurvey.pdf">Online Learning and Online Convex Optimization</a><small>S. Shalev-Shwartz</small></li>
           <li><a href="https://www.cse.iitb.ac.in/~cs709/notes/readingAssignment/RegretMinimisation.pdf">The convex optimization approach to regret minimization</a><small>E. Hazan</small></li>
@@ -437,6 +473,7 @@
         </div>
         <ul>
           <li><a href="https://mwarmuth.bitbucket.io/pubs/J39.pdf">Tracking the Best Expert</a><small>Mark Herbster and Manfred K. Warmuth · Machine Learning 32, 1998</small></li>
+          <li><a href="https://www.cs.princeton.edu/techreports/2007/798.pdf">Adaptive Algorithms for Online Decision Problems</a><small>Elad Hazan and C. Seshadhri · Princeton Technical Report TR-798-07, 2007</small></li>
           <li><a href="https://proceedings.mlr.press/v37/daniely15.html">Strongly Adaptive Online Learning</a><small>Amit Daniely, Alon Gonen and Shai Shalev-Shwartz · ICML 2015</small></li>
           <li><a href="https://proceedings.mlr.press/v211/gradu23a.html">Adaptive Regret for Control of Time-Varying Dynamics</a><small>Paula Gradu, Elad Hazan and Edgar Minasyan · L4DC 2023</small></li>
         </ul>

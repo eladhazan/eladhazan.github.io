@@ -19,7 +19,7 @@ permalink: /teaching/
 ### Tutorials
 
 - **[Online Convex Optimization](/oco/tutorials/)**  
-  [ICML 2021](/oco/tutorials/#icml-2021) with Karan Singh · [ICML 2016](/oco/tutorials/#icml-2016) with Satyen Kale · [Six notebooks](/oco/tutorials/#experiments)
+  [ICML 2021](/oco/tutorials/#icml-2021) with Karan Singh · [ICML 2016](/oco/tutorials/#icml-2016) with Satyen Kale · [Seven notebooks](/oco/tutorials/#experiments)
 - **[Optimization for Machine Learning](/optml/tutorials/)**  
   [Simons Institute 2017](/optml/tutorials/#simons-2017) · [MLSS Buenos Aires 2018](/optml/tutorials/#mlss-2018)
 - **[Online Nonstochastic Control](/control/tutorials/)**  
