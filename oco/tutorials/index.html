@@ -3,120 +3,516 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Online Convex Optimization · ICML 2016 · Elad Hazan</title>
-  <meta name="description" content="Online convex optimization brings together convex optimization and regret minimization in games. We survey the framework, its applications to machine learning, the main algorithmic techniques, and directions for future research.">
+  <title>Online Convex Optimization Tutorials · Elad Hazan</title>
+  <meta name="description" content="Learn online convex optimization with Elad Hazan, Karan Singh and Satyen Kale. Explore six interactive notebooks, ICML slides, Lean proofs and readings for all 14 chapters.">
   <meta name="theme-color" content="#f8f7f1">
   <link rel="canonical" href="https://www.ehazan.com/oco/tutorials/">
-  <meta property="og:title" content="Online Convex Optimization · ICML 2016">
-  <meta property="og:description" content="Online convex optimization brings together convex optimization and regret minimization in games. We survey the framework, its applications to machine learning, the main algorithmic techniques, and directions for future research.">
+  <meta property="og:title" content="Online Convex Optimization Tutorials · Elad Hazan">
+  <meta property="og:description" content="Learn online convex optimization with Elad Hazan, Karan Singh and Satyen Kale. Explore six interactive notebooks, ICML slides, Lean proofs and readings for all 14 chapters.">
   <meta property="og:url" content="https://www.ehazan.com/oco/tutorials/">
   <link rel="stylesheet" href="/assets/learning/site.css">
   <script defer src="/assets/learning/site.js"></script>
-  
+  <script defer src="/oco/tutorials/regret.js"></script>
+  <style>
+    .edition .heading {align-items:baseline;gap:10px 24px}
+    .edition .heading>div:first-child {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
+    .edition .by {margin:0;font-size:21px;gap:5px 10px}
+    .edition .heading>a,.edition .links {font-weight:560;font-size:15px}
+    .edition .row>div:first-child {min-width:0}
+    .edition .num {min-width:3.3em}
+    .edition .row p {margin:5px 0 2px;max-width:71ch}
+    .edition .links {white-space:nowrap}
+    .edition .kicker {margin-bottom:10px}
+    @media (max-width:620px) {
+      .edition .heading>div:first-child {display:block;width:100%}
+      .edition .by {margin-top:10px}
+      .edition .links {margin-left:60px}
+      .edition .row>div:first-child {display:block}
+      .edition .row .num {display:block;margin-bottom:5px}
+      .edition .row .links {margin:10px 0 0}
+    }
+    .notebook {align-items:center;gap:12px 30px;padding-block:22px}
+    .notebook>div:first-child {min-width:0}
+    .notebook h3 {font-size:24px;letter-spacing:-.025em}
+    .notebook p {max-width:62ch;margin:6px 0 10px}
+    .study-links {display:flex;flex-wrap:wrap;gap:6px 20px;font:560 14px/1.55 var(--sans)}
+    .notebook .links {text-align:right;flex-direction:column;gap:10px;min-width:118px}
+    .notebook .links a:first-child {font-weight:650}
+    .notebook:target {background:#edf6f3;box-shadow:0 0 0 8px #edf6f3}
+    .readings .study-links {margin:0 0 16px}
+    .readings li {font-size:15px;line-height:1.45;margin:14px 0}
+    .readings li small {display:block;font-size:14px;margin-top:2px}
+    .demo {display:grid;grid-template-columns:.91fr 1.09fr;align-items:center;gap:4%;margin:26px 0 36px}
+    .demo p:not(.kicker) {font-size:15px;margin-top:12px}
+    .demo h3 {font-size:30px}
+    .demo .kicker {margin-bottom:10px}
+    .demo .adjust {padding-top:10px}
+    .demo .legend {justify-content:space-between;font-size:14px;gap:8px 14px;font-variant-numeric:tabular-nums}
+    .demo .legend b {margin-left:5px}
+    .demo .plot {padding:22px 24px}
+    .demo .plot figcaption {font-weight:600;margin:0}
+    .demo .plot svg {margin:8px 0 0}
+    .demo input:focus-visible {outline-color:#ffba84}
+    #courses li {font-size:15px}
+    @media (max-width:800px) {
+      .demo {grid-template-columns:1fr;gap:20px}
+      .demo .plot {max-width:540px;margin:auto}
+    }
+    @media (max-width:620px) {
+      .notebook>div:first-child {gap:10px}
+      .notebook .num {min-width:22px}
+      .notebook .links {margin-left:32px;margin-top:13px;flex-direction:row;gap:20px}
+      .notebook h3 {font-size:22px}
+      .study-links {gap:5px 14px}
+      .demo .plot {padding:16px}
+      .demo .legend {font-size:13px}
+      .demo .legend span:before {width:14px;margin-right:5px}
+      .demo .legend b {margin-left:2px}
+      .edition .row .links {white-space:normal}
+    }
+    @media print {
+      .demo {display:block}
+      article,.edition {break-inside:avoid}
+    }
+  </style>
 </head>
 <body id="top" class="academic">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<a class="brand" href="/">Elad Hazan</a>
-<nav aria-label="Page navigation"><a href="#references">Bibliography</a> <a href="#courses">Courses</a> <a href="/oco/">OCO book</a></nav>
+  <a class="brand" href="/">Elad Hazan</a>
+  <nav aria-label="Page navigation">
+    <a href="#icml-2021">ICML 2021</a>
+    <a href="#icml-2016">ICML 2016</a>
+    <a href="#experiments">Notebooks</a>
+    <a href="#references">Bibliography</a>
+    <a href="#courses">Courses</a>
+    <a href="/oco/">OCO book</a>
+  </nav>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap lead">
-<div>
-<p class="kicker">ICML tutorial · June 2016</p>
-<h1>Online Convex Optimization<em>A Game-Theoretic Approach to Learning</em></h1>
-<p class="by"><a href="/">Elad Hazan</a> <span>and</span> <a href="https://www.satyenkale.com/">Satyen Kale</a></p>
-<p class="intro">Online convex optimization brings together convex optimization and regret minimization in games. We survey the framework, its applications to machine learning, the main algorithmic techniques, and directions for future research.</p>
-<div class="actions"><a href="/oco/tutorials/OCO-tutorial-part1.pdf" class="primary">Part 1 slides (PDF)</a> <a href="/oco/tutorials/OCO-tutorial-part2.pdf">Part 2 slides (PDF)</a> <a href="https://icml.cc/2016/index.html%3Fp%3D97.html">ICML program</a></div>
-</div>
-
-</div></section>
-<section class="block wrap" id="references">
-<div class="heading"><h2>Bibliography</h2><button hidden aria-controls="references">Expand all</button></div><details>
-<summary><span class="num">01</span>Books and surveys</summary>
-<div class="readings"><ul>
-<li><a href="/oco/">Introduction to Online Convex Optimization</a> · E. Hazan</li>
-<li><a href="https://cris.huji.ac.il/en/publications/online-learning-and-online-convex-optimization/">Online Learning and Online Convex Optimization</a> · S. Shalev-Shwartz</li>
-<li><a href="https://arxiv.org/abs/1204.5721">Regret Analysis of Stochastic and Nonstochastic Multi-armed Bandit Problems</a> · S. Bubeck and N. Cesa-Bianchi</li>
-<li><a href="https://theoryofcomputing.org/articles/v008a006/">The Multiplicative Weights Update Method: a Meta-Algorithm and Applications</a> · S. Arora, E. Hazan and S. Kale</li>
-<li><a href="https://home.ttic.edu/~karthik/lecnotes.pdf">Statistical Learning and Sequential Prediction</a> · A. Rakhlin and K. Sridharan</li>
-<li><a href="https://www.eecs.harvard.edu/cs286r/courses/fall10/papers/OCO-survey.pdf">The convex optimization approach to regret minimization</a> · E. Hazan</li>
-</ul></div>
-</details>
-<details>
-<summary><span class="num">02</span>Online gradient descent, logarithmic regret and applications to soft-margin SVM</summary>
-<div class="readings"><ul>
-<li>Martin Zinkevich. “Online Convex Programming and Generalized Infinitesimal Gradient Ascent.” ICML 2003: 928-936</li>
-<li>Elad Hazan, Amit Agarwal, Satyen Kale. “Logarithmic regret algorithms for online convex optimization.” Machine Learning 69(2-3): 169-192 (2007)</li>
-<li>Shai Shalev-Shwartz, Yoram Singer, Nathan Srebro, Andrew Cotter. “Pegasos: primal estimated sub-gradient solver for SVM.” Math. Program. 127(1): 3-30 (2011)</li>
-</ul></div>
-</details>
-<details>
-<summary><span class="num">03</span>Follow-the-regularized-leader</summary>
-<div class="readings"><ul>
-<li>Shai Shalev-Shwartz, Yoram Singer. “A primal-dual perspective of online learning algorithms.” Machine Learning 69(2-3): 115-142 (2007)</li>
-<li>Jacob Abernethy, Elad Hazan, Alexander Rakhlin. “Interior-Point Methods for Full-Information and Bandit Online Learning.” IEEE Trans. Information Theory 58(7): 4164-4175 (2012)</li>
-<li>Elad Hazan, Satyen Kale. “Extracting certainty from uncertainty: regret bounded by variation in costs.” Machine Learning 80(2-3): 165-188 (2010)</li>
-<li>H. Brendan McMahan. “Follow-the-Regularized-Leader and Mirror Descent: Equivalence Theorems and L1 Regularization.” AISTATS 2011: 525-533</li>
-</ul></div>
-</details>
-<details>
-<summary><span class="num">04</span>Follow-the-perturbed-leader</summary>
-<div class="readings"><ul>
-<li>Adam Tauman Kalai, Santosh Vempala. “Efficient algorithms for online decision problems.” J. Comput. Syst. Sci. 71(3): 291-307 (2005)</li>
-<li>Jacob Abernethy, Chansoo Lee, Abhinav Sinha, Ambuj Tewari. “Online Linear Optimization via Smoothing.” COLT 2014: 807-823</li>
-</ul></div>
-</details>
-<details>
-<summary><span class="num">05</span>Adaptive regularization and AdaGrad</summary>
-<div class="readings"><ul>
-<li>John C. Duchi, Elad Hazan, Yoram Singer. “Adaptive Subgradient Methods for Online Learning and Stochastic Optimization.” Journal of Machine Learning Research 12: 2121-2159 (2011)</li>
-<li>H. Brendan McMahan, Matthew J. Streeter. “Adaptive Bound Optimization for Online Convex Optimization.” COLT 2010: 244-256</li>
-</ul></div>
-</details>
-<details>
-<summary><span class="num">06</span>Bandit Convex Optimization</summary>
-<div class="readings"><ul>
-<li>Peter Auer, Nicolò Cesa-Bianchi, Yoav Freund, Robert E. Schapire. “The Nonstochastic Multiarmed Bandit Problem.” SIAM J. Comput. 32(1): 48-77 (2002)</li>
-<li>Baruch Awerbuch, Robert Kleinberg. “Online linear optimization and adaptive routing.” J. Comput. Syst. Sci. 74(1): 97-114 (2008)</li>
-<li>Jean-Yves Audibert, Sébastien Bubeck. “Regret Bounds and Minimax Policies under Partial Monitoring.” Journal of Machine Learning Research 11: 2785-2836 (2010)</li>
-<li>Varsha Dani, Thomas P. Hayes, Sham Kakade. “The Price of Bandit Information for Online Optimization.” NIPS 2007: 345-352</li>
-<li>Jacob Abernethy, Elad Hazan, Alexander Rakhlin. “Interior-Point Methods for Full-Information and Bandit Online Learning.” IEEE Trans. Information Theory 58(7): 4164-4175 (2012)</li>
-<li>Sébastien Bubeck, Nicolò Cesa-Bianchi, Sham M. Kakade. “Towards Minimax Policies for Online Linear Optimization with Bandit Feedback.” COLT 2012: 41.1-41.14</li>
-<li>Abraham Flaxman, Adam Tauman Kalai, H. Brendan McMahan. “Online convex optimization in the bandit setting: gradient descent without a gradient.” SODA 2005: 385-394</li>
-<li>Sébastien Bubeck, Ronen Eldan. “Multi-scale exploration of convex functions and bandit convex optimization.” COLT 2016</li>
-</ul></div>
-</details>
-<details>
-<summary><span class="num">07</span>Projection-free algorithms</summary>
-<div class="readings"><ul>
-<li>Marguerite Frank, Philip Wolfe. “An algorithm for quadratic programming.” Naval Research Logistics Quarterly 3: 95. (1956)</li>
-<li>Elad Hazan, Satyen Kale. “Projection-free Online Learning.” ICML 2012</li>
-<li>Dan Garber, Elad Hazan. “Playing Non-linear Games with Linear Oracles.” FOCS 2013: 420-428</li>
-</ul></div>
-</details>
-<details>
-<summary><span class="num">08</span>Lower bounds</summary>
-<div class="readings"><ul>
-<li>Jacob Abernethy, Peter L. Bartlett, Alexander Rakhlin, and Ambuj Tewari. “Optimal strategies and minimax lower bounds for online convex games.” In Proceedings of the 21st Annual Conference on Learning Theory (COLT 2008), pages 415-423</li>
-<li>Elad Hazan, Satyen Kale. “Beyond the regret minimization barrier: optimal algorithms for stochastic strongly-convex optimization.” Journal of Machine Learning Research 15(1): 2489-2512 (2014)</li>
-<li>Elad Hazan, Tomer Koren. “The computational power of optimization in online learning.” STOC 2016: 128-141</li>
-</ul></div>
-</details>
-
-</section>
-<section class="block wrap" id="courses">
-<div class="heading"><h2>Related courses</h2></div><p>These links come from the 2016 tutorial. Some universities require a sign-in to view archived courses.</p><ul>
-<li><a href="https://www.cs.cornell.edu/Courses/cs6783/2015fa/">Machine Learning Theory</a> · Cornell, Sridharan</li>
-<li><a href="https://courses.cs.washington.edu/courses/cse599s/14sp/">Online Learning</a> · University of Washington, Dekel and McMahan</li>
-<li><a href="https://bcourses.berkeley.edu/courses/1409209">Statistical Learning Theory B</a> · UC Berkeley, Bartlett</li>
-<li><a href="https://www.cs.princeton.edu/courses/archive/spring16/cos511/">Theoretical Machine Learning</a> · Princeton University, Hazan</li>
-<li><a href="https://ttic.uchicago.edu/~nati/Teaching/TTIC31070/2015/">Convex Optimization</a> · TTI Chicago, Srebro</li>
-<li><a href="https://www.cs.huji.ac.il/~shais/Advanced2011/AdvancedML.html">Advanced Course in ML</a> · Hebrew University, Shalev-Shwartz</li>
-<li><a href="https://eclass.srv.ualberta.ca/course/view.php?id=19566">Online Learning</a> · University of Alberta, Szepesvári and György</li>
-</ul>
-</section>
-
+  <section class="hero"><div class="wrap lead">
+    <p class="kicker">Tutorials · ICML 2021 and ICML 2016</p>
+    <h1>Online Convex Optimization</h1>
+    <p class="intro">How should you combine conflicting forecasts if you only learn who was right at the end of each day? In online convex optimization, you choose first and see the loss afterward. Regret compares your total loss with that of the best fixed decision in hindsight.</p>
+    <div class="actions">
+      <a href="#experiments">Try six notebooks</a>
+      <a href="/oco/">Read the book</a>
+      <a href="/LeanRegret/#oco">Explore Lean proofs</a>
+    </div>
+  </div></section>
+  <section class="block wrap edition" id="icml-2021">
+    <p class="kicker">International Conference on Machine Learning</p>
+    <div class="heading">
+      <div>
+        <h2>ICML 2021</h2>
+        <p class="by"><a href="/">Elad Hazan</a> <span>and</span> <a href="https://i-am-karan-singh.github.io/">Karan Singh</a></p>
+      </div>
+      <a href="https://icml.cc/virtual/2021/tutorial/10838">ICML slides and video</a>
+    </div>
+    <div class="row">
+      <div><span class="num">Intro</span><div>A short introduction to OCO
+        <p>Start with online linear regression, define regret and derive the guarantee for projected online gradient descent. These seven slides introduce OCO in the <a href="/control/tutorials/#icml-2021">online control tutorial</a>.</p>
+      </div></div>
+      <div class="links"><a href="/control/tutorials/icml2021-part1.pdf#page=7" aria-label="ICML 2021 OCO introduction, slides 7 to 13 (PDF)">Slides 7–13 (PDF)</a></div>
+    </div>
+  </section>
+  <div class="wash">
+    <section class="block wrap edition" id="icml-2016">
+      <p class="kicker">International Conference on Machine Learning</p>
+      <div class="heading">
+        <div>
+          <h2>ICML 2016</h2>
+          <p class="by"><a href="/">Elad Hazan</a> <span>and</span> Satyen Kale</p>
+        </div>
+        <a href="https://icml.cc/2016/index.html%3Fp%3D97.html">ICML program</a>
+      </div>
+      <div class="row">
+        <div><span class="num">Part 1</span><div>A game-theoretic approach to learning
+          <p>Choosing a spam filter, rebalancing a portfolio and predicting movie ratings all fit one framework. We use expert advice to introduce weighted majority, then analyze online gradient descent.</p>
+        </div></div>
+        <div class="links"><a href="/oco/tutorials/OCO-tutorial-part1.pdf" aria-label="ICML 2016 Part 1 slides (PDF)">Slides (PDF)</a></div>
+      </div>
+      <div class="row">
+        <div><span class="num">Part 2</span><div>Beyond gradient descent
+          <p>When does curvature give logarithmic regret? We study the online Newton step, regularization, perturbations and AdaGrad, then consider bandit feedback and projection-free methods.</p>
+        </div></div>
+        <div class="links"><a href="/oco/tutorials/OCO-tutorial-part2.pdf" aria-label="ICML 2016 Part 2 slides (PDF)">Slides (PDF)</a></div>
+      </div>
+    </section>
+  </div>
+  <section class="block wrap" id="experiments">
+    <div class="heading"><h2>Code and experiments</h2></div>
+    <p>Open a notebook in Colab, run all cells, then change a setting in the first code cell and run again. Each example generates its own data with NumPy and plots the results with Matplotlib. The Lean links cover the mathematics. The notebooks check the numerical results.</p>
+    <div class="demo">
+      <div>
+        <p class="kicker">Try it here · Chapter 3</p>
+        <h3>Can regret be negative?</h3>
+        <p>Split traffic between two servers. Each round, one is free and the other costs one. A is free 240 times and B is free 160 times. The best fixed split sends everything to A and pays 160.</p>
+        <p>Online gradient descent sees the same costs in two orders. In the paired order, A and B alternate for 320 rounds before A takes over. In the clustered order, A is free for 240 rounds before B takes over. Following long runs can beat every fixed split.</p>
+        <p><a href="#online-gradient-descent">Explore the gradient descent notebook</a></p>
+      </div>
+      <figure id="routing" class="plot">
+        <figcaption>Cumulative regret against the best fixed split so far</figcaption>
+        <div class="legend">
+          <span>Paired <b id="value-paired">+18.79</b></span>
+          <span>Clustered <b id="value-clustered">−151.16</b></span>
+        </div>
+        <svg viewBox="0 0 424 208" role="img" aria-labelledby="plot-title plot-desc">
+          <title id="plot-title">Regret over 400 rounds of online routing</title>
+          <desc id="plot-desc">At round 400, regret reaches 18.79 for paired costs and minus 151.16 for clustered costs. The orders differ only in timing.</desc>
+          <g stroke="#44636b" stroke-width="1" fill="none">
+            <path d="M52 40H408 M52 85H408 M52 130H408 M52 175H408"/>
+            <path d="M52 40H408" stroke="#96b0b6"/>
+          </g>
+          <g fill="#d2e4e5" font-size="14" font-family="system-ui,sans-serif">
+            <g text-anchor="end"><text x="44" y="45">0</text><text x="44" y="90">−50</text><text x="44" y="135">−100</text><text x="44" y="180">−150</text></g>
+            <g text-anchor="middle"><text x="52" y="203">0</text><text x="141" y="203">100</text><text x="230" y="203">200</text><text x="319" y="203">300</text><text x="408" y="203">400</text></g>
+          </g>
+          <g stroke-width="2.7" fill="none" stroke-linejoin="round">
+            <path id="path-paired" stroke="#89e8cc" d="M52 40 L52.89 39.55 L53.78 39.55 L54.67 38.91 L55.56 39.03 L56.45 38.46 L57.34 38.63 L58.23 38.10 L59.12 38.29 L60.90 37.99 L69.80 36.81 L78.70 35.91 L87.60 35.14 L96.50 34.47 L105.40 33.86 L114.30 33.30 L123.20 32.79 L132.10 32.30 L141.00 31.83 L149.90 31.40 L158.80 30.98 L167.70 30.57 L176.60 30.19 L185.50 29.81 L194.40 29.45 L203.30 29.10 L212.20 28.76 L221.10 28.43 L230.00 28.11 L238.90 27.79 L247.80 27.49 L256.70 27.19 L262.04 27.01 L262.93 26.62 L263.82 26.95 L264.71 26.57 L265.60 26.89 L266.49 26.51 L267.38 26.83 L268.27 26.45 L269.16 26.78 L270.05 26.39 L270.94 26.72 L271.83 26.33 L272.72 26.66 L273.61 26.28 L274.50 26.60 L275.39 26.22 L276.28 26.55 L277.17 26.16 L278.06 26.49 L278.95 26.11 L279.84 26.43 L280.73 26.05 L281.62 26.38 L282.51 26.00 L283.40 26.32 L284.29 25.94 L285.18 26.27 L292.30 26.05 L301.20 25.78 L310.10 25.51 L319.00 25.25 L327.90 24.99 L335.02 24.79 L335.91 24.40 L336.80 24.74 L337.69 24.35 L338.58 24.02 L339.47 23.74 L340.36 23.51 L341.25 23.33 L342.14 23.20 L343.03 23.12 L343.92 23.09 L344.81 23.09 L345.70 23.09 L346.59 23.09 L347.48 23.09 L348.37 23.09 L349.26 23.09 L350.15 23.09 L351.04 23.09 L351.93 23.09 L352.82 23.09 L353.71 23.09 L354.60 23.09 L355.49 23.09 L356.38 23.09 L357.27 23.09 L363.50 23.09 L372.40 23.09 L381.30 23.09 L390.20 23.09 L399.10 23.09 L408.00 23.09"/>
+            <path id="path-clustered" stroke="#ffba84" stroke-dasharray="7 4" d="M52 40 L52.89 39.55 L53.78 39.55 L54.67 39.55 L55.56 39.55 L56.45 39.55 L57.34 39.55 L58.23 39.55 L59.12 39.55 L60.90 39.55 L69.80 39.55 L78.70 39.55 L87.60 39.55 L96.50 39.55 L105.40 39.55 L114.30 39.55 L123.20 39.55 L132.10 39.55 L141.00 39.55 L149.90 39.55 L158.80 39.55 L167.70 39.55 L176.60 39.55 L185.50 39.55 L194.40 39.55 L203.30 39.55 L212.20 39.55 L221.10 39.55 L230.00 39.55 L238.90 39.55 L247.80 39.55 L256.70 39.55 L262.04 39.55 L262.93 39.55 L263.82 39.55 L264.71 39.55 L265.60 39.55 L266.49 39.55 L267.38 39.61 L268.27 39.72 L269.16 39.90 L270.05 40.13 L270.94 40.42 L271.83 40.76 L272.72 41.17 L273.61 41.63 L274.50 42.14 L275.39 42.72 L276.28 43.35 L277.17 44.04 L278.06 44.78 L278.95 45.58 L279.84 46.44 L280.73 47.34 L281.62 48.24 L282.51 49.14 L283.40 50.04 L284.29 50.94 L285.18 51.84 L292.30 59.04 L301.20 68.04 L310.10 77.04 L319.00 86.04 L327.90 95.04 L335.02 102.24 L335.91 103.14 L336.80 104.04 L337.69 104.94 L338.58 105.84 L339.47 106.74 L340.36 107.64 L341.25 108.54 L342.14 109.44 L343.03 110.34 L343.92 111.24 L344.81 112.14 L345.70 113.04 L346.59 113.94 L347.48 114.84 L348.37 115.74 L349.26 116.64 L350.15 117.54 L351.04 118.44 L351.93 119.34 L352.82 120.24 L353.71 121.14 L354.60 122.04 L355.49 122.94 L356.38 123.84 L357.27 124.74 L363.50 131.04 L372.40 140.04 L381.30 149.04 L390.20 158.04 L399.10 167.04 L408.00 176.04"/>
+          </g>
+          <g id="marker" visibility="hidden">
+            <path d="M0 12V184" stroke="#d2e4e5" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle id="point-paired" r="4" fill="#89e8cc" stroke="#10313e"/>
+            <circle id="point-clustered" r="4" fill="#ffba84" stroke="#10313e"/>
+          </g>
+        </svg>
+        <div class="adjust" hidden>
+          <label for="round">Round</label>
+          <input id="round" type="range" min="1" max="400" value="400" step="1">
+          <output for="round">400</output>
+        </div>
+      </figure>
+    </div>
+    <article class="row notebook" id="multiplicative-weights">
+      <div>
+        <span class="num">01</span>
+        <div>
+          <h3>Multiplicative weights</h3>
+          <p>Three experts predict rain. Can Hedge keep up with the best fixed forecaster when the seasons change?</p>
+          <div class="study-links">
+            <a href="https://arxiv.org/pdf/1909.05207v4#page=25" aria-label="Read Chapter 1 in the OCO book">Chapter 1</a>
+            <a href="/LeanRegret/#oco-t1.5" aria-label="Lean proof of Theorem 1.5 for Multiplicative weights">Lean · Theorem 1.5</a>
+          </div>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://colab.research.google.com/github/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/multiplicative-weights.ipynb" aria-label="Open Multiplicative weights in Colab">Open in Colab</a>
+        <a href="https://github.com/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/multiplicative-weights.ipynb" aria-label="View Multiplicative weights on GitHub">GitHub</a>
+      </div>
+    </article>
+    <article class="row notebook" id="online-gradient-descent">
+      <div>
+        <span class="num">02</span>
+        <div>
+          <h3>Online gradient descent</h3>
+          <p>Split traffic between two servers. Compare three orderings of the same costs and see when a projection changes the next decision.</p>
+          <div class="study-links">
+            <a href="https://arxiv.org/pdf/1909.05207v4#page=65" aria-label="Read Chapter 3 in the OCO book">Chapter 3</a>
+            <a href="/LeanRegret/#oco-t3.1" aria-label="Lean proof of Theorem 3.1 for Online gradient descent">Lean · Theorem 3.1</a>
+          </div>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://colab.research.google.com/github/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/online-gradient-descent.ipynb" aria-label="Open Online gradient descent in Colab">Open in Colab</a>
+        <a href="https://github.com/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/online-gradient-descent.ipynb" aria-label="View Online gradient descent on GitHub">GitHub</a>
+      </div>
+    </article>
+    <article class="row notebook" id="adagrad">
+      <div>
+        <span class="num">03</span>
+        <div>
+          <h3>AdaGrad</h3>
+          <p>One prediction counts 40 times as much as the other. Compare a shared step size with a separate step for each coordinate.</p>
+          <div class="study-links">
+            <a href="https://arxiv.org/pdf/1909.05207v4#page=93" aria-label="Read Chapter 5 in the OCO book">Chapter 5</a>
+            <a href="/LeanRegret/#oco-t5.12" aria-label="Lean proof of Theorem 5.12 for AdaGrad">Lean · Theorem 5.12</a>
+          </div>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://colab.research.google.com/github/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/adagrad.ipynb" aria-label="Open AdaGrad in Colab">Open in Colab</a>
+        <a href="https://github.com/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/adagrad.ipynb" aria-label="View AdaGrad on GitHub">GitHub</a>
+      </div>
+    </article>
+    <article class="row notebook" id="bandits">
+      <div>
+        <span class="num">04</span>
+        <div>
+          <h3>Bandit feedback</h3>
+          <p>What if you see only the chosen server’s response? Compare EXP3 with Hedge and measure the cost of missing feedback.</p>
+          <div class="study-links">
+            <a href="https://arxiv.org/pdf/1909.05207v4#page=123" aria-label="Read Chapter 6 in the OCO book">Chapter 6</a>
+            <a href="/LeanRegret/#oco-t6.3" aria-label="Lean proof of Lemma 6.3 for Bandit feedback">Lean · Lemma 6.3</a>
+          </div>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://colab.research.google.com/github/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/bandits.ipynb" aria-label="Open Bandit feedback in Colab">Open in Colab</a>
+        <a href="https://github.com/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/bandits.ipynb" aria-label="View Bandit feedback on GitHub">GitHub</a>
+      </div>
+    </article>
+    <article class="row notebook" id="games">
+      <div>
+        <span class="num">05</span>
+        <div>
+          <h3>Learning in zero-sum games</h3>
+          <p>Two players tie in expectation at every round of weighted rock–paper–scissors. Can either gain by changing strategy?</p>
+          <div class="study-links">
+            <a href="https://arxiv.org/pdf/1909.05207v4#page=159" aria-label="Read Chapter 8 in the OCO book">Chapter 8</a>
+            <a href="/LeanRegret/#oco-t8.3" aria-label="Lean proof of Theorem 8.3 for Learning in zero-sum games">Lean · Theorem 8.3</a>
+          </div>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://colab.research.google.com/github/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/games.ipynb" aria-label="Open Learning in zero-sum games in Colab">Open in Colab</a>
+        <a href="https://github.com/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/games.ipynb" aria-label="View Learning in zero-sum games on GitHub">GitHub</a>
+      </div>
+    </article>
+    <article class="row notebook" id="fpl">
+      <div>
+        <span class="num">06</span>
+        <div>
+          <h3>Follow the Perturbed Leader</h3>
+          <p>Choose six of 24 items with a sorting oracle. Can random perturbations stop the learner from chasing yesterday’s winner?</p>
+          <div class="study-links">
+            <a href="https://arxiv.org/pdf/1909.05207v4#page=239" aria-label="Read Chapter 14 in the OCO book">Chapter 14</a>
+            <a href="/LeanRegret/#oco-t14.2" aria-label="Lean proof of Theorem 14.2 for Follow the Perturbed Leader">Lean · Theorem 14.2</a>
+          </div>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://colab.research.google.com/github/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/fpl.ipynb" aria-label="Open Follow the Perturbed Leader in Colab">Open in Colab</a>
+        <a href="https://github.com/eladhazan/eladhazan.github.io/blob/master/oco/tutorials/notebooks/fpl.ipynb" aria-label="View Follow the Perturbed Leader on GitHub">GitHub</a>
+      </div>
+    </article>
+  </section>
+  <section class="block wrap" id="references">
+    <div class="heading"><h2>Bibliography</h2><button hidden type="button" aria-controls="references">Expand all</button></div>
+    <p>Selected readings for the tutorials and <a href="/oco/">Version 3.0 of the book</a>, organized by chapter. Expand a topic to find the chapter, its Lean proofs and the papers behind the results.</p>
+    <details id="reading-1">
+      <summary><span class="num">01</span>Expert advice and multiplicative weights</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=25">Read Chapter 1</a>
+          <a href="/LeanRegret/#oco-chapter-1" aria-label="Lean proofs for Chapter 1">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="/oco/">Introduction to Online Convex Optimization</a><small>Elad Hazan · Version 3.0, 2026</small></li>
+          <li><a href="https://theoryofcomputing.org/articles/v008a006/">The Multiplicative Weights Update Method: a Meta-Algorithm and Applications</a><small>S. Arora, E. Hazan and S. Kale</small></li>
+          <li><a href="https://ece.iisc.ac.in/~aditya/E1245_Online_Prediction_Learning_F2015/Shalev-Shwartz-OLsurvey.pdf">Online Learning and Online Convex Optimization</a><small>S. Shalev-Shwartz</small></li>
+          <li><a href="https://www.cse.iitb.ac.in/~cs709/notes/readingAssignment/RegretMinimisation.pdf">The convex optimization approach to regret minimization</a><small>E. Hazan</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-2">
+      <summary><span class="num">02</span>Convex optimization and first-order methods</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=41">Read Chapter 2</a>
+          <a href="/LeanRegret/#oco-chapter-2" aria-label="Lean proofs for Chapter 2">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://web.stanford.edu/~boyd/cvxbook/">Convex Optimization</a><small>Stephen Boyd and Lieven Vandenberghe · Cambridge University Press, 2004</small></li>
+          <li><a href="https://web.engr.oregonstate.edu/~huanlian/teaching/ML/2020spring/extra/Pegasos-2011.pdf">Pegasos: primal estimated sub-gradient solver for SVM</a><small>Shai Shalev-Shwartz, Yoram Singer, Nathan Srebro, Andrew Cotter · Math. Program. 127(1): 3-30 (2011)</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-3">
+      <summary><span class="num">03</span>Online gradient descent and lower bounds</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=65">Read Chapter 3</a>
+          <a href="/LeanRegret/#oco-chapter-3" aria-label="Lean proofs for Chapter 3">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://www.cs.cmu.edu/~maz/publications/ICML03.pdf">Online Convex Programming and Generalized Infinitesimal Gradient Ascent</a><small>Martin Zinkevich · ICML 2003: 928-936</small></li>
+          <li><a href="https://web.eecs.umich.edu/~jabernet/111-Abernethy.pdf">Optimal strategies and minimax lower bounds for online convex games</a><small>Jacob Abernethy, Peter L. Bartlett, Alexander Rakhlin, and Ambuj Tewari · In Proceedings of the 21st Annual Conference on Learning Theory (COLT 2008), pages 415-423</small></li>
+          <li><a href="https://www.jmlr.org/papers/v15/hazan14a.html">Beyond the regret minimization barrier: optimal algorithms for stochastic strongly-convex optimization</a><small>Elad Hazan, Satyen Kale · Journal of Machine Learning Research 15(1): 2489-2512 (2014)</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-4">
+      <summary><span class="num">04</span>Second-order methods and logarithmic regret</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=77">Read Chapter 4</a>
+          <a href="/LeanRegret/#oco-chapter-4" aria-label="Lean proofs for Chapter 4">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://gwern.net/doc/statistics/decision/2007-hazan.pdf">Logarithmic regret algorithms for online convex optimization</a><small>Elad Hazan, Amit Agarwal, Satyen Kale · Machine Learning 69(2-3): 169-192 (2007)</small></li>
+          <li><a href="https://isl.stanford.edu/~cover/papers/universal_portfolios.pdf">Universal Portfolios</a><small>Thomas M. Cover · Mathematical Finance 1, 1991</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-5">
+      <summary><span class="num">05</span>Regularization, mirror descent and AdaGrad</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=93">Read Chapter 5</a>
+          <a href="/LeanRegret/#oco-chapter-5" aria-label="Lean proofs for Chapter 5">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://home.ttic.edu/~shai/papers/ShalevSi07_mlj.pdf">A primal-dual perspective of online learning algorithms</a><small>Shai Shalev-Shwartz, Yoram Singer · Machine Learning 69(2-3): 115-142 (2007)</small></li>
+          <li><a href="https://proceedings.mlr.press/v15/mcmahan11b.html">Follow-the-Regularized-Leader and Mirror Descent: Equivalence Theorems and L1 Regularization</a><small>H. Brendan McMahan · AISTATS 2011: 525-533</small></li>
+          <li><a href="https://www.jmlr.org/papers/v12/duchi11a.html">Adaptive Subgradient Methods for Online Learning and Stochastic Optimization</a><small>John C. Duchi, Elad Hazan, Yoram Singer · Journal of Machine Learning Research 12: 2121-2159 (2011)</small></li>
+          <li><a href="https://arxiv.org/abs/1002.4908">Adaptive Bound Optimization for Online Convex Optimization</a><small>H. Brendan McMahan, Matthew J. Streeter · COLT 2010: 244-256</small></li>
+          <li><a href="https://www.learningtheory.org/colt2008/papers/46-Hazan.pdf">Extracting Certainty from Uncertainty: Regret Bounded by Variation in Costs</a><small>Elad Hazan and Satyen Kale · COLT 2008</small></li>
+          <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/2005-Efficient_Algorithms_for_Online_Decision_Problems.pdf">Efficient algorithms for online decision problems</a><small>Adam Tauman Kalai, Santosh Vempala · J. Comput. Syst. Sci. 71(3): 291-307 (2005)</small></li>
+          <li><a href="https://proceedings.mlr.press/v35/abernethy14.html">Online Linear Optimization via Smoothing</a><small>Jacob Abernethy, Chansoo Lee, Abhinav Sinha, Ambuj Tewari · COLT 2014: 807-823</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-6">
+      <summary><span class="num">06</span>Bandit feedback and exploration</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=123">Read Chapter 6</a>
+          <a href="/LeanRegret/#oco-chapter-6" aria-label="Lean proofs for Chapter 6">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://arxiv.org/abs/1204.5721">Regret Analysis of Stochastic and Nonstochastic Multi-armed Bandit Problems</a><small>S. Bubeck and N. Cesa-Bianchi</small></li>
+          <li><a href="https://homepages.math.uic.edu/~lreyzin/papers/auer02.pdf">The Nonstochastic Multiarmed Bandit Problem</a><small>Peter Auer, Nicolò Cesa-Bianchi, Yoav Freund, Robert E. Schapire · SIAM J. Comput. 32(1): 48-77 (2002)</small></li>
+          <li><a href="https://www.cs.cornell.edu/courses/cs683/2007sp/papers/OLSP.pdf">Online linear optimization and adaptive routing</a><small>Baruch Awerbuch, Robert Kleinberg · J. Comput. Syst. Sci. 74(1): 97-114 (2008)</small></li>
+          <li><a href="https://jmlr.org/papers/v11/audibert10a.html">Regret Bounds and Minimax Policies under Partial Monitoring</a><small>Jean-Yves Audibert, Sébastien Bubeck · Journal of Machine Learning Research 11: 2785-2836 (2010)</small></li>
+          <li><a href="https://proceedings.neurips.cc/paper_files/paper/2007/file/bf62768ca46b6c3b5bea9515d1a1fc45-Paper.pdf">The Price of Bandit Information for Online Optimization</a><small>Varsha Dani, Thomas P. Hayes, Sham Kakade · NIPS 2007: 345-352</small></li>
+          <li><a href="https://www.mit.edu/~rakhlin/papers/ieee_interior_point.pdf">Interior-Point Methods for Full-Information and Bandit Online Learning</a><small>Jacob Abernethy, Elad Hazan, Alexander Rakhlin · IEEE Trans. Information Theory 58(7): 4164-4175 (2012)</small></li>
+          <li><a href="https://proceedings.mlr.press/v23/bubeck12a.html">Towards Minimax Policies for Online Linear Optimization with Bandit Feedback</a><small>Sébastien Bubeck, Nicolò Cesa-Bianchi, Sham M. Kakade · COLT 2012: 41.1-41.14</small></li>
+          <li><a href="https://arxiv.org/abs/cs/0408007">Online convex optimization in the bandit setting: gradient descent without a gradient</a><small>Abraham Flaxman, Adam Tauman Kalai, H. Brendan McMahan · SODA 2005: 385-394</small></li>
+          <li><a href="https://proceedings.mlr.press/v49/bubeck16.html">Multi-scale exploration of convex functions and bandit convex optimization</a><small>Sébastien Bubeck, Ronen Eldan · COLT 2016</small></li>
+          <li><a href="https://arxiv.org/abs/1607.03084">Kernel-based Methods for Bandit Convex Optimization</a><small>Sébastien Bubeck, Ronen Eldan and Yin Tat Lee · STOC 2017</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-7">
+      <summary><span class="num">07</span>Projection-free algorithms</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=143">Read Chapter 7</a>
+          <a href="/LeanRegret/#oco-chapter-7" aria-label="Lean proofs for Chapter 7">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://ideas.repec.org/a/wly/navlog/v3y1956i1-2p95-110.html">An Algorithm for Quadratic Programming</a><small>Marguerite Frank and Philip Wolfe · Naval Research Logistics Quarterly 3, 1956</small></li>
+          <li><a href="https://arxiv.org/abs/1206.4657">Projection-free Online Learning</a><small>Elad Hazan, Satyen Kale · ICML 2012</small></li>
+          <li><a href="https://sites.google.com/view/dangarber/home/publications#:~:text=Playing%20Non-linear%20Games%20with%20Linear%20Oracles">Playing Non-linear Games with Linear Oracles</a><small>Dan Garber and Elad Hazan · FOCS 2013 · Author’s publication list</small></li>
+          <li><a href="https://arxiv.org/abs/1301.4666">A Linearly Convergent Conditional Gradient Algorithm with Applications to Online and Stochastic Optimization</a><small>Dan Garber and Elad Hazan · SIAM Journal on Optimization 26, 2016</small></li>
+          <li><a href="https://proceedings.mlr.press/v125/hazan20a.html">Faster Projection-free Online Learning</a><small>Elad Hazan and Edgar Minasyan · COLT 2020</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-8">
+      <summary><span class="num">08</span>Games, duality and regret</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=159">Read Chapter 8</a>
+          <a href="/LeanRegret/#oco-chapter-8" aria-label="Lean proofs for Chapter 8">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://cseweb.ucsd.edu/~yfreund/papers/games_long.pdf">Adaptive Game Playing Using Multiplicative Weights</a><small>Yoav Freund and Robert E. Schapire · Games and Economic Behavior 29, 1999</small></li>
+          <li><a href="https://adler.ieor.berkeley.edu/ilans_pubs/lp_zsg_2012.pdf">The Equivalence of Linear Programs and Zero-Sum Games</a><small>Ilan Adler · International Journal of Game Theory 42, 2013</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-9">
+      <summary><span class="num">09</span>Generalization and sample compression</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=171">Read Chapter 9</a>
+          <a href="/LeanRegret/#oco-chapter-9" aria-label="Lean proofs for Chapter 9">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://home.ttic.edu/~karthik/lecnotes.pdf">Statistical Learning Theory and Sequential Prediction</a><small>Alexander Rakhlin and Karthik Sridharan · Lecture notes</small></li>
+          <li><a href="https://proceedings.neurips.cc/paper_files/paper/2001/file/01931a6925d3de09e5f87419d9d55055-Paper.pdf">On the Generalization Ability of On-Line Learning Algorithms</a><small>Nicolò Cesa-Bianchi, Alex Conconi and Claudio Gentile · NIPS 2001</small></li>
+          <li><a href="https://arxiv.org/abs/1503.06960">Sample Compression Schemes for VC Classes</a><small>Shay Moran and Amir Yehudayoff · Journal of the ACM 63, 2016</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-10">
+      <summary><span class="num">10</span>Learning in changing environments</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=189">Read Chapter 10</a>
+          <a href="/LeanRegret/#oco-chapter-10" aria-label="Lean proofs for Chapter 10">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://mwarmuth.bitbucket.io/pubs/J39.pdf">Tracking the Best Expert</a><small>Mark Herbster and Manfred K. Warmuth · Machine Learning 32, 1998</small></li>
+          <li><a href="https://proceedings.mlr.press/v37/daniely15.html">Strongly Adaptive Online Learning</a><small>Amit Daniely, Alon Gonen and Shai Shalev-Shwartz · ICML 2015</small></li>
+          <li><a href="https://proceedings.mlr.press/v211/gradu23a.html">Adaptive Regret for Control of Time-Varying Dynamics</a><small>Paula Gradu, Elad Hazan and Edgar Minasyan · L4DC 2023</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-11">
+      <summary><span class="num">11</span>Boosting and regret</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=205">Read Chapter 11</a>
+          <a href="/LeanRegret/#oco-chapter-11" aria-label="Lean proofs for Chapter 11">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://cseweb.ucsd.edu/~yfreund/papers/adaboost.pdf">A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</a><small>Yoav Freund and Robert E. Schapire · Journal of Computer and System Sciences 55, 1997</small></li>
+          <li><a href="https://penguinrandomhouselibrary.com/book/?isbn=9780262526036">Boosting: Foundations and Algorithms</a><small>Robert E. Schapire and Yoav Freund · MIT Press, 2012</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-12">
+      <summary><span class="num">12</span>Online boosting</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=215">Read Chapter 12</a>
+          <a href="/LeanRegret/#oco-chapter-12" aria-label="Lean proofs for Chapter 12">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://proceedings.mlr.press/v37/beygelzimer15.html">Optimal and Adaptive Algorithms for Online Boosting</a><small>Alina Beygelzimer, Satyen Kale and Haipeng Luo · ICML 2015</small></li>
+          <li><a href="https://arxiv.org/abs/2003.01150">Online Agnostic Boosting via Regret Minimization</a><small>Nataly Brukhim, Xinyi Chen, Elad Hazan and Shay Moran · NeurIPS 2020</small></li>
+          <li><a href="https://proceedings.mlr.press/v139/hazan21a.html">Boosting for Online Convex Optimization</a><small>Elad Hazan and Karan Singh · ICML 2021</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-13">
+      <summary><span class="num">13</span>Blackwell approachability</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=227">Read Chapter 13</a>
+          <a href="/LeanRegret/#oco-chapter-13" aria-label="Lean proofs for Chapter 13">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://msp.org/pjm/1956/6-1/pjm-v6-n1-p01-s.pdf">An Analog of the Minimax Theorem for Vector Payoffs</a><small>David Blackwell · Pacific Journal of Mathematics 6, 1956</small></li>
+          <li><a href="https://proceedings.mlr.press/v19/abernethy11b.html">Blackwell Approachability and No-Regret Learning Are Equivalent</a><small>Jacob Abernethy, Peter L. Bartlett and Elad Hazan · COLT 2011</small></li>
+          <li><a href="https://www.jmlr.org/papers/v17/15-339.html">An Online Convex Optimization Approach to Blackwell’s Approachability</a><small>Nahum Shimkin · Journal of Machine Learning Research 17, 2016</small></li>
+        </ul>
+      </div>
+    </details>
+    <details id="reading-14">
+      <summary><span class="num">14</span>Regret minimization with an oracle</summary>
+      <div class="readings">
+        <div class="study-links">
+          <a href="https://arxiv.org/pdf/1909.05207v4#page=239">Read Chapter 14</a>
+          <a href="/LeanRegret/#oco-chapter-14" aria-label="Lean proofs for Chapter 14">Lean proofs</a>
+        </div>
+        <ul>
+          <li><a href="https://arxiv.org/abs/1504.02089">The computational power of optimization in online learning</a><small>Elad Hazan, Tomer Koren · STOC 2016: 128-141</small></li>
+          <li><a href="https://arxiv.org/abs/1611.01688">Oracle-Efficient Online Learning and Auction Design</a><small>Miroslav Dudík, Nika Haghtalab, Haipeng Luo, Robert E. Schapire, Vasilis Syrgkanis and Jennifer Wortman Vaughan · FOCS 2017</small></li>
+          <li><a href="https://proceedings.mlr.press/v99/agarwal19a.html">Learning in Non-convex Games with an Optimization Oracle</a><small>Naman Agarwal, Alon Gonen and Elad Hazan · COLT 2019</small></li>
+          <li><a href="https://proceedings.mlr.press/v117/suggala20a.html">Online Non-Convex Learning: Following the Perturbed Leader Is Optimal</a><small>Arun Sai Suggala and Praneeth Netrapalli · ALT 2020</small></li>
+          <li><a href="https://proceedings.mlr.press/v65/cesa-bianchi17a.html">Algorithmic Chaining and the Role of Partial Feedback in Online Nonparametric Learning</a><small>Nicolò Cesa-Bianchi, Pierre Gaillard, Claudio Gentile and Sébastien Gerchinovitz · COLT 2017</small></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <section class="block wrap" id="courses">
+    <div class="heading"><h2>Related courses</h2></div>
+    <p>For lecture materials, see <a href="/cos511/">Princeton COS 511 · Theoretical Machine Learning</a>. The 2016 tutorial also recommended the following courses.</p>
+    <ul>
+      <li><a href="https://www.cs.cornell.edu/Courses/cs6783/2015fa/">Machine Learning Theory</a> · Cornell, Sridharan</li>
+      <li>Online Learning · University of Washington, Dekel and McMahan</li>
+      <li><a href="https://bcourses.berkeley.edu/courses/1409209">Statistical Learning Theory B</a> · UC Berkeley, Bartlett</li>
+      <li><a href="https://www.cs.princeton.edu/courses/archive/spring16/cos511/">Theoretical Machine Learning</a> · Princeton, Hazan</li>
+      <li><a href="https://home.ttic.edu/~nati/Teaching/TTIC31070/2015/">Convex Optimization</a> · TTI Chicago, Srebro</li>
+      <li>Advanced Course in Machine Learning · Hebrew University, Shalev-Shwartz</li>
+      <li>Online Learning · University of Alberta, Szepesvári and György</li>
+    </ul>
+  </section>
 </main>
 <footer class="wrap"><a href="/">Elad Hazan</a> <a href="/#books-and-surveys">Books and surveys</a> <a href="/teaching/">Teaching</a> <a href="#top">Back to top</a></footer>
 </body></html>
