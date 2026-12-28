@@ -164,7 +164,7 @@
   // Absolute PDF page numbers include front matter.
   const editions = {
     control: {url: "/control/Online-Control-v1.3.pdf", pages: [19, 31, 43, 59, 69, 81, 89, 99, 109, 123, 133, 147, 159, 173, 183, 191]},
-    oco: {url: "https://arxiv.org/pdf/1909.05207v4", pages: [25, 41, 65, 77, 93, 123, 143, 159, 171, 189, 205, 215, 227, 239]},
+    oco: {url: "/oco/OCO-v3.0.pdf", pages: [25, 41, 65, 77, 93, 123, 143, 159, 171, 189, 205, 215, 227, 239]},
     optml: {url: "/optml/OptML-v1.0.pdf", pages: [11, 19, 31, 39, 51, 67, 77, 83, 87, 97, 107]}
   };
   const chapters = [];
@@ -182,7 +182,7 @@
       if (edition) links.append(link("Read chapter", edition.url + "#page=" + edition.pages[i], "ext"));
       links.append(link("Chapter link", "#" + details.id));
       if (key === "control") {
-        const notes = i < 5 ? "OnlineControlFoundations.md" : "OnlineControl.md";
+        const notes = "OnlineControl.md#" + (n === "A" ? "appendix-a" : "chapter-" + n);
         links.append(link("Proofs and scope", source + "docs/" + notes, "ext"));
       } else links.append(key === "oco"
         ? link("Chapter guide", source + "docs/LeanOCO/" + guide, "ext")

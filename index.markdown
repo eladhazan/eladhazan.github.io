@@ -32,7 +32,7 @@ See [research](/research/), [bio and CV](/bio/), and our [group webpage and blog
 - [Optimization for Machine Learning](/optml/) · [Lean proofs](/LeanRegret/#optml)
 - [Introduction to Online Control](/control/) · with Karan Singh · [Lean proofs](/LeanRegret/#control)
 
-[LeanRegret](/LeanRegret/) · A Lean 4 library for optimization and online learning · [GitHub](https://github.com/eladhazan/LeanRegret)
+[LeanRegret](/LeanRegret/) · A Lean 4 library for optimization, online learning and control · [GitHub](https://github.com/eladhazan/LeanRegret)
 
 ---
 

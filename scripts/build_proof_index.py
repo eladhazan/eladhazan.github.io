@@ -159,38 +159,33 @@ CONTROL = [
 
 
 def control_catalog(root):
-    # Chapters 1–5 have a separate index, with an additional page column.
     chapters = [{"title": title, "items": []} for title in CONTROL]
     anchors = set()
     exercises = {}
-    for filename in ("OnlineControlFoundations.md", "OnlineControl.md"):
-        path = root / "docs" / filename
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if not line.startswith("|") or ".lean#L" not in line:
-                continue
-            label, note, links = [s.strip() for s in line.strip("|").split("|")][-3:]
-            label = label.replace("Ex. ", "Exercise ")
-            note = note.replace(r"$\pi P=\pi$", "πP = π")
-            if label == "Grid example":
-                chapter = 13
-            elif label.startswith("A."):
-                chapter = len(chapters)
-            else:
-                chapter = int(re.search(r"\d+", label)[0])
-            refs = proofs(links, root)
-            if refs[0][0] in anchors:
-                raise ValueError(f"Duplicate Control permalink for {label}")
-            anchors.add(refs[0][0])
-            if label.startswith("Exercise "):
-                exercises[label] = refs
-            else:
-                # Joint theorem/exercise notes stay with their theorem.
-                chapters[chapter-1]["items"].append([label.split(" and Exercise ")[0], note, refs])
+    path = root / "docs" / "OnlineControl.md"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|") or ".lean#L" not in line:
+            continue
+        label, note, links = [s.strip() for s in line.strip("|").split("|")]
+        label = label.replace("Ex. ", "Exercise ")
+        note = note.replace(r"$\pi P=\pi$", "πP = π")
+        if label.startswith("A."):
+            chapter = len(chapters)
+        else:
+            chapter = int(re.search(r"\d+", label)[0])
+        refs = proofs(links, root)
+        if refs[0][0] in anchors:
+            raise ValueError(f"Duplicate Control permalink for {label}")
+        anchors.add(refs[0][0])
+        if label.startswith("Exercise "):
+            exercises[label] = refs
+        else:
+            # Joint theorem/exercise notes stay with their theorem.
+            chapters[chapter-1]["items"].append([label.split(" and Exercise ")[0], note, refs])
     if any(not ch["items"] for ch in chapters) or len(anchors) != 88:
         raise ValueError("Review changed Control coverage or chapter boundaries")
 
-    # The complete guide supersedes the exercise selections above. Keep the old
-    # permalinks and any useful proofs that appear only in the selections.
+    # Include every exercise once and merge in any supporting proofs from the book.
     guide = (root / "docs" / "ControlSolutions.md").read_text(encoding="utf-8")
     seen = set()
     for section in re.split(r'(?m)^<a name="ex-', guide)[1:]:
@@ -312,7 +307,7 @@ def release_pages(root, index, revision, js, data, index_only=False):
         revision = subprocess.check_output(
             ["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     if not re.fullmatch("[a-f0-9]{40}", revision):
-        raise ValueError("Use the full release commit SHA")
+        raise ValueError("Use the full verified commit SHA")
     version = re.search(r'^version = "([0-9.]+)"', (root / "lakefile.toml").read_text(), re.M)[1]
 
     def anchor(match):
@@ -335,16 +330,12 @@ def release_pages(root, index, revision, js, data, index_only=False):
         html = re.sub(r"(?<=LeanRegret/blob/)[a-f0-9]{40}|(?<=LeanRegret/tree/)[a-f0-9]{40}", revision, html)
         if path.parent == index:
             html = re.sub(r'data-revision="[a-f0-9]{40}"', f'data-revision="{revision}"', html)
-            # Link the badge to release notes. Pin the proof index to the exact commit.
-            badge = (f'<a class="version" href="https://github.com/eladhazan/LeanRegret/releases/tag/v{version}" '
-                     f'aria-label="LeanRegret release v{version}">v{version}</a>')
-            html, count = re.subn(r'<a class="version"[^>]*>[^<]+</a>', badge, html)
-            if count != 1:
-                raise ValueError("Expected one LeanRegret release badge")
-            html, pins = re.subn(r'rev = "v[0-9.]+"', f'rev = "v{version}"', html)
+            # The installation snippet, citation, proof links and PDFs use one commit.
+            html, pins = re.subn(r'rev = "[a-f0-9]{40}"', f'rev = "{revision}"', html)
             if pins != 1:
                 raise ValueError("Expected one Lake dependency pin")
-            # Keep BibTeX and the human-readable citation aligned with the Lake pin.
+            html = re.sub(r'(?<=class="version">)v[0-9.]+', f'v{version}', html)
+            # Keep the package version in the citation.
             old_version = re.search(r'<span id="cite-version">([0-9.]+)</span>', html)[1]
             year = re.search(r'<span id="cite-year">(\d{4})</span>', html)[1]
             if version != old_version:
@@ -356,7 +347,7 @@ def release_pages(root, index, revision, js, data, index_only=False):
             start = html.index('<code id="leanregret-bib">')
             end = html.index('</code>', start)
             citation = re.sub(r'(?<=year = \{)\d{4}', year, html[start:end])
-            citation = re.sub(r'(?<=Version )[0-9.]+|(?<=releases/tag/v)[0-9.]+', version, citation)
+            citation = re.sub(r'(?<=Version )[0-9.]+', version, citation)
             html = html[:start] + citation + html[end:]
             html = re.sub(r'(?<=revision )[a-f0-9]{7}(?=</a>)', revision[:7], html)
             html = re.sub(r'/blob/[a-f0-9]{40}/([\w/]+\.lean)#L\d+"[^>]*>(?:<code>)?([\w. ]+)', anchor, html)

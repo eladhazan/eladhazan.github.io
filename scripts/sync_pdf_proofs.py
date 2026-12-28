@@ -2,9 +2,9 @@
 """Prepare the six book and solution PDFs for the next build.
 
 Keep full Git clones of LeanRegret and the six source repos in one directory.
-Fetch LeanRegret's tags, then run from the website repository, for example
+From the website repository run
 
-    python3 scripts/sync_pdf_proofs.py /path/to/checkouts v1.4.0
+    python3 scripts/sync_pdf_proofs.py /path/to/checkouts HEAD
 
 The dry run checks the original declarations and previews changes. Repeat
 with --write to update the TeX sources locally. Review the diff, rebuild the
@@ -112,18 +112,18 @@ def update(repo, tag, filename, text):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("root", type=Path)
-    parser.add_argument("tag")
+    parser.add_argument("revision", help="LeanRegret commit, branch or tag")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     repo = args.root / "LeanRegret"
-    version = f'version = "{args.tag[1:]}"'
-    if not re.fullmatch(TAG, args.tag) or version not in read(repo, args.tag, "lakefile.toml"):
-        parser.error("Choose a LeanRegret release tag matching its Lake package version.")
+    revision = subprocess.check_output(
+        ["git", "-C", repo, "rev-parse", "--verify", "--end-of-options",
+         args.revision + "^{commit}"], text=True).strip()
     pending = {}
     for name in FILES:
         path = args.root / name
         old = path.read_bytes().decode()
-        new = update(repo, args.tag, name, old)
+        new = update(repo, revision, name, old)
         if old != new:
             pending[path] = new.encode()
     # Resolve all six publications successfully before touching any source.

@@ -1,9 +1,4 @@
 (() => {
-  const cover = document.getElementById('jacket');
-  function backup() { cover.hidden = true; }
-  cover.addEventListener('error', backup);
-  if (cover.complete && !cover.naturalWidth) backup();
-
   const contents = document.getElementById('contents');
   const chapters = Array.from(contents.querySelectorAll('details'));
   const expand = document.getElementById('expand');
