@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="/assets/learning/site.css">
   <script defer src="/assets/learning/site.js"></script>
   <style>
-    #spectral {margin-top:36px;scroll-margin-top:24px}
+    #experiments ol {margin:0;padding:0}
+    #experiments .row {margin:0}
     #experiments .links a {white-space:nowrap}
     .edition .heading {align-items:baseline;gap:10px 24px}
     .edition .heading>div:first-child {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
@@ -70,7 +71,7 @@
     </div>
     <div class="row">
       <div><span class="num">Part 2</span><div>Online spectral learning and control
-        <p>We use spectral filtering to predict the behavior of linear dynamical systems under adversarial disturbances. We then explore connections to sequence modeling, neural architectures and nonlinear control. Try the <a href="#spectral">spectral notebooks</a>.</p>
+        <p>We use spectral filtering to predict the behavior of linear dynamical systems under adversarial disturbances. We then explore connections to sequence modeling, neural architectures and nonlinear control. Try <a href="#spectral">spectral control with full and partial observations</a>.</p>
         <small>Elad Hazan · Princeton University and Google DeepMind</small>
       </div></div>
       <div class="links"><a href="/control/cdc2025/cdc-part2.pdf" aria-label="CDC 2025 Part 2 slides (PDF)">Slides (PDF)</a></div>
@@ -94,7 +95,7 @@
     </div>
     <div class="row">
       <div><span class="num">Part 2</span><div>Unknown dynamics, partial observations and applications
-        <p>We study adaptive regret in changing environments, then apply the framework to controller verification and planning. The <a href="#experiments">notebooks and code</a> illustrate these ideas.</p>
+        <p>We study adaptive regret in changing environments, then apply the framework to controller verification and planning. Try the experiments on <a href="#online-control">online control</a> and <a href="#verification">controller verification</a>.</p>
       </div></div>
       <div class="links"><a href="/control/tutorials/icml2021-part2.pdf" aria-label="ICML 2021 Part 2 slides (PDF)">Slides (PDF)</a></div>
     </div>
@@ -102,41 +103,41 @@
   </div>
 <section class="block wrap" id="experiments">
   <div class="heading"><h2>Code and experiments</h2></div>
-  <p>Start with the two ICML notebooks. Run the cells in order, then replay a trajectory. The <a href="https://www.minregret.com/deluca/">DeLuca project page</a> has more experiments and links to the papers.</p>
-  <div class="row">
-    <div><span class="num">01</span><div>Online nonstochastic control</div></div>
-    <div class="links"><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/tutorials/online-control.ipynb" aria-label="Open online nonstochastic control in Colab">Open in Colab</a></div>
-  </div>
-  <div class="row">
-    <div><span class="num">02</span><div>Adversarial disturbances for controller verification</div></div>
-    <div class="links"><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/tutorials/controller-verification.ipynb" aria-label="Open controller verification in Colab">Open in Colab</a></div>
-  </div>
-  <div class="row">
-    <div><span class="num">03</span><div>Regret minimization for iterative learning control</div></div>
-    <div class="links"><a href="https://github.com/MinRegret/deluca-igpc">GitHub</a></div>
-  </div>
-  <div class="row">
-    <div><span class="num">04</span><div>Machine learning for mechanical ventilation control</div></div>
-    <div class="links"><a href="https://colab.research.google.com/drive/1BUVJJUR79mxiBVrqHSz2mjw0NdxnGnVt" aria-label="Open ventilation control in Colab">Open in Colab</a></div>
-  </div>
-  <h3 id="spectral">Spectral prediction and control</h3>
-  <p>These <a href="https://github.com/MinRegret/deluca">DeLuca</a> notebooks accompany the second part of the CDC tutorial. The first is a self-contained NumPy experiment. Compare online regression, spectral filtering and a Kalman filter, and see when preconditioning helps or hurts. Then compare controllers across 16 systems or follow one controller step by step.</p>
-  <div class="row">
-    <div><span class="num">05</span><div>Predicting a sequence</div></div>
-    <div class="links"><a href="https://papers.nips.cc/paper_files/paper/2025/hash/9b25312145e55be426ee7071e845cb90-Abstract-Conference.html" aria-label="Universal Sequence Preconditioning paper, NeurIPS 2025">Paper</a><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/predictors/predicting_a_sequence.ipynb" aria-label="Open Predicting a sequence in Colab">Open in Colab</a></div>
-  </div>
-  <div class="row">
-    <div><span class="num">06</span><div>Spectral filtering and controller comparisons</div></div>
-    <div class="links"><a href="https://proceedings.neurips.cc/paper_files/paper/2017/hash/165a59f7cf3b5c4396ba65953d679f17-Abstract.html" aria-label="Spectral filtering paper, NeurIPS 2017">Paper</a><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/agents/spectral_methods.ipynb" aria-label="Open spectral filtering and comparisons in Colab">Open in Colab</a></div>
-  </div>
-  <div class="row">
-    <div><span class="num">07</span><div>Online Spectral Control (OSC) with full state</div></div>
-    <div class="links"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/d04f5068622d6e267e4d6e4d6bc1e30b-Abstract-Conference.html" aria-label="OSC paper, ICLR 2026">Paper</a><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/agents/online_spectral_control.ipynb" aria-label="Open Online Spectral Control in Colab">Open in Colab</a></div>
-  </div>
-  <div class="row">
-    <div><span class="num">08</span><div>Double Spectral Control (DSC) with partial observations</div></div>
-    <div class="links"><a href="https://papers.nips.cc/paper_files/paper/2025/hash/c089f19038fba90268b46b316a14cf00-Abstract-Conference.html" aria-label="DSC paper, NeurIPS 2025">Paper</a><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/agents/double_spectral_control.ipynb" aria-label="Open Double Spectral Control in Colab">Open in Colab</a></div>
-  </div>
+  <p>Start by predicting the next observation. Then choose actions, first with the full state and then with a single sensor. Compare controllers across 16 systems and test them against adversarial disturbances. See the <a href="https://www.minregret.com/deluca/">DeLuca project page</a> for more experiments and the <a href="https://github.com/MinRegret/deluca">source code</a> on GitHub.</p>
+  <ol>
+    <li class="row">
+      <div><span class="num" aria-hidden="true">01</span><div>Predicting a sequence</div></div>
+      <div class="links"><a href="https://papers.nips.cc/paper_files/paper/2025/hash/9b25312145e55be426ee7071e845cb90-Abstract-Conference.html" aria-label="Universal Sequence Preconditioning paper, NeurIPS 2025">Paper</a><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/predictors/predicting_a_sequence.ipynb" aria-label="Open Predicting a sequence in Colab">Open in Colab</a></div>
+    </li>
+    <li class="row" id="online-control">
+      <div><span class="num" aria-hidden="true">02</span><div>Online nonstochastic control</div></div>
+      <div class="links"><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/tutorials/online-control.ipynb" aria-label="Open online nonstochastic control in Colab">Open in Colab</a></div>
+    </li>
+    <li class="row" id="spectral">
+      <div><span class="num" aria-hidden="true">03</span><div>Online Spectral Control (OSC) with full state</div></div>
+      <div class="links"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/d04f5068622d6e267e4d6e4d6bc1e30b-Abstract-Conference.html" aria-label="OSC paper, ICLR 2026">Paper</a><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/agents/online_spectral_control.ipynb" aria-label="Open Online Spectral Control in Colab">Open in Colab</a></div>
+    </li>
+    <li class="row">
+      <div><span class="num" aria-hidden="true">04</span><div>Double Spectral Control (DSC) with partial observations</div></div>
+      <div class="links"><a href="https://papers.nips.cc/paper_files/paper/2025/hash/c089f19038fba90268b46b316a14cf00-Abstract-Conference.html" aria-label="DSC paper, NeurIPS 2025">Paper</a><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/agents/double_spectral_control.ipynb" aria-label="Open Double Spectral Control in Colab">Open in Colab</a></div>
+    </li>
+    <li class="row">
+      <div><span class="num" aria-hidden="true">05</span><div>Spectral filtering and controller comparisons</div></div>
+      <div class="links"><a href="https://proceedings.neurips.cc/paper_files/paper/2017/hash/165a59f7cf3b5c4396ba65953d679f17-Abstract.html" aria-label="Spectral filtering paper, NeurIPS 2017">Paper</a><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/agents/spectral_methods.ipynb" aria-label="Open spectral filtering and comparisons in Colab">Open in Colab</a></div>
+    </li>
+    <li class="row" id="verification">
+      <div><span class="num" aria-hidden="true">06</span><div>Adversarial disturbances for controller verification</div></div>
+      <div class="links"><a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/tutorials/controller-verification.ipynb" aria-label="Open controller verification in Colab">Open in Colab</a></div>
+    </li>
+    <li class="row">
+      <div><span class="num" aria-hidden="true">07</span><div>Regret minimization for iterative learning control</div></div>
+      <div class="links"><a href="https://github.com/MinRegret/deluca-igpc">GitHub</a></div>
+    </li>
+    <li class="row">
+      <div><span class="num" aria-hidden="true">08</span><div>Machine learning for mechanical ventilation control</div></div>
+      <div class="links"><a href="https://colab.research.google.com/drive/1BUVJJUR79mxiBVrqHSz2mjw0NdxnGnVt" aria-label="Open ventilation control in Colab">Open in Colab</a></div>
+    </li>
+  </ol>
 </section>
 <div class="wash">
 <section class="block wrap" id="references">
